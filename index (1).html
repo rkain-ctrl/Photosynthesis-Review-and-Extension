@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photosynthesis, Step by Step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classroom: clear, calm, one step at a time, built for a school iPad
+   IDEA the class slide's thylakoid figure brought to life: big textured proteins, orange electron path, cyan H+, a spotlight on the step
+   PICTURE scene 1 thylakoid membrane with close-ups at the photosystems; scene 2 the Calvin cycle as bead molecules; a labeled chloroplast to start
+   COLOUR white ground, pale yellow stroma, light blue lumen packed with cyan H+, brown PSII, red PSI, grey cytochrome, purple ATP synthase, yellow tags
+   TYPE Archivo 800 display + Atkinson Hyperlegible text
+   LAYOUT one screen, no scrolling: slim top bar; animation + energy graph + controls + caption on the left; map + checklist on the right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b111d);--ink:light-dark(#12203a,#e6edf8);--soft:light-dark(#5a6680,#9fb0c8);--panel:light-dark(#f3f6f9,#131c2c);--line:light-dark(#d6dde6,#26324a);--stroma:light-dark(#fbf4dd,#1e1b10);--lumen:light-dark(#dcf1f6,#0d2530);--head:light-dark(#efbf3f,#b98a34);--tail:light-dark(#f8e3a6,#5a4a2a);--acc:#1f8a4c;--gold:#e6a700;--cc:light-dark(#3b3f46,#d5dae3);--btn:light-dark(#12203a,#e6edf8);--btnink:light-dark(#ffffff,#0b111d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,.seg label{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.hdr{display:flex;align-items:center;gap:8px 14px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;position:relative}
+h1{font:800 clamp(18px,2vw,22px)/1.1 Archivo,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h2{font:800 20px/1.2 Archivo,sans-serif;margin:0 0 10px}
+h3{font:800 15px/1.2 Archivo,sans-serif;margin:0 0 6px}
+h3 small{font:400 12px "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
+.tabs{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.tabs button{min-height:44px;font-size:15px;padding:0 12px}
+.tabs button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);margin-right:6px;font-size:13px}
+.tabs button[aria-selected=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.tabs button[aria-selected=true] b{background:var(--acc);color:#fff}
+.tools{display:flex;gap:6px;position:relative}
+#setBtn{width:44px;padding:0;font-size:20px}
+.pop{position:absolute;right:0;top:52px;z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:grid;gap:8px;width:250px}
+.opt{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft)}
+.opt input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+input[type=range]{width:130px;accent-color:var(--acc);height:44px}
+.stage{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:10px;padding:10px 12px}
+.col{display:flex;flex-direction:column;min-height:0}
+.fig{position:relative;flex:1;min-height:230px;border-radius:14px 14px 0 0;overflow:hidden;background:var(--stroma)}
+.fig.solo{border-radius:14px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro{position:absolute;inset:6px 8px;border-radius:14px;border:1px solid #cfe0c4;background:#fbfdf7;transition:opacity .7s ease 1.05s;z-index:2;overflow:hidden}
+#intro svg{position:absolute;left:0;top:0;width:100%;height:calc(100% - 58px);transform-origin:0 0;transition:transform 1.7s cubic-bezier(.55,0,.25,1)}
+#intro.zoom{opacity:0;pointer-events:none}
+#intro.zoom .introbar{opacity:0}
+.introbar{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 12px;background:#eef6e7;border-top:1px solid #cfe0c4;color:#1d3a1a;transition:opacity .3s}
+.introbar span{font-size:15px;line-height:1.25}
+#introGo{background:var(--acc);border-color:var(--acc);color:#fff;white-space:nowrap;min-height:48px;font-size:17px;padding:0 22px;animation:cta 1.6s ease-in-out infinite}
+@keyframes cta{50%{box-shadow:0 0 0 8px rgba(31,138,76,.25)}}
+#isvg{cursor:zoom-in}
+.pulse{animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+.en{position:relative;height:clamp(76px,11vh,110px);background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;flex:none}
+.en canvas{position:absolute;inset:0;width:100%;height:100%}
+.strip{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;flex:none}
+.nav{display:flex;gap:6px}
+#play{background:var(--acc);border-color:var(--acc);color:#fff;min-width:90px}
+#play.ready{animation:cta 1.6s ease-in-out infinite}
+#steps{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.grp{display:flex;flex-direction:column;gap:2px}
+.grp>span{font-size:11px;font-weight:700;color:var(--soft);white-space:nowrap}
+.grp>div{display:flex;gap:3px}
+.st{min-height:44px;min-width:34px;padding:0 3px;font-size:14px;position:relative;overflow:hidden;box-shadow:inset 0 4px 0 var(--pc,#8a94a6)}
+.st i{position:absolute;left:0;bottom:0;height:4px;background:var(--acc);width:0}
+.st.done{border-color:var(--acc);color:var(--acc)}
+.st.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.st.on i{background:#fff}
+.cap{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);flex:none;height:clamp(150px,22vh,176px);overflow:auto}
+.cap .ph{font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#phs{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}#phs::before{content:'';width:12px;height:12px;border-radius:3px;background:var(--pc,#8a94a6)}
+.cap .ph .rt{display:flex;align-items:center;gap:8px}
+#say1{min-height:36px;padding:0 10px;font-size:14px;border-radius:999px}
+.cap .ph span:last-child{color:var(--soft);font-weight:400;white-space:nowrap}
+#ttl{font:800 clamp(18px,2vw,22px)/1.15 Archivo,sans-serif;margin:2px 0 4px}
+#say{font-size:clamp(15px,1.5vw,17px);line-height:1.4;margin:0}
+.link{margin:8px 0 0;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,#19d3b0 18%,var(--bg));border-left:4px solid #13b394;font-size:15px;line-height:1.35}
+.link:empty{display:none}
+.eqs{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px}
+.eqs span{border-radius:5px;padding:1px 6px;font-weight:700;color:#1d2a44}
+.eqs span.dim{opacity:.45}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;overflow:auto;min-height:0}
+.map svg{display:block;width:100%;height:auto;max-height:136px;border-radius:10px;background:#fbfdf7;border:1px solid var(--line)}
+@media (max-height:720px){.map svg{max-height:112px}.zout{min-height:36px}.map h3{margin-bottom:3px}}
+.map p{margin:4px 0 6px;font-size:13px;line-height:1.25}
+.zout{width:100%;min-height:40px;margin-bottom:10px;font-size:14px;background:var(--bg)}
+.map svg{cursor:pointer}
+.chk{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px}
+.chk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 8px;align-items:center;padding:2px 8px;min-height:32px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);transition:background .4s,border-color .4s}
+.chk .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font:800 14px/1 sans-serif;color:transparent;transition:all .3s}
+.chk li b{font-size:15px;line-height:1.2}
+.chk li small{font-size:12px;font-weight:400;color:var(--soft)}
+.chk li.done{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+.chk li.done .box{background:var(--acc);border-color:var(--acc);color:#fff}
+.chk li.new{animation:pop .7s ease}
+@keyframes pop{35%{transform:scale(1.05)}}
+.trk p{margin:0 0 4px;font-size:14px;line-height:1.3}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) 2em;gap:3px 8px;align-items:center;font-size:13px;margin:2px 0 8px}
+.bars .gb{height:12px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.bars .gb i{display:block;height:100%;background:#1ea7c9;transition:width .3s}
+.bars b{text-align:right}
+.meter{height:10px;border-radius:5px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:2px 0 2px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f08a24,#ffd23f,#fff3c4);transition:width .25s}
+.revwrap{flex:1;min-height:0;overflow:auto;padding:14px 12px}
+.rv{max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,26px)}
+.rvtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rvtop span{color:var(--soft);font-size:15px}
+.rvbar{height:8px;border-radius:4px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:6px 0 16px}
+.rvbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.rvq h3{font:800 clamp(18px,2.2vw,23px)/1.25 Archivo,sans-serif;margin:0 0 12px}
+.rvo{display:grid;gap:8px}
+.rvo button{text-align:left;min-height:50px;padding:8px 14px;font-weight:700;line-height:1.3;display:flex;gap:12px;align-items:center;background:var(--bg)}
+.rvo button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px}
+.rvo button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.rvo button.right b{background:var(--acc);border-color:var(--acc);color:#fff}
+.rvo button.wrong{border-color:#c92a2a;background:color-mix(in srgb,#c92a2a 10%,var(--bg))}
+.rvo button.wrong b{background:#c92a2a;border-color:#c92a2a;color:#fff}
+.rvo button:disabled{opacity:1;cursor:default}
+.rvx{margin-top:12px;padding:10px 14px;border-radius:10px;border-left:4px solid var(--acc);background:var(--bg)}
+.rvx p{margin:0 0 10px}
+.rvx.no{border-left-color:#c92a2a}
+.rvx button{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.seq{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border:2px dashed var(--line);border-radius:12px;margin-bottom:12px;align-items:center}
+.seq span{padding:8px 12px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.seq span.bad{background:#c92a2a}
+.seq em{color:var(--soft);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.pool button{background:var(--bg)}
+.rvnav{display:flex;justify-content:space-between;margin-top:16px}
+#rvnext{background:var(--acc);border-color:var(--acc);color:#fff}
+.sum li{margin-bottom:8px}
+.ext{max-width:1200px;margin:0 auto}
+.exhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 20px;flex-wrap:wrap;margin-bottom:10px}
+.exhead h2{margin:0}.exhead p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.excases{display:flex;gap:6px}
+.excases button[aria-current=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.excases button.fin{border-color:var(--acc)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+.brief,.exq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.brief h3{font:800 19px/1.2 Archivo,sans-serif;margin:2px 0 8px}
+.brief .kick{font-size:12px;font-weight:700;letter-spacing:.02em;color:#13b394}
+.brief p{margin:0 0 8px;font-size:15px;line-height:1.4}
+.brief b{color:var(--ink)}
+.brief figure{margin:8px 0 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.brief figure svg{display:block;width:100%;height:auto}
+.brief figcaption{font-size:12.5px;color:#4a5568;padding:2px 4px}
+.solo{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.solo.r{background:#e7f0ff;color:#1d4ea8}.solo.e{background:#f3e8ff;color:#6b21a8}
+.exq h3{font:800 clamp(17px,2vw,20px)/1.3 Archivo,sans-serif;margin:0 0 10px}
+.exq .rvo button{min-height:48px;font-weight:400}
+.exnav{display:flex;justify-content:space-between;margin-top:12px}
+.exnav .go{background:var(--acc);border-color:var(--acc);color:#fff}
+.exprog{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:6px}
+@media (max-width:900px){.exgrid{grid-template-columns:1fr}}
+.labsw{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
+.labsw button{min-height:46px;text-align:left;font-size:14px;background:var(--bg)}
+.labsw button{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.onoff{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--panel);color:var(--soft)}
+.labsw button[aria-pressed=true] .onoff{background:rgba(255,255,255,.25);color:#fff}
+.labsw button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.labbars{display:grid;grid-template-columns:auto minmax(0,1fr) 2.4em;gap:5px 10px;align-items:center;font-size:14px;margin-top:8px}
+.labbars .lb{height:14px;border-radius:7px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.labbars .lb i{display:block;height:100%;background:var(--acc);transition:width .5s}
+.labbars b{text-align:right}
+.labnote{margin-top:8px!important;padding:8px 10px;border-radius:8px;background:var(--bg);border-left:4px solid var(--acc)}
+.modal{position:fixed;inset:0;background:rgba(10,16,30,.45);z-index:50;display:grid;place-items:center;padding:16px}
+.mbox{background:var(--bg);border-radius:16px;max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:18px 20px}
+.mhead{display:flex;justify-content:space-between;align-items:center}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.key{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:15px}
+.key svg{width:52px;height:36px}
+.try{margin:0;padding-left:1.2em}
+.try li{margin-bottom:6px}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:12px;margin:14px 0}
+kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg);white-space:nowrap}
+[hidden]{display:none!important}
+/* portrait iPad and narrower: let the page scroll, map + lists sit side by side under the caption */
+@media (max-width:900px),(max-height:560px){.app{height:auto;min-height:100dvh}.stage{grid-template-columns:1fr}.fig{flex:none;height:clamp(280px,38vh,460px)}
+  .side{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:4px 12px;overflow:visible}.side .trk{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.lists{display:contents}
+  #intro{bottom:auto;height:min(100%,calc(100vw * .62))}}
+@media (max-width:600px){.side{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}.tabs button{font-size:14px;padding:0 10px}.introbar span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){#intro svg,#intro{transition:none}#introGo,#play.ready{animation:none}.chk li.new,.pulse{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="chloro"></g></defs></svg>
+<div class="app">
+<header class="hdr">
+  <h1>Photosynthesis, step by step</h1>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tabL" aria-selected="true"><b>1</b> Light-dependent reactions</button>
+    <button type="button" role="tab" id="tabC" aria-selected="false"><b>2</b> Calvin cycle</button>
+    <button type="button" role="tab" id="tabR" aria-selected="false"><b>3</b> Review</button>
+    <button type="button" role="tab" id="tabE" aria-selected="false"><b>4</b> Extension</button>
+  </div>
+  <div class="tools">
+    <button id="keyBtn" type="button">Key &amp; tips</button>
+    <button id="setBtn" type="button" aria-expanded="false" aria-controls="setPop" aria-label="Settings">⚙</button>
+    <div class="pop" id="setPop" hidden>
+      <label class="opt">Speed <input id="sp" type="range" min="0.4" max="2" step="0.05" value="1" aria-label="Playback speed"></label>
+      <label class="opt"><input id="hold" type="checkbox" checked> Pause after each step</label>
+      <label class="opt"><input id="auto" type="checkbox"> Read each step aloud</label>
+      <button id="zm" type="button">Show the chloroplast again</button>
+      <button id="fs" type="button">Full screen</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage" id="secStage">
+  <div class="col">
+    <div class="fig" id="fig">
+      <canvas id="cv" aria-label="Animated photosynthesis diagram. The caption below describes each step."></canvas>
+    </div>
+    <div class="en" id="enw"><canvas id="ec" aria-label="Graph of our electron's energy, lined up under the membrane"></canvas></div>
+    <div class="strip">
+      <div class="nav">
+        <button id="back" type="button" aria-label="Previous step">◀</button>
+        <button id="play" type="button">Pause</button>
+        <button id="next" type="button" aria-label="Next step">▶</button>
+      </div>
+      <div id="steps" aria-label="Steps"></div>
+    </div>
+    <div class="cap">
+      <div class="ph"><span id="phs"></span><span class="rt"><span id="cnt"></span><button id="say1" type="button" aria-label="Read this step aloud">🔊 Read</button></span></div>
+      <div id="ttl"></div>
+      <p id="say" aria-live="polite"></p>
+      <div class="link" id="lnk"></div>
+    </div>
+  </div>
+      <div id="intro">
+        <svg id="isvg" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Labeled chloroplast anatomy">
+          <rect x="0" y="0" width="900" height="500" fill="#fbfdf7"/>
+          <defs><clipPath id="cc"><circle cx="740" cy="230" r="118"/></clipPath></defs>
+          <text x="24" y="34" font-size="22" font-weight="800" fill="#1d3a1a" font-family="Archivo,sans-serif">The chloroplast</text>
+          <g id="chl">
+            <ellipse cx="320" cy="250" rx="285" ry="165" fill="#cfe8c4" stroke="#4f8a4a" stroke-width="6"/>
+            <ellipse cx="320" cy="250" rx="270" ry="150" fill="#f8f1d4" stroke="#7bb06f" stroke-width="3"/>
+            <path d="M140 250H520M195 225 165 280M300 222 285 280M395 222 410 280M480 225 505 278" stroke="#86c174" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </g>
+          <g id="gra"></g>
+          <path d="M457 199 L672 134 M457 216 L672 326" stroke="#4b8f9e" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+          <rect x="383" y="198" width="74" height="18" rx="8" fill="none" stroke="#4b8f9e" stroke-width="2.5"/>
+          <g clip-path="url(#cc)">
+            <rect x="620" y="110" width="240" height="240" fill="#fbf4dd"/>
+            <rect x="600" y="148" width="290" height="70" rx="35" fill="#dcf1f6" stroke="#efbf3f" stroke-width="16"/>
+            <rect x="600" y="252" width="290" height="70" rx="35" fill="#dcf1f6" stroke="#efbf3f" stroke-width="16"/>
+            <g fill="#1ea7c9"><circle cx="680" cy="180" r="4"/><circle cx="720" cy="190" r="4"/><circle cx="770" cy="178" r="4"/><circle cx="810" cy="192" r="4"/><circle cx="700" cy="290" r="4"/><circle cx="750" cy="282" r="4"/><circle cx="800" cy="294" r="4"/></g>
+          </g>
+          <circle cx="740" cy="230" r="118" fill="none" stroke="#4b8f9e" stroke-width="4"/>
+          <g id="hiL"><rect x="690" y="132" width="100" height="32" rx="10" fill="none" stroke="#e6a700" stroke-width="5" class="pulse"/></g>
+          <g id="hiC"><ellipse cx="215" cy="338" rx="62" ry="30" fill="none" stroke="#e6a700" stroke-width="5" class="pulse"/></g>
+          <rect id="zL" x="725" y="142" width="30" height="12" fill="none"/>
+          <rect id="zC" x="200" y="330" width="30" height="16" fill="none"/>
+          <g font-family="Atkinson Hyperlegible,sans-serif" font-size="15" fill="#1d3a1a">
+            <g stroke="#55705a" stroke-width="1.5" fill="none"><path d="M110 84 L120 108"/><path d="M300 76 L328 180"/><path d="M478 76 L428 200"/><path d="M110 430 L190 335"/><path d="M480 448 L465 260"/><path d="M846 90 L786 150"/><path d="M846 400 L800 296"/></g>
+            <text x="24" y="62" font-weight="700">Double membrane</text><text x="24" y="80" font-size="13" fill="#4a5a4c">outer + inner membrane</text>
+            <text x="250" y="54" font-weight="700">Granum</text><text x="250" y="72" font-size="13" fill="#4a5a4c">a stack of thylakoids</text>
+            <text x="440" y="54" font-weight="700">Thylakoid</text><text x="440" y="72" font-size="13" fill="#4a5a4c">a flat membrane sac</text>
+            <text x="886" y="62" font-weight="700" text-anchor="end">Thylakoid membrane</text><text x="886" y="80" font-size="13" fill="#4a5a4c" text-anchor="end">light-dependent reactions happen here</text>
+            <text x="886" y="418" font-weight="700" text-anchor="end">Lumen</text><text x="886" y="436" font-size="13" fill="#4a5a4c" text-anchor="end">inside a thylakoid · H⁺ build up here</text>
+            <text x="24" y="448" font-weight="700">Stroma</text><text x="24" y="466" font-size="13" fill="#4a5a4c">fluid around the thylakoids · the Calvin cycle happens here</text>
+            <text x="440" y="466" font-weight="700">Lamella</text><text x="440" y="484" font-size="13" fill="#4a5a4c">connects the grana</text>
+            <text x="740" y="372" font-size="13" fill="#4b8f9e" text-anchor="middle">magnified thylakoids</text>
+          </g>
+        </svg>
+        <div class="introbar"><span id="introMsg"></span><button id="introGo" type="button"></button></div>
+      </div>
+  <aside class="side" aria-label="Location, inputs, outputs and tracker">
+    <div class="map"><h3>You are here</h3>
+      <svg viewBox="0 0 300 180" role="img" aria-label="Map of the chloroplast showing where the animation is">
+        <ellipse cx="105" cy="92" rx="96" ry="62" fill="#cfe8c4" stroke="#4f8a4a" stroke-width="3"/>
+        <ellipse cx="105" cy="92" rx="90" ry="56" fill="#f8f1d4" stroke="#7bb06f" stroke-width="1.5"/>
+        <g id="mgra"></g>
+        <path d="M150 72 L230 44 M150 80 L230 132" stroke="#4b8f9e" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="136" y="71" width="26" height="7" rx="3.5" fill="none" stroke="#4b8f9e" stroke-width="1.5"/>
+        <defs><clipPath id="mc"><circle cx="248" cy="88" r="46"/></clipPath></defs>
+        <g clip-path="url(#mc)"><rect x="200" y="40" width="100" height="100" fill="#fbf4dd"/>
+          <rect x="196" y="60" width="110" height="26" rx="13" fill="#dcf1f6" stroke="#efbf3f" stroke-width="7"/>
+          <rect x="196" y="96" width="110" height="26" rx="13" fill="#dcf1f6" stroke="#efbf3f" stroke-width="7"/></g>
+        <circle cx="248" cy="88" r="46" fill="none" stroke="#4b8f9e" stroke-width="2"/>
+        <g id="mhL"><rect x="222" y="51" width="52" height="16" rx="6" fill="none" stroke="#e6a700" stroke-width="3.5" class="pulse"/><rect x="133" y="68" width="32" height="13" rx="5" fill="none" stroke="#e6a700" stroke-width="3" class="pulse"/></g>
+        <g id="mhC"><ellipse cx="62" cy="122" rx="30" ry="15" fill="rgba(230,167,0,.25)" stroke="#e6a700" stroke-width="3.5" class="pulse"/><ellipse cx="250" cy="134" rx="0" ry="0"/></g>
+        <g font-family="Atkinson Hyperlegible,sans-serif" font-size="12" fill="#1d3a1a">
+          <text x="105" y="172" text-anchor="middle" font-weight="700">chloroplast</text>
+          <text x="8" y="16">stroma</text><path d="M30 20 L42 50" stroke="#55705a" stroke-width="1"/>
+          <text x="296" y="16" text-anchor="end">thylakoid membrane</text><path d="M248 20 L248 54" stroke="#55705a" stroke-width="1"/>
+          <text x="248" y="160" text-anchor="middle">lumen</text><path d="M248 150 L248 112" stroke="#55705a" stroke-width="1"/>
+        </g>
+      </svg>
+      <p id="mapTxt"></p>
+      <button id="zout" type="button" class="zout">⤢ Zoom out to the chloroplast</button>
+    </div>
+    <div class="lists">
+      <div><h3>Goes in <small>✓ when used</small></h3><ul class="chk" id="sin"></ul></div>
+      <div><h3>Comes out <small>✓ when made</small></h3><ul class="chk" id="sout"></ul></div>
+    </div>
+    <div class="trk" id="trk"></div>
+  </aside>
+</main>
+
+<main class="revwrap" id="secExt" hidden>
+  <div class="ext">
+    <div class="exhead">
+      <div><h2>Extension: change the process</h2><p>Use the model to explain and predict what happens when something interferes with photosynthesis.</p></div>
+      <div class="excases" id="exCases"></div>
+    </div>
+    <div class="exgrid">
+      <article class="brief" id="exBrief"></article>
+      <section class="exq" id="exQ" aria-live="polite"></section>
+    </div>
+  </div>
+</main>
+
+<main class="revwrap" id="secRev" hidden>
+  <div class="rv">
+    <div class="rvtop"><h2>Check your understanding</h2><span id="rvp"></span></div>
+    <div class="rvbar"><i id="rvbar"></i></div>
+    <div id="rvq"></div>
+    <div class="rvnav"><button id="rvback" type="button">◀ Back</button><button id="rvnext" type="button">Next ▶</button></div>
+  </div>
+</main>
+</div>
+
+<div class="modal" id="keyModal" hidden role="dialog" aria-modal="true" aria-labelledby="keyTtl">
+  <div class="mbox">
+    <div class="mhead"><h2 id="keyTtl">Key &amp; tips</h2><button id="keyClose" type="button" aria-label="Close">✕</button></div>
+    <div class="mgrid">
+      <div><h3>Key</h3><div class="key" id="key"></div></div>
+      <div><h3>Think about it</h3><ol class="try" id="try"></ol><p class="note" id="lim"></p>
+        <p class="opt" style="display:block">Swipe left or right on the animation to change step. Tap the current step number to replay it. Tap 🔊 Read to hear a step. Keyboard: <kbd>→</kbd> next, <kbd>←</kbd> back, <kbd>Space</kbd> play or pause, <kbd>R</kbd> replay</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- chloroplast picture for the intro zoom ---------- */
+{
+  let s='<ellipse cx="400" cy="150" rx="340" ry="128" fill="#cfe8c4" stroke="#4f8a4a" stroke-width="6"/><ellipse cx="400" cy="150" rx="326" ry="115" fill="#e5f3dc" stroke="#7bb06f" stroke-width="3"/>';
+  s+='<path d="M198 150H602M322 128 278 172M478 128 522 172M210 130 160 112M590 130 640 112" stroke="#86c174" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  [[160,[118,133,148,163]],[280,[112,127,142,157,172]],[400,[105,120,135,150,165,180]],[520,[112,127,142,157,172]],[640,[118,133,148,163]]]
+    .forEach(([x,ys])=>ys.forEach(y=>{s+=`<rect x="${x-38}" y="${y}" width="76" height="12" rx="6" fill="#5aa84e" stroke="#2f6e2a" stroke-width="1.5"/>`;}));
+  $('chloro').innerHTML=s;
+  let g1='';[[150,4],[240,6],[330,7],[420,6],[510,4]].forEach(([x,n])=>{for(let j=0;j<n;j++){const y=250+(j-(n-1)/2)*17-7;g1+=`<rect x="${x-35}" y="${y}" width="70" height="13" rx="6.5" fill="#5aa84e" stroke="#2f6e2a" stroke-width="1.5"/>`;}});
+  document.getElementById('gra').innerHTML=g1;
+  let g2='';[[48,3],[80,4],[112,5],[149,4]].forEach(([x,n])=>{for(let j=0;j<n;j++){const y=92+(j-(n-1)/2)*7.5-3;g2+=`<rect x="${x-13}" y="${y}" width="26" height="6" rx="3" fill="#5aa84e" stroke="#2f6e2a" stroke-width=".8"/>`;}});
+  document.getElementById('mgra').innerHTML=g2;
+}
+/* ---------- helpers ---------- */
+const cv=$('cv'),cx=cv.getContext('2d'),ec=$('ec'),ex=ec.getContext('2d'),fig=$('fig');
+const oc=document.createElement('canvas'),ox=oc.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=q=>q<.5?2*q*q:1-(-2*q+2)**2/2;
+const seg=(q,a,b)=>ease(cl((q-a)/(b-a)));
+const lin=(q,a,b)=>cl((q-a)/(b-a));
+const mix=(a,b,f)=>a+(b-a)*f;
+const L2=(a,b,f)=>[mix(a[0],b[0],f),mix(a[1],b[1],f)];
+function arc(a,b,f,lift){const c=[(a[0]+b[0])/2,(a[1]+b[1])/2-lift],u=1-f;return[u*u*a[0]+2*u*f*c[0]+f*f*b[0],u*u*a[1]+2*u*f*c[1]+f*f*b[1]];}
+const after=(i,q,s,qq)=>i>s||(i===s&&q>=qq);
+let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const cache={};let fno=0,cacheF=-1;
+function css(n){if(cacheF!==fno){for(const k in cache)delete cache[k];cacheF=fno;}if(!(n in cache)){probe.style.color=`var(${n})`;cache[n]=getComputedStyle(probe).color;}return cache[n];}
+const rgba=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
+function label(c,s,x,y,al,col,bg,sz,wt,it){if(!s)return;c.font=`${it?'italic ':''}${wt||700} ${sz||14}px "Atkinson Hyperlegible",sans-serif`;c.textAlign=al||'left';c.lineJoin='round';if(bg){c.lineWidth=5;c.strokeStyle=bg;c.strokeText(s,x,y);}c.fillStyle=col;c.fillText(s,x,y);}
+/* electron: an orange e⁻ like the slides, with a yellow halo whose size shows its energy */
+function electron(c,x,y,E,trk,alpha,small){
+  c.globalAlpha=alpha==null?1:alpha;const s=small?0.78:1,R=(8+E*2.6)*s;
+  const gr=c.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,`rgba(255,214,70,${0.25+E*0.06})`);gr.addColorStop(1,'rgba(255,214,70,0)');c.fillStyle=gr;c.beginPath();c.arc(x,y,R,0,7);c.fill();
+  c.fillStyle='#f08a24';c.beginPath();c.arc(x,y,9*s,0,7);c.fill();c.strokeStyle='#fff3e0';c.lineWidth=2;c.stroke();
+  c.fillStyle='#fff';c.font=`700 ${Math.round(11*s)}px "Atkinson Hyperlegible",sans-serif`;c.textAlign='center';c.fillText('e⁻',x,y+4*s);
+  if(trk){c.strokeStyle=css('--ink');c.lineWidth=2;c.beginPath();c.arc(x,y,12.5*s,0,7);c.stroke();}
+  c.globalAlpha=1;}
+function hion(c,x,y,a,lab){if(a<=0)return;c.globalAlpha=a==null?1:a;const g=c.createRadialGradient(x-2,y-2,1,x,y,6.5);g.addColorStop(0,'#b9f0fa');g.addColorStop(1,'#1ea7c9');c.fillStyle=g;c.beginPath();c.arc(x,y,6.5,0,7);c.fill();
+  if(lab){c.fillStyle=css('--ink');c.font='700 11px "Atkinson Hyperlegible",sans-serif';c.textAlign='left';c.fillText('H⁺',x+8,y-5);}c.globalAlpha=1;}
+/* textured protein blob, like the slide figure */
+const bcache={};
+function blob(c,x,y,rx,ry,sd,fill,stroke,tex,a){if(tex){const key=[Math.round(rx),Math.round(ry),sd,fill,stroke,dpr].join('|');let e=bcache[key];
+  if(!e){const pw=Math.ceil((rx*1.25+6)*2),ph=Math.ceil((ry*1.25+6)*2);e=document.createElement('canvas');e.width=pw*dpr;e.height=ph*dpr;const g2=e.getContext('2d');g2.setTransform(dpr,0,0,dpr,0,0);blobRaw(g2,pw/2,ph/2,rx,ry,sd,fill,stroke,tex,1);e._w=pw;e._h=ph;bcache[key]=e;}
+  c.save();c.globalAlpha=a==null?1:a;c.drawImage(e,x-e._w/2,y-e._h/2,e._w,e._h);c.restore();return;}blobRaw(c,x,y,rx,ry,sd,fill,stroke,tex,a);}
+function blobRaw(c,x,y,rx,ry,sd,fill,stroke,tex,a){c.save();c.globalAlpha=a==null?1:a;c.beginPath();const n=36;
+  for(let j=0;j<=n;j++){const t=j/n*Math.PI*2,r=1+0.07*Math.sin(t*3+sd)+0.05*Math.sin(t*7+sd*2)+0.03*Math.sin(t*13+sd*3);const px=x+Math.cos(t)*rx*r,py=y+Math.sin(t)*ry*r;j?c.lineTo(px,py):c.moveTo(px,py);}
+  c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}
+  if(tex){c.clip();let s=sd*1000|0;const r2=()=>(s=s*16807%2147483647)/2147483647;c.fillStyle=tex;for(let j=0;j<Math.round(rx*ry/35);j++){c.globalAlpha=(a==null?1:a)*0.35;c.beginPath();c.arc(x+(r2()*2-1)*rx,y+(r2()*2-1)*ry,1.2+r2()*2.2,0,7);c.fill();}}
+  c.restore();}
+/* tags drawn like the slides: NADP⁺ blue rectangle, NADPH and ATP yellow octagons, ADP grey-green */
+function tagRect(c,s,x,y,a,fill,stroke,sc){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(x,y);c.scale(sc||1,sc||1);c.font='700 15px "Atkinson Hyperlegible",sans-serif';const w=c.measureText(s).width+20;
+  c.fillStyle=fill;c.strokeStyle=stroke;c.lineWidth=2;c.beginPath();c.roundRect(-w/2,-13,w,26,5);c.fill();c.stroke();c.fillStyle='#1d2a44';c.textAlign='center';c.fillText(s,0,5);c.restore();}
+function tagOct(c,s,x,y,a,sc){if(a<=0)return;c.save();c.globalAlpha=a;c.translate(x,y);c.scale(sc||1,sc||1);c.font='700 15px "Atkinson Hyperlegible",sans-serif';const w=c.measureText(s).width+26,h=30,k=8;
+  const oct=(o)=>{c.beginPath();c.moveTo(-w/2+k-o,-h/2-o);c.lineTo(w/2-k+o,-h/2-o);c.lineTo(w/2+o,-h/2+k-o);c.lineTo(w/2+o,h/2-k+o);c.lineTo(w/2-k+o,h/2+o);c.lineTo(-w/2+k-o,h/2+o);c.lineTo(-w/2-o,h/2-k+o);c.lineTo(-w/2-o,-h/2+k-o);c.closePath();};
+  oct(3);c.fillStyle='#ffe066';c.fill();c.strokeStyle='#d9a400';c.lineWidth=1.5;c.stroke();oct(-1);c.fillStyle='#fff3b0';c.fill();c.strokeStyle='#e0b000';c.stroke();c.fillStyle='#1d2a44';c.textAlign='center';c.fillText(s,0,5);c.restore();}
+function pi(c,x,y,a){if(a<=0)return;c.globalAlpha=a;c.fillStyle='#f2c230';c.strokeStyle='#c4900a';c.lineWidth=1.5;c.beginPath();c.arc(x,y,10,0,7);c.fill();c.stroke();c.fillStyle='#5a3d00';c.font='700 11px "Atkinson Hyperlegible",sans-serif';c.textAlign='center';c.fillText('Pᵢ',x,y+4);c.globalAlpha=1;}
+/* PPT-style light arrow: thick wavy yellow arrow with an orange outline */
+function lightArrow(c,sx,sy,tx,ty,f,len,lab){const dx=tx-sx,dy=ty-sy,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,head=f*L,tail=Math.max(0,head-(len||L));if(head<=0)return;
+  const pt=s=>{const w=Math.sin(s*0.16)*6;return[sx+ux*s-uy*w,sy+uy*s+ux*w];};
+  [[8,'#e08a00'],[4.5,'#ffd23f']].forEach(([lw,col])=>{c.strokeStyle=col;c.lineWidth=lw;c.lineCap='round';c.lineJoin='round';c.beginPath();for(let s=tail;s<=head-8;s+=3){const p=pt(s);s===tail?c.moveTo(p[0],p[1]):c.lineTo(p[0],p[1]);}c.stroke();});
+  const p=pt(head-10),hx=sx+ux*head,hy=sy+uy*head;c.fillStyle='#ffd23f';c.strokeStyle='#e08a00';c.lineWidth=2;c.beginPath();c.moveTo(hx,hy);c.lineTo(p[0]-uy*9,p[1]+ux*9);c.lineTo(p[0]+uy*9,p[1]-ux*9);c.closePath();c.fill();c.stroke();
+  if(lab)label(c,'Light',sx+10,sy-2,'left',css('--ink'),css('--stroma'),14,700);}
+/* soft spotlight: dim everything except the circles given */
+function spotlight(spots,a){if(!spots.length||!cv.width||!cv.height)return;if(oc.width!==cv.width||oc.height!==cv.height){oc.width=cv.width;oc.height=cv.height;}ox.setTransform(1,0,0,1,0,0);ox.globalCompositeOperation='source-over';ox.clearRect(0,0,oc.width,oc.height);ox.setTransform(dpr,0,0,dpr,0,0);ox.fillStyle=rgba(css('--bg'),a==null?0.55:a);ox.fillRect(0,0,W,H);
+  ox.globalCompositeOperation='destination-out';spots.forEach(([x,y,r])=>{const g=ox.createRadialGradient(x,y,r*0.55,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.beginPath();ox.arc(x,y,r,0,7);ox.fill();});
+  ox.globalCompositeOperation='source-over';cx.drawImage(oc,0,0,W,H);}
+/* ---------- canvas sizing ---------- */
+let W=0,H=0,EW=0,EH=0,dpr=1;
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+  EW=ec.clientWidth;EH=ec.clientHeight;ec.width=Math.max(1,EW*dpr);ec.height=Math.max(1,EH*dpr);trace=null;}
+new ResizeObserver(size).observe(fig);
+
+/* =====================================================================
+   SCENE 1: LIGHT-DEPENDENT REACTIONS
+   ===================================================================== */
+const X={ps2:0.14,pq:0.27,b6f:0.375,pc:0.47,ps1:0.585,fd:0.685,fnr:0.775,atp:0.92};
+function geo(){const m=Math.max(34,H*0.1),mid=H*0.47,y0=mid-m/2,y1=mid+m/2;return{m,mid,y0,y1};}
+function pts(g){
+  const m=g.m,ps2={x:X.ps2*W,y:g.mid+m*0.05,rx:Math.max(54,W*0.078),ry:m*1.05},ps1={x:X.ps1*W,y:g.mid,rx:Math.max(50,W*0.072),ry:m*1.08},
+    b6={x:X.b6f*W,y:g.mid+m*0.3,rx:Math.max(40,W*0.054),ry:m*1.2},pqr=Math.max(12,m*0.32),fdr=Math.max(11,m*0.3),
+    fnr={x:X.fnr*W,y:g.y0-m*0.85,rx:Math.max(30,W*0.037),ry:m*0.55},ax=X.atp*W,aw=Math.max(40,W*0.05),hr=Math.max(26,m*0.62),hy=g.y0-m*1.3;
+  const P={m,ps2,ps1,b6,pqr,fdr,fnr,ax,aw,hr,hy,
+    water:[ps2.x-ps2.rx*0.65,g.y1+m*1.25],oec:[ps2.x-ps2.rx*0.35,g.y1+m*0.25],p680:[ps2.x+ps2.rx*0.15,g.mid+m*0.42],
+    pqHome:[X.pq*W,g.mid],pqDock:[ps2.x+ps2.rx+pqr+4,g.mid],pqB6f:[b6.x-b6.rx-pqr-2,g.mid],b6c:[b6.x,g.mid],
+    pcHome:[X.pc*W,g.y1+m*0.9],pcB6f:[b6.x+b6.rx*0.6,g.y1+m*0.95],pcPS1:[ps1.x-ps1.rx*0.62,g.y1+m*0.85],
+    p700:[ps1.x+ps1.rx*0.1,g.mid+m*0.42],fdHome:[X.fd*W,g.y0-m*0.7],fdPS1:[ps1.x+ps1.rx*0.72,g.y0-m*0.6],fdFNR:[fnr.x-fnr.rx-fdr-4,fnr.y+m*0.2],fnrC:[fnr.x,fnr.y],
+    nadpHome:[fnr.x-Math.max(30,W*0.03),Math.max(22,g.y0-m*3.1)],nadpDock:[fnr.x,fnr.y-fnr.ry-18],nadpExit:[fnr.x-10,-40],
+    adpHome:[ax-8,Math.max(20,hy-hr-40)],adpDock:[ax-8,hy-hr*0.35],atpExit:[ax-30,-40]};
+  P.slot1=[P.nadpDock[0]+26,P.nadpDock[1]-20];P.slot2=[P.nadpDock[0]+46,P.nadpDock[1]-8];
+  return P;
+}
+const EN={water:0.6,p680:1.0,p680s:7.2,pq:5.9,b6f:4.9,pc:3.9,p700:3.4,p700s:9.8,fd:8.9,fnr:8.4,nadph:8.2};
+/* lumen H⁺ slots: the lumen is already packed (from many other electrons), the stroma has few */
+seed=5;const slots=[];for(let k=0;k<64;k++)slots.push({u:0.02+rnd()*0.96,v:0.12+rnd()*0.82,a:rnd()*6.28});
+const BASE=34,STROMA=[[0.25,0.3],[0.34,0.08],[0.43,0.34],[0.65,0.1]];
+const LUMEN=[34,34,36,36,36,36,38,38,38,38,38,38,38];
+const OUT5=slots.slice(0,38).map((s,k)=>[k,Math.abs(s.u-X.atp)+s.v*0.15]).sort((a,b)=>a[1]-b[1]).slice(0,5).map(a=>a[0]);
+function lumY(g,v){return g.y1+16+v*(H-g.y1-28);}
+function lightState(i,q,g,P){
+  const s={pq:P.pqHome,pc:P.pcHome,fd:P.fdHome,e:null,water:0,split:0,nadp:{p:P.nadpHome,mo:0,a:1,e1:null,e2:null,h:null},nadp2:0,
+    adp:{p:P.adpHome,mo:0,a:1},adp2:0,rot:0,h:[],photons:[],hop:null,flash:null,spots:[],inset:null,out:0};
+  const at=(pos,E)=>({x:pos[0],y:pos[1],E});
+  const toSlot=(from,k,f)=>{const sl=slots[k];return L2(from,[sl.u*W,lumY(g,sl.v)],f);};
+  if(i===0){s.e=at(P.p680,EN.p680);s.water=1;s.e=at(P.water,EN.water);}
+  else if(i===1){s.water=1;s.split=seg(q,.3,.55);const f=seg(q,.45,.9);
+    s.e=at(f<.5?L2(P.water,P.oec,f*2):L2(P.oec,P.p680,(f-.5)*2),mix(EN.water,EN.p680,f));
+    for(let k=0;k<2;k++)s.h.push([toSlot([P.water[0]+(k?9:-9),P.water[1]+4],BASE+k,seg(q,.45+k*.08,.8+k*.08)),q>.42?1:0,k===0]);
+    s.spots=[[P.ps2.x-P.ps2.rx*0.25,g.mid+P.m*0.7,P.ps2.rx*1.9]];s.inset={ps:'ii',kind:'water',f:q};}
+  else if(i===2){s.e=at(P.p680,EN.p680);
+    s.photons.push({x:P.ps2.x,k:0,f:seg(q,0,.4)});s.spots=[[P.ps2.x,g.mid,P.ps2.rx*1.7]];s.inset={ps:'ii',kind:'hop',f:lin(q,.3,.95)};}
+  else if(i===3){const f=seg(q,.15,.7);s.e=at(P.p680,mix(EN.p680,EN.p680s,f));s.flash={x:P.ps2.x,f:lin(q,.1,.6)};
+    s.spots=[[P.ps2.x,g.mid,P.ps2.rx*1.7]];s.inset={ps:'ii',kind:'excite',f:q};}
+  else if(i===4){s.pq=L2(P.pqHome,P.pqDock,seg(q,0,.3));const f1=seg(q,.3,.48);
+    if(q<.58)s.e=at(L2(P.p680,P.pqDock,f1),mix(EN.p680s,EN.pq,f1));else{s.pq=L2(P.pqDock,P.pqB6f,seg(q,.58,1));s.e=at(s.pq,EN.pq);}
+    s.spots=[[s.pq[0],s.pq[1],95]];}
+  else if(i===5){const f=seg(q,0,.2);s.e=at(L2(P.pqB6f,P.b6c,f),mix(EN.pq,EN.b6f,f));
+    s.pq=q<.3?P.pqB6f:L2(P.pqB6f,P.pqHome,seg(q,.3,.7));
+    for(let k=0;k<2;k++){const st=[P.b6.x-12+k*20,g.y0-P.m*2.3],mid=[P.b6.x-6+k*10,g.mid+6],f2=seg(q,.25+k*.15,.6+k*.15);
+      s.h.push([f2<.5?L2(st,mid,f2*2):toSlot(mid,BASE+2+k,(f2-.5)*2),lin(q,.12+k*.1,.22+k*.1),k===0&&f2<1]);}
+    s.spots=[[P.b6.x,g.mid-P.m*0.4,P.b6.rx*2.3]];}
+  else if(i===6){s.pc=L2(P.pcHome,P.pcB6f,seg(q,0,.25));const f1=seg(q,.25,.4);
+    if(q<.4)s.e=at(L2(P.b6c,P.pcB6f,f1),mix(EN.b6f,EN.pc,f1));
+    else if(q<.75){s.pc=L2(P.pcB6f,P.pcPS1,seg(q,.4,.75));s.e=at(s.pc,EN.pc);}
+    else{s.pc=q<.85?P.pcPS1:L2(P.pcPS1,P.pcHome,seg(q,.85,1));const f3=seg(q,.75,.92);s.e=at(L2(P.pcPS1,P.p700,f3),mix(EN.pc,EN.p700,f3));}
+    s.spots=[[s.pc[0],s.pc[1]-10,100]];}
+  else if(i===7){const f=seg(q,.55,.85);s.e=at(P.p700,mix(EN.p700,EN.p700s,f));
+    s.photons.push({x:P.ps1.x,k:0,f:seg(q,0,.32)});s.flash={x:P.ps1.x,f:lin(q,.5,.95)};
+    s.spots=[[P.ps1.x,g.mid,P.ps1.rx*1.7]];s.inset={ps:'i',kind:'both',f:q};}
+  else if(i===8){s.fd=L2(P.fdHome,P.fdPS1,seg(q,0,.25));const f1=seg(q,.25,.4);
+    if(q<.4)s.e=at(L2(P.p700,P.fdPS1,f1),mix(EN.p700s,EN.fd,f1));
+    else if(q<.75){s.fd=L2(P.fdPS1,P.fdFNR,seg(q,.4,.75));s.e=at(s.fd,EN.fd);}
+    else{s.fd=q<.85?P.fdFNR:L2(P.fdFNR,P.fdHome,seg(q,.85,1));const f3=seg(q,.75,.92);s.e=at(L2(P.fdFNR,P.fnrC,f3),mix(EN.fd,EN.fnr,f3));}
+    s.spots=[[s.fd[0],s.fd[1],95]];}
+  else if(i===9){const n=s.nadp,fd=seg(q,0,.25),fl=seg(q,.84,1);
+    n.p=q<.84?arc(P.nadpHome,P.nadpDock,fd,-10):arc(P.nadpDock,P.nadpExit,fl,20);
+    const dx=n.p[0]-P.nadpDock[0],dy=n.p[1]-P.nadpDock[1],s1=[P.slot1[0]+dx,P.slot1[1]+dy],s2=[P.slot2[0]+dx,P.slot2[1]+dy];
+    const f1=seg(q,.26,.38),f2=seg(q,.5,.6);
+    n.e1={x:mix(P.fnrC[0]-6,s1[0],f1),y:mix(P.fnrC[1],s1[1],f1)-Math.sin(f1*Math.PI)*22,E:mix(EN.fnr,EN.nadph,f1)};
+    const fa=seg(q,.4,.5),fb2=seg(q,.5,.6);n.e2=q<.5?{x:mix(P.fdFNR[0]-60,P.fnrC[0]+6,fa),y:mix(P.fdFNR[1],P.fnrC[1],fa),E:EN.fnr,hide:q<.38}:{x:mix(P.fnrC[0]+6,s2[0],fb2),y:mix(P.fnrC[1],s2[1],fb2)-Math.sin(fb2*Math.PI)*22,E:mix(EN.fnr,EN.nadph,fb2)};
+    n.mo=seg(q,.74,.83);const hS=[P.nadpDock[0]-W*0.08,g.y0-P.m*3.2],hE=[n.p[0]-48,n.p[1]-10],fh=seg(q,.62,.72);n.h=[L2(hS,hE,fh),fh>=1?1-n.mo:lin(q,.56,.62)];
+    s.nadp2=lin(q,.92,1);s.spots=[[P.fnr.x,P.fnr.y-P.m*0.5,130]];}
+  else if(i===10){s.nadp.a=0;s.nadp2=1;}
+  else if(i===11){s.nadp.a=0;s.nadp2=1;const A=s.adp,fd=seg(q,0,.2),fl=seg(q,.86,1);
+    A.p=q<.86?L2(P.adpHome,P.adpDock,fd):arc(P.adpDock,P.atpExit,fl,10);A.mo=seg(q,.74,.84);let passed=0;
+    OUT5.forEach((sk,k)=>{const a=.2+k*.1,f=lin(q,a,a+.2),sl=slots[sk],from=[sl.u*W,lumY(g,sl.v)];
+      const path=[from,[P.ax,g.y1+P.m*0.4],[P.ax,g.mid],[P.ax,g.y0-4],[P.ax+P.aw*0.9,g.y0-P.m*0.9]],sg=f*4,ix=Math.min(3,Math.floor(sg));
+      s.h.push([L2(path[ix],path[ix+1],ease(sg-ix)),f>=1?0:1-cl((sg-3.4)/.6),k===0&&f>0&&f<1]);passed+=cl(f*4-1.5,0,1);});
+    s.rot=passed*1.3;s.out=1;s.spots=[[P.ax,(P.hy+g.y1)/2,P.hr*3.4]];}
+  else if(i===12){s.nadp.a=0;s.nadp2=0;s.adp.a=0;s.adp2=0;s.rot=6.5;s.out=2;}
+  return s;
+}
+const SCL=[
+ {ph:'Overview',t:'The big picture',dur:5,c:'The light-dependent reactions happen on the thylakoid membrane. They use light and water to make ATP and NADPH, and they release O₂. Follow our electron (ringed) from water to NADPH. The paler electrons show that many electrons flow along this path at the same time.',eq:true,link:'Remember: in the overall equation, these reactions use the water and release the oxygen.',wc:'Still in a water molecule'},
+ {ph:'Phase 1 · Photosystem II',t:'Water is split (oxidized)',dur:5.5,c:'Photosystem II splits water. Our electron goes into Photosystem II, and the water’s second electron follows later, one at a time. The 2 H⁺ go into the lumen, and the oxygen pairs with oxygen from another water to leave as O₂.',link:'OIL RIG: water is oxidized. It loses electrons.',wc:'From water into Photosystem II'},
+ {ph:'Phase 1 · Photosystem II',t:'Light is captured',dur:5,c:'Chlorophyll in Photosystem II absorbs a photon. The energy is passed from chlorophyll to chlorophyll (the zigzag in the close-up) until it reaches our electron.',link:'Remember: chlorophyll absorbs mostly blue and red light and reflects green.',wc:'In Photosystem II, in its ground state'},
+ {ph:'Phase 1 · Photosystem II',t:'The electron is excited',dur:4,c:'The light energy excites our electron. It stays in place but jumps to a higher energy level. Light energy is now electron energy.',link:'Remember: absorbing a photon moves an electron from its ground state to an excited state.',wc:'In Photosystem II, now in an excited state'},
+ {ph:'Phase 2 · Electron transport chain',t:'A carrier takes the electron',dur:5,c:'A carrier picks up our excited electron and moves through the membrane to the cytochrome complex. The electron loses a little energy.',link:'',wc:'Riding a carrier inside the membrane'},
+ {ph:'Phase 2 · Electron transport chain',t:'Lost energy pumps H⁺',dur:6,c:'At the cytochrome complex, the energy our electron loses is used to pump H⁺ from the stroma into the lumen. This will come into play later!',link:'Remember: an H⁺ ion is just a proton.',wc:'In the cytochrome complex (the H⁺ pump)'},
+ {ph:'Phase 2 · Electron transport chain',t:'On to Photosystem I',dur:5,c:'A carrier on the lumen side takes our electron to Photosystem I. It arrives low in energy.',link:'',wc:'Riding a carrier to Photosystem I'},
+ {ph:'Phase 3 · Photosystem I',t:'Light excites the electron again',dur:5,c:'Chlorophyll in Photosystem I absorbs another photon and excites our electron again, even higher than before.',link:'Remember: absorbed light energy excites an electron to a higher energy level.',wc:'In Photosystem I, at its highest energy'},
+ {ph:'Phase 3 · Photosystem I',t:'Handing off on the stroma side',dur:4.5,c:'A carrier on the stroma side takes our high-energy electron to the enzyme that makes NADPH.',link:'',wc:'Riding a carrier to the enzyme'},
+ {ph:'Phase 3 · Photosystem I',t:'NADP⁺ picks up the electrons',dur:8,c:'NADP⁺ docks on the enzyme and takes our electron. It waits for the next electron to come down the chain, then picks up an H⁺ and becomes NADPH. NADPH carries the high-energy electrons to the Calvin cycle.',link:'OIL RIG: NADP⁺ is reduced. It gains electrons.',wc:'In NADPH, heading for the Calvin cycle'},
+ {ph:'“Phase” 4 · Photophosphorylation',t:'A massive H⁺ gradient',dur:5,c:'H⁺ from water and from the pump pile up in the lumen. Many H⁺ inside and few outside make a concentration gradient that stores energy, like water behind a dam.',link:'Remember: lots of H⁺ makes the lumen acidic, and its small inside volume lets H⁺ build up quickly.',wc:'Gone to the Calvin cycle in NADPH'},
+ {ph:'“Phase” 4 · Photophosphorylation',t:'ATP synthase makes ATP',dur:7.5,c:'H⁺ flow back into the stroma through ATP synthase, down their gradient. The flow spins ATP synthase, which joins ADP and a phosphate into ATP.',link:'Remember: the thylakoid membrane holds the electron transport chain and ATP synthase.',wc:'Gone to the Calvin cycle in NADPH'},
+ {ph:'Recap',t:'Track the electron',dur:6,c:'Follow the orange path: water → Photosystem II → cytochrome complex → Photosystem I → NADPH, with carriers in between. 2 electrons (one water) make 1 NADPH and release ½ O₂.',eq:true,link:'Remember: these reactions use the water and release the oxygen.',wc:'In NADPH, delivered to the Calvin cycle'}
+];
+const LBL={c:{ps2:['Photosystem II'],ps1:['Photosystem I'],b6:['Cytochrome','complex'],pq:'carrier',pc:'carrier',fd:'carrier',fnr:'enzyme',atp:'ATP synthase'}};
+function drawLight(i,q,t){
+  const g=geo(),P=pts(g),S=lightState(i,q,g,P),ink=css('--ink'),soft=css('--soft'),bg=css('--bg'),stroma=css('--stroma'),lum=css('--lumen'),head=css('--head'),tail=css('--tail'),M=LBL[mode];
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=stroma;cx.fillRect(0,0,W,H);
+  // lumen: colour deepens with the H⁺ load
+  const n=LUMEN[i],nShow=n+(i===1?2*seg(q,.5,.85):i===5?2*seg(q,.3,.9):0)-(S.out===1?5*lin(q,.2,.8):S.out===2?5:0);
+  cx.fillStyle=lum;cx.fillRect(0,g.y1,W,H-g.y1);cx.fillStyle=`rgba(30,167,201,${0.06+cl((nShow-30)/12)*0.16})`;cx.fillRect(0,g.y1,W,H-g.y1);
+  if(i===10){cx.strokeStyle=`rgba(30,167,201,${0.55+0.4*Math.sin(t*4)})`;cx.lineWidth=5;cx.strokeRect(3,g.y1+3,W-6,H-g.y1-6);}
+  const gradTags=()=>{if(i!==10)return;const a=seg(q,.1,.35),bx2=W*0.42;cx.globalAlpha=a;
+    const box=(txt,sub,y,bg,fg)=>{cx.font='800 17px Archivo,sans-serif';const w1=cx.measureText(txt).width;cx.font='14px "Atkinson Hyperlegible",sans-serif';const w2=cx.measureText(sub).width;const w=Math.max(w1,w2)+24;
+      cx.fillStyle=bg;cx.beginPath();cx.roundRect(bx2-w/2,y-20,w,44,10);cx.fill();cx.fillStyle=fg;cx.textAlign='center';cx.font='800 17px Archivo,sans-serif';cx.fillText(txt,bx2,y);cx.font='14px "Atkinson Hyperlegible",sans-serif';cx.fillText(sub,bx2,y+17);};
+    box('LOW H⁺ concentration','stroma: few H⁺',Math.max(30,g.y0*0.45),'rgba(255,255,255,.92)','#1d2a44');
+    box('HIGH H⁺ concentration','lumen: lots of H⁺ (acidic)',g.y1+(H-g.y1)*0.5,'rgba(16,110,140,.92)','#fff');
+    const f=seg(q,.45,.8);cx.globalAlpha=f;cx.strokeStyle='#1ea7c9';cx.fillStyle='#1ea7c9';cx.lineWidth=6;cx.lineCap='round';
+    const ax2=X.atp*W,yS=g.y1+(H-g.y1)*0.5,x0=bx2+130;cx.beginPath();cx.moveTo(x0,yS);cx.quadraticCurveTo(ax2-10,yS,ax2-6,g.y1+16);cx.stroke();
+    cx.beginPath();cx.moveTo(ax2-6,g.y1+4);cx.lineTo(ax2-18,g.y1+22);cx.lineTo(ax2+6,g.y1+22);cx.fill();
+    label(cx,'H⁺ want to flow back out',(x0+ax2)/2,yS+26,'center','#0b5f78',null,14);cx.globalAlpha=1;};
+  membrane(g.y0,g.y1,head,tail);
+  // H⁺ at rest: few in the stroma, many in the lumen
+  STROMA.forEach(([u,v],k)=>hion(cx,u*W+Math.sin(t*0.5+k)*3,26+v*(g.y0-g.m*2.4-26)+Math.cos(t*0.6+k)*3,0.9));
+  const skip=new Set(S.out?OUT5:[]);for(let k=0;k<n;k++){if(skip.has(k))continue;const sl=slots[k];hion(cx,sl.u*W+Math.sin(t*0.6+sl.a)*3,lumY(g,sl.v)+Math.cos(t*0.5+sl.a)*2);}
+  // water and O₂
+  if(S.water){const [wx,wy]=P.water;
+    if(S.split<1){cx.globalAlpha=1-S.split;drawWater(wx,wy,S.split);cx.globalAlpha=1;label(cx,'H₂O',wx,wy+26,'center',ink,null,14);}
+    if(i===1&&q>.3){const f=seg(q,.3,.6),g2=seg(q,.55,.8),ox2=wx+20+f*14,oy=wy+16+f*12,fa=cl(1-(q-.92)*12);
+      cx.globalAlpha=fa;cx.fillStyle='#e03131';cx.beginPath();cx.arc(ox2-7,oy,7,0,7);cx.fill();
+      cx.globalAlpha=fa*g2;cx.beginPath();cx.arc(mix(ox2+60,ox2+6,g2),oy,7,0,7);cx.fill();cx.globalAlpha=fa;
+      label(cx,g2<1?'O':'O₂',ox2,oy+24,'center',ink,null,14);if(g2>0&&g2<1)label(cx,'O from another water',ox2+66,oy+5,'left',soft,null,12);cx.globalAlpha=1;}}
+  // proteins
+  const fl=k=>S.flash&&S.flash.x===k?Math.sin(S.flash.f*Math.PI):0;
+  [[P.ps2,fl(P.ps2.x),'#a8743c','#6f4718',1.3],[P.ps1,fl(P.ps1.x),'#e0675a','#a83a30',2.1]].forEach(([p,glow,fc,tc,sd])=>{
+    if(glow>0){cx.fillStyle=`rgba(255,214,70,${glow*0.5})`;cx.beginPath();cx.ellipse(p.x,p.y,p.rx*1.35,p.ry*1.45,0,0,7);cx.fill();}
+    blob(cx,p.x,p.y,p.rx,p.ry,sd,fc,tc,tc);});
+  blob(cx,P.b6.x,P.b6.y,P.b6.rx,P.b6.ry,3.7,'#e6e9ee','#9aa3ae','#b3bac4');
+  blob(cx,S.pq[0],S.pq[1],P.pqr*1.25,P.pqr*0.8,4.4,'#e7b3e0','#a8649e');
+  blob(cx,S.pc[0],S.pc[1],Math.max(13,P.m*0.36),Math.max(12,P.m*0.32),5.1,'#e6e9ee','#9aa3ae');
+  blob(cx,S.fd[0],S.fd[1],P.fdr,P.fdr*0.9,6.3,'#f4f6f8','#8e99a8');
+  blob(cx,P.fnr.x,P.fnr.y,P.fnr.rx,P.fnr.ry,7.2,'#ffffff','#2f9e5b');
+  // ATP synthase (purple, like the slide)
+  const ax=P.ax,aw=P.aw,hy=P.hy,hr=P.hr;
+  cx.fillStyle='#5f63c4';cx.beginPath();cx.roundRect(ax-aw/2,g.y0-6,aw,g.m+12,9);cx.fill();
+  cx.save();cx.beginPath();cx.roundRect(ax-aw/2,g.y0-6,aw,g.m+12,9);cx.clip();cx.fillStyle='rgba(255,255,255,.25)';
+  const sp=aw/4,off=((S.rot/(Math.PI*2))*aw*1.5)%sp;for(let x=ax-aw/2-sp+off;x<ax+aw/2;x+=sp)cx.fillRect(x,g.y0-6,sp*0.42,g.m+12);cx.restore();
+  cx.fillStyle='#5f63c4';cx.fillRect(ax-5,hy,10,g.y0-hy);blob(cx,ax,hy,hr*1.15,hr,8.8,'#7a7ed6','#4a4ea8','#4a4ea8');
+  cx.strokeStyle='#2c2f7a';cx.lineWidth=4;cx.beginPath();cx.moveTo(ax,hy);cx.lineTo(ax+Math.cos(S.rot*2)*hr*0.5,hy+Math.sin(S.rot*2)*hr*0.5);cx.stroke();
+  // ADP + Pᵢ → ATP
+  const A=S.adp;if(A.a>0){const [px,py]=A.p;tagRect(cx,'ADP',px-14,py,1-A.mo,'#b9cf9a','#7c9a55');pi(cx,mix(px+26,px+6,A.mo),py,1-A.mo);tagOct(cx,'ATP',px,py,A.mo,0.8+0.2*A.mo);}
+  if(S.adp2){tagRect(cx,'ADP',P.adpHome[0]-14,P.adpHome[1],0.95,'#b9cf9a','#7c9a55');pi(cx,P.adpHome[0]+26,P.adpHome[1],0.95);}
+  // static labels (drawn before the spotlight so they dim with their protein)
+  const lab=(arr,x,y,col,sz)=>arr.forEach((s,k)=>label(cx,s,x,y+(k-(arr.length-1)/2)*(sz+3)+sz*0.35,'center',col,null,sz));
+  lab(M.ps2,P.ps2.x,P.ps2.y-P.m*0.42,'#fff',P.ps2.rx>66?15:13);lab(M.ps1,P.ps1.x,P.ps1.y-P.m*0.42,'#fff',P.ps1.rx>62?15:13);
+  lab(M.b6,P.b6.x,P.b6.y+P.m*0.45,'#3b4452',13);label(cx,M.fnr,P.fnr.x,P.fnr.y+5,'center','#1f7a43',null,13);
+  label(cx,M.atp,ax,g.y1+24,'center',css('--ink'),null,14);
+  if(mode==='f'){label(cx,M.pq,S.pq[0],S.pq[1]+5,'center','#5c2b55',null,12);label(cx,M.pc,S.pc[0],S.pc[1]+5,'center','#3b4452',null,12);label(cx,M.fd,S.fd[0],S.fd[1]+5,'center','#3b4452',null,12);}
+  label(cx,'Stroma',12,24,'left',ink,null,16,700,true);label(cx,'Thylakoid space (lumen)',12,H-14,'left',ink,null,16,700,true);
+  // NADP⁺ tags
+  const N=S.nadp;if(i<=9&&N.a>0){const bob=i<9?Math.sin(t*1.5)*3:0;tagRect(cx,'NADP⁺',N.p[0],N.p[1]+bob,1-N.mo,'#d4e3f7','#6d8fbf');tagOct(cx,'NADPH',N.p[0],N.p[1],N.mo,0.85+0.15*N.mo);}
+  if(S.nadp2)tagRect(cx,'NADP⁺',P.nadpHome[0],P.nadpHome[1],S.nadp2*0.95,'#d4e3f7','#6d8fbf');
+  // spotlight on this step's part
+  spotlight(S.spots);
+  // orange electron path (track the electron)
+  const tr=getTrace(),cur=i>=10?9.99:i+q;
+  if(i>=1){cx.save();cx.strokeStyle=i>=10&&i<12?'rgba(240,138,36,.45)':'rgba(240,138,36,.85)';cx.lineWidth=3.5;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();let st=false;
+    for(const z of tr){if(z.i+z.q>cur)break;st?cx.lineTo(z.x,z.y):cx.moveTo(z.x,z.y);st=true;}cx.stroke();cx.restore();}
+  if(i===12){RECAP.forEach((r,k)=>{const z=tr.find(p2=>p2.i===r[0]&&p2.q>=r[1])||tr[tr.length-1],f=seg(q,k*0.06,k*0.06+0.12);if(f<=0)return;cx.globalAlpha=f;
+      cx.fillStyle='#1d2a44';cx.beginPath();cx.arc(z.x,z.y,11,0,7);cx.fill();cx.fillStyle='#fff';cx.font='700 12px "Atkinson Hyperlegible",sans-serif';cx.textAlign='center';cx.fillText(k+1,z.x,z.y+4);cx.globalAlpha=1;});
+    tagOct(cx,'NADPH',P.fnr.x,34,seg(q,.6,.8));tagOct(cx,'ATP',P.ax,34,seg(q,.65,.85));if(q>.7)label(cx,'to the Calvin cycle ↑',P.fnr.x-48,39,'right',ink,stroma,13);}
+  // light arrows
+  if(i===0||i===12){[P.ps2,P.ps1].forEach(p=>lightArrow(cx,p.x-p.rx*1.2,52,p.x-p.rx*0.3,p.y-p.ry*0.85,1,null,true));}
+  S.photons.forEach(ph=>{if(ph.f<=0||ph.f>=1.001)return;const p=ph.x===P.ps2.x?P.ps2:P.ps1;lightArrow(cx,p.x-p.rx*1.25-ph.k*22,46,p.x-p.rx*0.3+ph.k*14,p.y-p.ry*0.85,ph.f,120,ph.k===0);});
+  // other electrons streaming along the same path: this happens over and over
+  {let lbl=0;const tr0=getTrace(),N0=tr0.length,me=i===9?S.nadp.e1:S.e;let lo=0,hi=N0;while(lo<hi){const md=(lo+hi)>>1;if(tr0[md].i+tr0[md].q<=i+q)lo=md+1;else hi=md;}const curI0=i>=10?N0-1:lo;
+    for(let k=0;k<5;k++){const curI=curI0,ix=((curI-(k+1)*Math.floor(N0/6))%N0+N0)%N0,z=tr0[ix];if(!z)continue;
+    if(me&&Math.hypot(z.x-me.x,z.y-me.y)<34)continue;if(i===9&&Math.hypot(z.x-S.nadp.e2.x,z.y-S.nadp.e2.y)<34)continue;
+    const fade=Math.min(1,ix/20,(N0-ix)/20);electron(cx,z.x,z.y,z.E,false,0.72*fade,true);if((i===0||i===12)&&!lbl&&fade>0.9){lbl=1;label(cx,'other electrons',z.x,z.y-17,'center',css('--soft'),css('--bg'),12);}}}
+
+  // moving H⁺
+  S.h.forEach(([p,a,lb])=>{if(a>0){cx.globalAlpha=a*0.9;cx.strokeStyle='#ffffff';cx.lineWidth=3;cx.beginPath();cx.arc(p[0],p[1],10,0,7);cx.stroke();cx.strokeStyle='#1ea7c9';cx.lineWidth=1.5;cx.beginPath();cx.arc(p[0],p[1],12.5,0,7);cx.stroke();cx.globalAlpha=1;}hion(cx,p[0],p[1],a,lb);});
+  gradTags();
+  // electrons: ours ringed, its partner from the same water just behind
+  if(S.e&&i>0){const e=S.e;electron(cx,e.x,e.y,e.E,true);label(cx,mode==='c'?'our e⁻':'e⁻',e.x+16,e.y+5,'left',ink,bg,13);}
+  if(i===9){const n2=S.nadp;if(n2.mo<1){if(!n2.e2.hide)electron(cx,n2.e2.x,n2.e2.y,n2.e2.E,false,(1-n2.mo)*lin(q,.38,.42),true);electron(cx,n2.e1.x,n2.e1.y,n2.e1.E,true,1-n2.mo,true);if(n2.h)hion(cx,n2.h[0][0],n2.h[0][1],n2.h[1],true);}
+    if(q<.38)label(cx,mode==='c'?'our e⁻':'e⁻',n2.e1.x-14,n2.e1.y+4,'right',ink,bg,13);if(q>.4&&q<.6)label(cx,'next e⁻',n2.e2.x,n2.e2.y+24,'center',ink,bg,12);
+    const parts=[['NADP⁺',0],[' + e⁻',.38],[' + e⁻',.6],[' + H⁺',.72],['  →  NADPH',.83]],ea=q<.9?1:1-(q-.9)*10;
+    cx.font='700 17px "Atkinson Hyperlegible",sans-serif';const tw=parts.reduce((a,p2)=>a+cx.measureText(p2[0]).width,0);let ex0=cl(P.nadpDock[0]-tw-60,8,W-tw-8);const ey=P.nadpDock[1]-58;
+    cx.globalAlpha=ea*0.95;cx.fillStyle=bg;cx.beginPath();cx.roundRect(ex0-10,ey-21,tw+20,32,10);cx.fill();
+    parts.forEach(([txt,thr])=>{const on=q>=thr;cx.globalAlpha=ea*(on?1:0.28);cx.fillStyle=txt.includes('NADPH')?'#b38600':txt.includes('e⁻')?'#d9700f':txt.includes('H⁺')?'#1a8fae':ink;cx.textAlign='left';cx.fillText(txt,ex0,ey);ex0+=cx.measureText(txt).width;});cx.globalAlpha=1;}
+  // active labels redrawn crisp
+  if(mode==='c'){if(i===4)label(cx,'carrier',S.pq[0],S.pq[1]-P.pqr-8,'center',ink,tail,13);if(i===6)label(cx,'carrier',S.pc[0],S.pc[1]+P.m*0.36+16,'center',ink,lum,13);if(i===8)label(cx,'carrier',S.fd[0],S.fd[1]-P.fdr-8,'center',ink,stroma,13);}
+  if(i===11)label(cx,'H⁺ flow →',ax-aw/2-10,g.mid+5,'right',ink,tail,13);
+  if(S.inset)drawInset(S.inset,P,g,i,q,t);
+}
+function drawWater(x,y,f){cx.fillStyle='#e03131';cx.beginPath();cx.arc(x,y,8,0,7);cx.fill();cx.fillStyle='#ffffff';cx.strokeStyle='#8a94a6';cx.lineWidth=1;
+  [[-8-f*10,6+f*6],[8+f*10,6+f*6]].forEach(([a,b])=>{cx.beginPath();cx.arc(x+a,y+b,5,0,7);cx.fill();cx.stroke();});}
+function membrane(y0,y1,head,tail){cx.fillStyle=tail;cx.fillRect(0,y0,W,y1-y0);cx.strokeStyle=rgba(css('--soft'),0.25);cx.lineWidth=1;
+  const r=Math.max(3.5,(y1-y0)*0.11),sx=r*2.2;for(let x=r;x<W;x+=sx){cx.beginPath();cx.moveTo(x-1.5,y0+r*2);cx.lineTo(x-1.5,(y0+y1)/2-2);cx.moveTo(x+1.5,y0+r*2);cx.lineTo(x+1.5,(y0+y1)/2-2);cx.moveTo(x-1.5,y1-r*2);cx.lineTo(x-1.5,(y0+y1)/2+2);cx.moveTo(x+1.5,y1-r*2);cx.lineTo(x+1.5,(y0+y1)/2+2);cx.stroke();}
+  cx.fillStyle=head;for(let x=r;x<W;x+=sx){cx.beginPath();cx.arc(x,y0+r,r,0,7);cx.fill();cx.beginPath();cx.arc(x,y1-r,r,0,7);cx.fill();}}
+/* close-up of a photosystem, as in the slides: chlorophyll molecules, lightning zigzag, our electron */
+function drawInset(I,P,g,i,q,t){
+  const p=I.ps==='ii'?P.ps2:P.ps1,w=Math.min(300,Math.max(220,W*0.26)),h=Math.min(150,g.y0-g.m*0.4-10),x0=cl(p.x+p.rx*0.5-w*0.15,8,W-w-8),y0=8,s=Math.min(w/300,h/150),cxi=x0+w*0.52,cyi=y0+h*0.56;
+  const a=seg(q,0,.12);cx.globalAlpha=a;
+  cx.strokeStyle='#4b8f9e';cx.lineWidth=4;cx.lineCap='round';cx.beginPath();const sx2=p.x,sy2=p.y-p.ry*0.95,ex2=x0+w*0.25,ey2=y0+h;cx.moveTo(sx2,sy2);cx.quadraticCurveTo(sx2-10,ey2+10,ex2,ey2+2);cx.stroke();
+  cx.fillStyle=css('--bg');cx.strokeStyle='#4b8f9e';cx.lineWidth=2;cx.beginPath();cx.roundRect(x0,y0,w,h,12);cx.fill();cx.stroke();
+  label(cx,'Close-up: '+(I.ps==='ii'?'Photosystem II':'Photosystem I'),x0+10,y0+18,'left',css('--soft'),null,12);
+  const S2=(px,py)=>[cxi+px*s,cyi+py*s];
+  const ant=[[-58,-16],[-14,-30],[34,-24],[-40,10],[22,6]];
+  ant.forEach(([ax2,ay2])=>{const [X2,Y2]=S2(ax2,ay2);cx.fillStyle='#d7e8b0';cx.strokeStyle='#9cbf6e';cx.lineWidth=1.5;cx.beginPath();cx.ellipse(X2,Y2,32*s,15*s,0,0,7);cx.fill();cx.stroke();});
+  const [rx2,ry2]=S2(-4,34);cx.fillStyle='#9ccc5a';cx.strokeStyle='#6c9c33';cx.beginPath();cx.ellipse(rx2,ry2,52*s,20*s,0,0,7);cx.fill();cx.stroke();
+    label(cx,'chlorophyll molecules',x0+w-10,y0+h-10,'right','#6f8f45',null,12);
+  // lightning zigzag
+  const zz=[[-120,-70],[-58,-18],[-14,-28],[-40,8],[22,6],[-4,30]].map(([a2,b2])=>S2(a2,b2));
+  let hopF=0,exF=0,waterF=0;
+  if(I.kind==='hop')hopF=I.f;else if(I.kind==='excite'){hopF=1;exF=seg(q,.15,.7);}else if(I.kind==='both'){hopF=lin(q,.2,.55);exF=seg(q,.55,.85);}else if(I.kind==='water'){waterF=seg(q,.35,.9);}
+  if(hopF>0){const L=zz.length-1,len=hopF*L;[[7,'#e08a00'],[4,'#ffd23f']].forEach(([lw,col])=>{cx.strokeStyle=col;cx.lineWidth=lw;cx.lineJoin='round';cx.beginPath();cx.moveTo(zz[0][0],zz[0][1]);
+      for(let k=1;k<=Math.ceil(len);k++){const f=Math.min(1,len-(k-1));const pnt=L2(zz[k-1],zz[k],f);cx.lineTo(pnt[0],pnt[1]);}cx.stroke();});
+    if(hopF<0.2)label(cx,'Light',zz[0][0]+4,zz[0][1]-4,'left',css('--ink'),null,12);}
+  // our electron in its chlorophyll
+  const [ex3,ey3]=[rx2+8*s,ry2];
+  if(I.kind==='water'){const [wx,wy]=S2(-120,24),pf=L2([wx+14,wy],[ex3,ey3],waterF);
+    cx.globalAlpha=a*(1-seg(q,.3,.5));drawWater(wx,wy,0);if(q<.42)label(cx,'H₂O',wx,wy+24,'center',css('--ink'),null,12);cx.globalAlpha=a;
+    if(q>.4){const [ox3,oy3]=S2(-108,56);cx.fillStyle='#e03131';cx.beginPath();cx.arc(ox3-12,oy3,5,0,7);cx.arc(ox3-3,oy3,5,0,7);cx.fill();label(cx,'O₂  +  H⁺',ox3+6,oy3+4,'left',css('--ink'),null,12);}
+    electron(cx,pf[0],pf[1],1,true,a,true);}
+  else{const E=I.kind==='hop'?(I.ps==='ii'?1:3.4):mix(I.ps==='ii'?1:3.4,I.ps==='ii'?7.2:9.8,exF);electron(cx,ex3,ey3,E,true,a,true);
+    label(cx,exF>.6?'excited state':'ground state',rx2+52*s,ry2+4,'left',exF>.6?'#d9700f':'#4f7a22',null,12);}
+  cx.globalAlpha=1;
+}
+/* the electron's whole trip, sampled once; used for the orange path, the energy graph and the recap */
+let trace=null;
+const RECAP=[[0,0],[1,1],[4,.5],[5,.25],[6,.6],[6,.95],[8,.5],[9,.6]];
+function getTrace(){if(trace&&trace.W===W&&trace.H===H)return trace.pts;const g=geo(),P=pts(g),out=[];
+  for(let i=0;i<=9;i++)for(let k=0;k<=60;k++){const q=k/60;if(i===9&&q>.8)break;const S=lightState(i,q,g,P),e=i===9?S.nadp.e1:S.e;if(e)out.push({i,q,x:e.x,y:e.y,E:e.E});}
+  trace={W,H,pts:out};return out;}
+const ENL={c:[[0,0,'H₂O'],[2,0,'PSII'],[3,1,'excited state'],[5,.4,'cytochrome'],[6,.95,'PSI'],[7,1,'excited state'],[9,.7,'NADPH']]};
+function drawEn(i,q){
+  const w=EW,h=EH;if(!w)return;const ink=css('--ink'),soft=css('--soft'),line=css('--line'),pan=css('--panel');
+  ex.setTransform(dpr,0,0,dpr,0,0);ex.clearRect(0,0,w,h);
+  const top=h>=110?26:12,bot=h>=110?22:18,Y=E=>top+(10.5-E)/10.5*(h-top-bot),tr=getTrace();
+  ex.strokeStyle=soft;ex.lineWidth=1.5;ex.beginPath();ex.moveTo(34,10);ex.lineTo(34,h-bot+4);ex.lineTo(w-10,h-bot+4);ex.stroke();
+  ex.save();ex.translate(18,(top+h-bot)/2);ex.rotate(-Math.PI/2);label(ex,'Energy',0,4,'center',ink,null,13);ex.restore();
+  const tall=h>=110;if(tall)label(ex,'Our electron’s energy',44,18,'left',ink,null,14);
+  const cur=i>=10?99:i+q;
+  for(let k=1;k<tr.length;k++){const a=tr[k-1],b=tr[k],up=(b.i===3||b.i===7)&&b.E>a.E+0.01,dn=b.i+b.q<=cur;
+    ex.strokeStyle=dn?(up?'#e6a700':'#e0566a'):line;ex.lineWidth=dn?4:2.5;ex.lineCap='round';ex.beginPath();ex.moveTo(a.x,Y(a.E));ex.lineTo(b.x,Y(b.E));ex.stroke();}
+  if(w>620&&tall){const s=tr.find(z=>z.i===5&&z.q>=.2);if(s)label(ex,'energy lost → pumps H⁺',s.x+40,Y(s.E)-26,'left','#b0285a',pan,12);
+    [[3,.5],[7,.7]].forEach(([si,sq])=>{const l=tr.find(z=>z.i===si&&z.q>=sq);if(l)label(ex,'light',l.x-10,Y(l.E)+4,'right','#a87900',pan,12);});}
+  ENL[mode].forEach(([si,sq,s])=>{if(!tall&&(s==='cytochrome'||s==='excited state'))return;const z=tr.find(p=>p.i===si&&p.q>=sq)||tr[tr.length-1];if(w<620&&mode==='f'&&['PQ','PC','Fd','P680*','P700*'].includes(s))return;
+    const below=z.E<5&&s!=='cytochrome'&&s!=='Cyt b6f';label(ex,s,z.x+(s==='PSI'||s==='P700'?-8:0),below?Y(z.E)+16:Y(z.E)-8,s==='PSI'||s==='P700'?'right':'center',ink,pan,12);});
+  if(i<=9){const g=geo(),P=pts(g),S=lightState(i,q,g,P),e=i===9?S.nadp.e1:S.e;if(e)electron(ex,e.x,Y(e.E),e.E*0.6,true,1,true);}
+}
+
+/* =====================================================================
+   SCENE 2: CALVIN CYCLE
+   ===================================================================== */
+function cgeo(){const k=cl(Math.min(W/1100,H/560),0.6,1.05),bw=cl(W*0.19,124,205),cx0=bw+(W-bw)*0.52,cy0=H*0.5,rx=Math.min((W-bw)*0.31,H*0.62),ry=H*0.34;
+  const at=d=>[cx0+rx*Math.cos(d*Math.PI/180),cy0+ry*Math.sin(d*Math.PI/180)];
+  return{k,bw,cx0,cy0,rx,ry,at,F:at(270),Rd:at(30),Rg:at(150),poolR:at(210),poolP:at(330),poolG:at(90),thy:[Math.max(46,W*0.07),H*0.5],out:[W+60,H-24]};}
+const CB=13;
+function chain(n,c,k){const sp=CB*k,o=-(n-1)*sp/2;return Array.from({length:n},(_,j)=>[c[0]+o+j*sp,c[1]]);}
+function slotsOf(c,n,wC,k){const out=[];if(n<=3){for(let j=0;j<n;j++)out.push([c[0],c[1]+(j-(n-1)/2)*26*k]);}
+  else{const rows=Math.ceil(n/2);for(let j=0;j<n;j++){const col=j%2,row=Math.floor(j/2);out.push([c[0]+(col-0.5)*(wC*CB*k+22*k),c[1]+(row-(rows-1)/2)*24*k]);}}return out;}
+function phos(c,x,y,k,a){if(a<=0)return;const ga=c.globalAlpha;c.globalAlpha=ga*a;c.fillStyle='#e8890c';c.beginPath();c.arc(x,y,6.5*k,0,7);c.fill();c.fillStyle='#fff';c.font=`700 ${Math.round(9*k+1)}px "Atkinson Hyperlegible",sans-serif`;c.textAlign='center';c.fillText('P',x,y+3.5*k);c.globalAlpha=ga;}
+function mol(c,ptsA,P,glow,a,k){if(a<=0||!ptsA.length)return;c.globalAlpha=a;const cc=css('--cc');
+  if(glow>0){c.fillStyle=`rgba(255,200,40,${0.4*glow})`;const x0=ptsA[0][0],x1=ptsA[ptsA.length-1][0],y=ptsA[0][1];c.beginPath();c.roundRect(Math.min(x0,x1)-12*k,y-12*k,Math.abs(x1-x0)+24*k,24*k,12*k);c.fill();}
+  c.strokeStyle=cc;c.lineWidth=2.5*k;c.beginPath();ptsA.forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
+  (P||[]).forEach(j=>{const p=ptsA[j];if(!p)return;c.strokeStyle='#e8890c';c.lineWidth=2;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0],p[1]-6*k);c.stroke();phos(c,p[0],p[1]-12*k,k,1);});
+  ptsA.forEach(p=>{c.fillStyle=cc;c.beginPath();c.arc(p[0],p[1],6*k,0,7);c.fill();});c.globalAlpha=1;}
+function co2(c,x,y,k,oa){const cc=css('--cc');c.globalAlpha=oa;c.fillStyle='#e03131';c.beginPath();c.arc(x-11*k,y,5*k,0,7);c.arc(x+11*k,y,5*k,0,7);c.fill();c.globalAlpha=1;c.fillStyle=cc;c.beginPath();c.arc(x,y,6*k,0,7);c.fill();}
+const CCL=[
+ {ph:'Overview',t:'The big picture',dur:5,c:'The Calvin cycle happens in the stroma. It uses ATP and NADPH from the light-dependent reactions to build CO₂ into a 3-carbon sugar, triose phosphate. We follow 3 turns (3 CO₂).',eq:true,link:'Remember: the Calvin cycle uses the CO₂ and makes the sugar.',cc:'15 carbons waiting in 3 RuBP (5 C each)',ec:'Waiting in ATP and NADPH'},
+ {ph:'Fixation',t:'CO₂ is attached to RuBP',dur:6,c:'CO₂ diffuses in. The enzyme rubisco attaches each CO₂ to a 5-carbon sugar, RuBP. This is carbon fixation, and it makes an unstable 6-carbon molecule.',link:'Remember: CO₂ is a reactant in the overall equation. This is where it is used.',cc:'15 C in RuBP + 3 C from CO₂ = 18 C',ec:'No energy added yet'},
+ {ph:'Fixation',t:'Each 6-carbon molecule splits',dur:5,c:'Each 6-carbon molecule splits into two 3-carbon molecules called 3-PGA. Count the beads: 15 + 3 = 18 carbons.',link:'',cc:'18 C in 6 × 3-PGA',ec:'No energy added yet'},
+ {ph:'Reduction',t:'ATP adds a phosphate',dur:9,c:'6 ATP arrive from the light-dependent reactions. Each one gives a phosphate to a 3-PGA. The leftover ADP + Pᵢ go back to the thylakoid to be recharged into ATP.',link:'',cc:'18 C, now with extra phosphates',ec:'Energy from ATP goes into the 3-carbon molecules'},
+ {ph:'Reduction',t:'NADPH hands over its electrons',dur:10,c:'6 NADPH arrive from the light-dependent reactions. Each gives its 2 high-energy electrons (and an H⁺) to a molecule, and a phosphate pops off, making triose phosphate. The empty NADP⁺ goes back to be recharged.',link:'OIL RIG: the carbon molecules are reduced (gain electrons), and NADPH is oxidized.',cc:'18 C in 6 triose phosphates',ec:'High-energy electrons from NADPH are now in triose phosphate'},
+ {ph:'Output',t:'One triose phosphate leaves',dur:4.5,c:'1 of the 6 triose phosphates leaves the cycle. Cells use it to build glucose, sucrose and starch. 2 triose phosphates make 1 glucose.',link:'Remember: the C₆H₁₂O₆ in the overall equation is built from triose phosphates.',cc:'3 C leave · 15 C stay in the cycle',ec:'Stored in the bonds of the sugar that leaves'},
+ {ph:'Regeneration',t:'RuBP is rebuilt',dur:9,c:'The other 5 triose phosphates (15 carbons) are rearranged into 3 RuBP, using 3 more ATP from the light-dependent reactions. The ADP goes back, and the cycle is ready for more CO₂.',link:'',cc:'15 C rearranged: 5 × 3 C → 3 × 5 C',ec:'Energy from ATP goes into RuBP'},
+ {ph:'Recap',t:'One full set of turns',dur:6,c:'3 CO₂ in → 1 triose phosphate out, using 9 ATP and 6 NADPH. ADP, phosphate and NADP⁺ go back to the thylakoid to be recharged.',eq:true,link:'Remember: CO₂ is reduced and water is oxidized, so solar energy ends up stored in sugar.',cc:'3 C in from CO₂ → 3 C out in triose phosphate',ec:'Solar energy is now stored in sugar'}
+];
+
+/* the light-dependent reactions, drawn as a big panel: what they send in, and what comes back to be recharged */
+function stockAt(i,q){const n=(f)=>[0,1,2,3,4,5].filter(f).length;let atpOut=0,nOut=0,adp=0,nadp=0;
+  atpOut+=i>3?6:i===3?n(j=>q>=.04+j*.04):0;atpOut+=i>6?3:(i===6&&q>=.55)?3:0;
+  nOut=i>4?6:i===4?n(j=>q>=.03+j*.04):0;
+  adp+=i>3?6:i===3?n(j=>q>=.84+j*.03):0;adp+=i>6?3:(i===6&&q>=.999)?3:0;
+  nadp=i>4?6:i===4?n(j=>q>=.8+j*.03):0;return{atp:9-atpOut,nadph:6-nOut,adp,nadp};}
+function lrPanel(G,i,q,t){const k=G.k,bx=8,bw=G.bw,by=Math.max(40,H*0.12),bh=Math.min(H-by-30,H*0.76),st=stockAt(i,q),ink=css('--ink'),soft=css('--soft');
+  const sendOn=(i===3&&q<.6)||(i===4&&q<.55)||(i===6&&q>.5&&q<.75),backOn=(i===3&&q>.64)||(i===4&&q>.6)||(i===6&&q>.8);
+  cx.fillStyle=css('--bg');cx.strokeStyle='#2f9e5b';cx.lineWidth=2.5;cx.beginPath();cx.roundRect(bx,by,bw,bh,12);cx.fill();cx.stroke();
+  const half=by+bh*0.52;cx.setLineDash([6,5]);cx.strokeStyle=css('--line');cx.lineWidth=1.5;cx.beginPath();cx.moveTo(bx+10,half);cx.lineTo(bx+bw-10,half);cx.stroke();cx.setLineDash([]);
+  const glow=(y0,y1,on)=>{if(!on)return;cx.strokeStyle=`rgba(230,167,0,${0.55+0.4*Math.sin(t*6)})`;cx.lineWidth=4;cx.beginPath();cx.roundRect(bx+3,y0,bw-6,y1-y0,10);cx.stroke();};
+  glow(by+3,half-3,sendOn);glow(half+3,by+bh-3,backOn);
+  // small thylakoid stack
+  label(cx,'From the light-',bx+10,by+20,'left','#1f7a43',null,13);label(cx,'dependent reactions',bx+10,by+36,'left','#1f7a43',null,13);
+  const row=(y,draw,n)=>{draw(bx+bw*0.36,y);label(cx,'× '+n,bx+bw*0.66,y+6,'left',ink,null,17);};
+  const r1=by+bh*0.27,r2=by+bh*0.42,r3=half+bh*0.25,r4=half+bh*0.38;
+  row(r1,(x,y)=>tagOct(cx,'ATP',x,y,1,0.82),st.atp);row(r2,(x,y)=>tagOct(cx,'NADPH',x,y,1,0.72),st.nadph);
+  label(cx,'Back to be',bx+10,half+20,'left',soft,null,13);label(cx,'recharged',bx+10,half+36,'left',soft,null,13);
+  row(r3,(x,y)=>tagRect(cx,'ADP + Pᵢ',x,y,1,'#b9cf9a','#7c9a55',0.7),st.adp);row(r4,(x,y)=>tagRect(cx,'NADP⁺',x,y,1,'#d4e3f7','#6d8fbf',0.72),st.nadp);
+  return{inP:[bx+bw-4,(r1+r2)/2],outP:[bx+bw-4,(r3+r4)/2]};}
+function bigArrow(a,b,lift,on,lab,isIn,t){const c2=[(a[0]+b[0])/2,(a[1]+b[1])/2-lift];cx.save();cx.lineCap='round';
+  cx.strokeStyle=on?(isIn?'rgba(230,167,0,.9)':'rgba(124,154,85,.9)'):'rgba(150,150,150,.18)';cx.lineWidth=on?7:4;
+  if(on){cx.setLineDash([14,9]);cx.lineDashOffset=-t*30;}
+  cx.beginPath();cx.moveTo(a[0],a[1]);cx.quadraticCurveTo(c2[0],c2[1],b[0],b[1]);cx.stroke();cx.setLineDash([]);
+  const dx=b[0]-c2[0],dy=b[1]-c2[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,hs=on?14:9;cx.fillStyle=cx.strokeStyle;cx.beginPath();cx.moveTo(b[0]+ux*4,b[1]+uy*4);cx.lineTo(b[0]-ux*hs-uy*hs*0.6,b[1]-uy*hs+ux*hs*0.6);cx.lineTo(b[0]-ux*hs+uy*hs*0.6,b[1]-uy*hs-ux*hs*0.6);cx.fill();
+  if(on&&lab){const m=[0.25*a[0]+0.5*c2[0]+0.25*b[0],0.25*a[1]+0.5*c2[1]+0.25*b[1]];label(cx,lab,m[0],m[1]+(isIn?-8:16),'center',css('--ink'),css('--stroma'),13);}
+  cx.restore();}
+function drawCalvin(i,q,t){
+  const G=cgeo(),k=G.k,ink=css('--ink'),soft=css('--soft'),bg=css('--bg'),stroma=css('--stroma'),f=mode==='f';
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=stroma;cx.fillRect(0,0,W,H);
+  cx.save();cx.strokeStyle='rgba(47,158,91,.2)';cx.lineWidth=26*k;cx.beginPath();cx.ellipse(G.cx0,G.cy0,G.rx,G.ry,0,0,7);cx.stroke();
+  cx.strokeStyle='rgba(47,158,91,.6)';cx.lineWidth=3;cx.setLineDash([10,10]);cx.lineDashOffset=-(i===7?t*30:0);cx.beginPath();cx.ellipse(G.cx0,G.cy0,G.rx,G.ry,0,0,7);cx.stroke();cx.restore();
+  [300,60,180].forEach(d=>{const a=d*Math.PI/180,p=G.at(d),dx=-G.rx*Math.sin(a),dy=G.ry*Math.cos(a),dl=Math.hypot(dx,dy),tx=dx/dl,ty=dy/dl,s=10*k;cx.fillStyle='rgba(47,158,91,.75)';cx.beginPath();
+    cx.moveTo(p[0]+tx*s*1.4,p[1]+ty*s*1.4);cx.lineTo(p[0]-tx*s+Math.cos(a)*s,p[1]-ty*s+Math.sin(a)*s);cx.lineTo(p[0]-tx*s-Math.cos(a)*s,p[1]-ty*s-Math.sin(a)*s);cx.fill();});
+  const [Fx,Fy]=G.F;const rg=i===1?Math.sin(lin(q,.3,.9)*Math.PI):0;blob(cx,Fx,Fy,60*k,40*k,2.2,`rgba(86,119,184,${0.22+0.3*rg})`,'rgba(86,119,184,.5)');
+  label(cx,'rubisco',Fx-66*k,Fy+50*k,'center','#3d5a99',null,12);
+  const stn=[[G.F,'1 · Fixation',270],[G.Rd,'2 · Reduction',30],[G.Rg,'3 · Regeneration',150]];
+  stn.forEach(([p,s,d])=>{if(d===30){label(cx,'2 · Reduction',Math.min(p[0]+44*k,W-118),p[1]+5,'left',css('--ink'),css('--stroma'),16);return;}const x=d===270?p[0]-130*k:p[0],y=d===270?p[1]-30*k:p[1]+5*30*k*0.62+40*k;label(cx,s,x,y,'center',css('--ink'),null,16);});
+  if(W>=600)[[G.poolR,f?'RuBP (5 C)':'RuBP (5 carbons)',-1],[G.poolP,'3-PGA (3 C)',1],[G.poolG,i===5?'':(f?'G3P (triose phosphate)':'triose phosphate'),1]].forEach(([p,s,side])=>label(cx,s,p[0]+side*76*k,p[1]+(p===G.poolG?6:-44*k),side>0?'left':'right',soft,null,13));
+  label(cx,'CO₂ from the air',Fx+(W<640?0:120*k),24,'center',soft,null,13);
+  if(W>560)label(cx,'→ glucose, sucrose, starch',W-12,H-14,'right',soft,null,13);
+  label(cx,'Stroma',12,24,'left',ink,null,16,700,true);
+  // spotlight on the active station
+  const sp={1:[[Fx,Fy,170*k]],2:[[Fx,Fy,170*k],[G.poolP[0],G.poolP[1],140*k]],3:[[G.Rd[0]+30*k,G.Rd[1],190*k]],4:[[G.Rd[0]+30*k,G.Rd[1],200*k]],5:[[G.poolG[0]+120*k,G.poolG[1],230*k]],6:[[G.Rg[0]-20*k,G.Rg[1],190*k]]}[i]||[];
+  spotlight(sp,0.5);
+  const sR=slotsOf(G.poolR,3,5,k),sP=slotsOf(G.poolP,6,3,k),sG=slotsOf(G.poolG,6,3,k);
+  const col=(c,n,gp)=>Array.from({length:n},(_,j)=>[c[0],c[1]+(j-(n-1)/2)*gp*k]),stF=col([Fx,Fy],3,26),stRd=col(G.Rd,6,34),stRg5=col(G.Rg,5,32),stRg3=col(G.Rg,3,34);
+  const LR=lrPanel(G,i,q,t),thyIn=j=>[LR.inP[0],LR.inP[1]+(j%3-1)*5],thyOut=j=>[LR.outP[0],LR.outP[1]+(j%3-1)*5];
+  {const dRd=[G.Rd[0]-62*k,G.Rd[1]-10*k],dRg=[G.Rg[0]-62*k,G.Rg[1]-10*k],A=(i===0||i===7);
+    bigArrow(LR.inP,dRd,60,A||i===3||i===4,i===3?'ATP':i===4?'NADPH':'ATP + NADPH',true,t);
+    bigArrow([dRd[0],dRd[1]+26*k],LR.outP,-50,A||i===3||i===4,i===3?'ADP + Pᵢ':i===4?'NADP⁺':'ADP + Pᵢ, NADP⁺',false,t);
+    bigArrow([LR.inP[0],LR.inP[1]+10],[dRg[0],dRg[1]-14*k],22,A||i===6,A?'':'ATP',true,t);
+    bigArrow([dRg[0],dRg[1]+24*k],[LR.outP[0],LR.outP[1]-8],-10,A||i===6,A?'':'ADP + Pᵢ',false,t);}
+  if(i===0||i===7){sR.forEach(c=>mol(cx,chain(5,c,k),[0,4],0,1,k));
+}
+  else if(i===1){
+    sR.forEach((c,j)=>{const p=L2(c,stF[j],seg(q,0,.35)),ch=chain(5,p,k),m=seg(q,.72,.86);
+      const cf=seg(q,.2,.7),cs=[Fx+(j-1)*60*k,-20],ce=[ch[4][0]+CB*k,ch[4][1]],cp=cf<1?arc(cs,ce,cf,-30):ce;
+      if(m<1){mol(cx,ch,[0,4],0,1,k);if(q>.15)co2(cx,cp[0],cp[1],k,1-m);}
+      if(m>0)mol(cx,chain(6,[p[0]+CB*k/2,p[1]],k),[0,5],0,m,k);});}
+  else if(i===2){stF.forEach((c,j)=>{const sp2=seg(q,0,.3),mv=seg(q,.3,1),base=[c[0]+CB*k/2,c[1]];
+      const Lp=[base[0]-1.5*CB*k-sp2*10*k,base[1]],Rp=[base[0]+1.5*CB*k+sp2*10*k,base[1]],wig=q<.3?Math.sin(q*60)*2*k*(1-sp2):0;
+      mol(cx,chain(3,L2([Lp[0],Lp[1]+wig],sP[2*j],mv),k),[0],0,1,k);const rc=chain(3,L2([Rp[0],Rp[1]-wig],sP[2*j+1],mv),k);mol(cx,rc,[],0,1,k);const pp=L2(rc[2],rc[0],mv);cx.strokeStyle='#e8890c';cx.lineWidth=2;cx.beginPath();cx.moveTo(pp[0],pp[1]);cx.lineTo(pp[0],pp[1]-6*k);cx.stroke();phos(cx,pp[0],pp[1]-12*k,k,1);});}
+  else if(i===3){sP.forEach((c,j)=>{const p=L2(c,stRd[j],seg(q,0,.25)),ch=chain(3,p,k),pf=seg(q,.54,.64),dock=[p[0]-50*k,p[1]],s0=.04+j*.04;
+      const fin=seg(q,s0,s0+.3),b0=.66+j*.03,fb=seg(q,b0,b0+.18),pos=q<b0?arc(thyIn(j),dock,fin,60):arc(dock,thyOut(j),fb,-50);
+      mol(cx,ch,pf>=1?[0,2]:[0],0,1,k);
+      if(pf>0&&pf<1){const pp=L2([pos[0]+14*k,pos[1]],[ch[2][0],ch[2][1]-12*k],pf);phos(cx,pp[0],pp[1],k,1);}
+      const al=q<s0||fb>=1?0:1;if(pf<.5)tagOct(cx,'ATP',pos[0],pos[1],al,0.82*k);else tagRect(cx,'ADP',pos[0],pos[1],al,'#b9cf9a','#7c9a55',0.82*k);});}
+  else if(i===4){stRd.forEach((c,j)=>{const mv=seg(q,.8,1),p=L2(c,sG[j],mv),ch=chain(3,p,k),ef=seg(q,.4,.58),dock=[c[0]-74*k,c[1]],s0=.03+j*.04;
+      const fin=seg(q,s0,s0+.3),b0=.62+j*.03,fb=seg(q,b0,b0+.18),np=q<b0?arc(thyIn(j),dock,fin,60):arc(dock,thyOut(j),fb,-50);
+      const pf2=seg(q,.56,.72);mol(cx,ch,pf2<=0?[0,2]:[0],ef,1,k);
+      if(pf2>0&&pf2<1){phos(cx,ch[2][0]+pf2*20*k,ch[2][1]-12*k-pf2*30*k,k,1-pf2);if(pf2>.2)label(cx,'Pᵢ',ch[2][0]+pf2*20*k+12,ch[2][1]-pf2*30*k-14,'left',soft,null,11);}
+      const al=q<s0||fb>=1?0:1;if(q<.6)tagOct(cx,'NADPH',np[0],np[1],al,0.78*k);else tagRect(cx,'NADP⁺',np[0],np[1],al,'#d4e3f7','#6d8fbf',0.78*k);
+      if(ef>0&&ef<1){for(let e=0;e<2;e++){const ep=arc([np[0]+18*k+e*10*k,np[1]-10*k],[ch[1][0]+(e?7:-7)*k,ch[1][1]],ef,18);electron(cx,ep[0],ep[1],8,j===0&&e===0,1,true);}}
+      if(j===0&&ef>0&&ef<1)label(cx,mode==='c'?'our e⁻':'e⁻',ch[1][0],ch[1][1]-30*k-(1-ef)*20,'center',ink,bg,13);});}
+  else if(i===5){sG.forEach((c,j)=>{if(j===0){const p=arc(c,G.out,seg(q,.1,.85),60);mol(cx,chain(3,p,k),[0],1,1,k);}else mol(cx,chain(3,c,k),[0],1,1,k);});
+    if(q>.5)label(cx,'1 triose phosphate leaves →',W-12,H-36,'right',ink,stroma,15);}
+  else if(i===6){const m1=seg(q,0,.3),mr=seg(q,.3,.6),fa=seg(q,.55,.72),pg=seg(q,.72,.82),back=seg(q,.82,1),mv=seg(q,.82,1);
+    const startC=[],endC=[];for(let j=1;j<6;j++)chain(3,L2(sG[j],stRg5[j-1],m1),k).forEach(p=>startC.push(p));
+    stRg3.forEach(c=>chain(5,c,k).forEach(p=>endC.push(p)));
+    const dest=sR.map(c=>chain(5,c,k)),cur=endC.map((p,n)=>L2(p,dest[Math.floor(n/5)][n%5],mv));
+    if(mr<=0){for(let j=0;j<5;j++)mol(cx,startC.slice(j*3,j*3+3),[0],1,1,k);}
+    else if(mr<1){const cc=css('--cc');for(let j=0;j<5;j++)mol(cx,startC.slice(j*3,j*3+3),[],1,1-mr,k);
+      startC.forEach((p,n)=>{const e=L2(p,endC[n],ease(mr));cx.fillStyle=cc;cx.beginPath();cx.arc(e[0],e[1],6*k,0,7);cx.fill();});
+      for(let j=0;j<3;j++){const from=startC[j*3],to=endC[j*5],pp=L2([from[0],from[1]-12*k],[to[0],to[1]-12*k],mr);phos(cx,pp[0],pp[1],k,1);}
+      for(let j=3;j<5;j++){const from=startC[j*3];phos(cx,from[0]+mr*24*k,from[1]-12*k-mr*30*k,k,1-mr);}
+      for(let j=0;j<3;j++)mol(cx,endC.slice(j*5,j*5+5),[],0,mr,k);}
+    else{for(let j=0;j<3;j++){const ch=cur.slice(j*5,j*5+5);mol(cx,ch,pg>=1?[0,4]:[0],0,1,k);
+        const ap=q<.82?arc(thyIn(j),[stRg3[j][0]-5*CB*k/2-44*k,stRg3[j][1]],fa,40):arc([stRg3[j][0]-5*CB*k/2-44*k,stRg3[j][1]],thyOut(j),back,-30);
+        if(pg>0&&pg<1){const pp=L2([ap[0]+14*k,ap[1]],[ch[4][0],ch[4][1]-12*k],pg);phos(cx,pp[0],pp[1],k,1);}
+        const al=fa<=0?0:(q>.97?0:1);if(pg<.5)tagOct(cx,'ATP',ap[0],ap[1],al,0.72*k);else tagRect(cx,'ADP',ap[0],ap[1],al,'#b9cf9a','#7c9a55',0.72*k);}}}
+  const cnt=[15,18,18,18,18,15,15,15][i];label(cx,`carbons in the cycle: ${i===1?(q<.8?'15 + 3':'18'):i===5?(q<.5?'18':'15'):cnt}`,12,H-14,'left',ink,null,15);
+}
+
+/* =====================================================================
+   SIDE PANEL: inputs and outputs that tick off as they appear
+   ===================================================================== */
+const ITEMS={L:{in:[
+   {t:'Light',d:(i,q)=>{const n=(after(i,q,2,.35)?1:0)+(after(i,q,7,.3)?1:0);return[n>=2,n?`${n} of 2 photons`:'2 photons per electron'];},part:(i,q)=>after(i,q,2,.35)},
+   {t:'H₂O',d:(i,q)=>[after(i,q,1,.35),'']},
+   {t:'NADP⁺',d:(i,q)=>[after(i,q,9,.25),'']},
+   {t:'ADP + Pᵢ',d:(i,q)=>[after(i,q,11,.2),'']}],
+  out:[{t:'O₂',d:(i,q)=>[after(i,q,1,.7),'']},
+   {t:'NADPH',d:(i,q)=>[after(i,q,9,.82),'→ Calvin cycle']},
+   {t:'ATP',d:(i,q)=>[after(i,q,11,.84),'→ Calvin cycle']}]},
+ C:{in:[{t:'3 CO₂',d:(i,q)=>[after(i,q,1,.72),'']},
+   {t:'9 ATP',d:(i,q)=>{const n=(after(i,q,3,.6)?6:0)+(after(i,q,6,.8)?3:0);return[n>=9,`${n} of 9 used`];},part:(i,q)=>after(i,q,3,.6)},
+   {t:'6 NADPH',d:(i,q)=>[after(i,q,4,.58),'']}],
+  out:[{t:'1 triose phosphate',d:(i,q)=>[after(i,q,5,.8),'→ sugars']},
+   {t:'9 ADP + Pᵢ',d:(i,q)=>{const n=(after(i,q,3,.75)?6:0)+(after(i,q,6,.9)?3:0);return[n>=9,`${n} of 9 → thylakoid`];},part:(i,q)=>after(i,q,3,.75)},
+   {t:'6 NADP⁺',d:(i,q)=>[after(i,q,4,.7),'→ thylakoid']}]}};
+let lastSide='',prevDone={};
+function sideUI(){const it=ITEMS[scene];let html={in:'',out:''},keyStr='';
+  ['in','out'].forEach(k=>it[k].forEach((o,j)=>{const [done,sub]=o.d(idx,q),part=o.part&&o.part(idx,q),id=scene+k+j,isNew=done&&prevDone[id]===false;prevDone[id]=done;keyStr+=(done?1:part?2:0);
+    html[k]+=`<li class="${done?'done':''}${isNew?' new':''}"${part&&!done?' style="border-color:var(--gold)"':''}><span class="box">${done?'✓':''}</span><b>${o.t}${sub?` <small>${sub}</small>`:''}</b></li>`;}));
+  let trk='';
+  if(scene==='L'){const g=geo(),P=pts(g),S=lightState(idx,q,g,P),e=idx===9?S.nadp.e1:S.e,E=idx>=9?8.2:e?e.E:0;
+    const nL=Math.round(LUMEN[idx]+(idx===1?2*seg(q,.5,.85):idx===5?2*seg(q,.3,.9):0)-(S.out===1?5*lin(q,.2,.8):S.out===2?5:0));
+    trk=`<div><h3>H⁺ gradient <small>lumen vs stroma</small></h3><div class="bars"><span>Lumen</span><div class="gb"><i style="width:${nL/45*100}%"></i></div><b>${nL}</b><span>Stroma</span><div class="gb"><i style="width:${4/45*100}%"></i></div><b>4</b></div></div>`+`<p style="margin:0;font-size:13px;color:var(--soft)">Our electron: ${SCL[idx].wc}</p>`;}
+  else{const s=CCL[idx];trk=`<div><h3>Track the carbon</h3><p><b>${s.cc}</b></p></div><div><h3>Energy</h3><p>${s.ec}</p></div>`;}
+  const full=keyStr+trk;if(full===lastSide)return;lastSide=full;$('sin').innerHTML=html.in;$('sout').innerHTML=html.out;$('trk').innerHTML=trk;}
+
+
+
+/* =====================================================================
+   EXTENSION: two case studies that change the process, with higher-level questions
+   ===================================================================== */
+const FLOW=(mode)=>{const names=['H₂O','PSII','carrier','cytochrome','carrier','PSI','NADPH'],ws=[40,46,58,82,58,42,60],gap=13;let x=6;const n=names.map((t,k)=>{const c=x+ws[k]/2;x+=ws[k]+gap;return[t,c,ws[k]];});
+  let g=`<rect x="0" y="0" width="474" height="132" fill="#fffdf6"/><rect x="0" y="24" width="474" height="34" fill="#f8e3a6" opacity=".6"/><text x="237" y="15" font-size="11" text-anchor="middle" fill="#4a5568">electron path (orange)</text>`;
+  n.forEach(([t,c,w],k)=>{const col=t==='PSII'?'#a8743c':t==='PSI'?'#e0675a':t==='cytochrome'?'#c9ced6':t==='NADPH'?'#ffe066':t==='H₂O'?'#d4ecf7':'#e7b3e0';
+    g+=`<rect x="${c-w/2}" y="29" width="${w}" height="24" rx="8" fill="${col}"/><text x="${c}" y="45" font-size="11.5" text-anchor="middle" font-weight="700" fill="${t==='PSII'||t==='PSI'?'#fff':'#1d2a44'}">${t}</text>`;
+    if(k<n.length-1){const [,c2,w2]=n[k+1];g+=`<path d="M${c+w/2+1} 41 L${c2-w2/2-6} 41" stroke="#f08a24" stroke-width="2.5" marker-end="url(#ah)"/>`;}});
+  g+=`<text x="12" y="90" font-size="11.5" fill="#0b5f78" font-weight="700">H⁺ pumped into the lumen</text><path d="M168 86 L262 86" stroke="#1ea7c9" stroke-width="3" marker-end="url(#ahb)"/>`;
+  g+=`<rect x="268" y="74" width="92" height="24" rx="8" fill="#7a7ed6"/><text x="314" y="90" font-size="11.5" text-anchor="middle" fill="#fff" font-weight="700">ATP synthase</text><path d="M362 86 L398 86" stroke="#7a7ed6" stroke-width="2.5" marker-end="url(#ahp)"/><text x="424" y="91" font-size="13" text-anchor="middle" font-weight="800" fill="#1d2a44">ATP</text>`;
+  if(mode==='dcmu'){const c=(n[1][1]+n[1][2]/2+n[2][1]-n[2][2]/2)/2;g+=`<g stroke="#c92a2a" stroke-width="5" stroke-linecap="round"><path d="M${c-7} 32 L${c+7} 50 M${c+7} 32 L${c-7} 50"/></g><path d="M${c} 56 L${c} 106" stroke="#c92a2a" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${c}" y="120" font-size="12.5" text-anchor="middle" font-weight="800" fill="#c92a2a">DCMU blocks here</text>`;}
+  if(mode==='leak'){g+=`<path d="M215 96 C215 116 232 122 250 122" stroke="#c92a2a" stroke-width="3" fill="none" marker-end="url(#ahr)"/><text x="256" y="116" font-size="12.5" font-weight="800" fill="#c92a2a">H⁺ leak out,</text><text x="256" y="130" font-size="12.5" font-weight="800" fill="#c92a2a">skipping ATP synthase</text><g stroke="#c92a2a" stroke-width="4" stroke-linecap="round"><path d="M416 76 L432 94 M432 76 L416 94"/></g>`;}
+  return `<svg viewBox="0 0 474 132" role="img" aria-label="Diagram of the electron path and ATP synthase showing where the change acts" font-family="Atkinson Hyperlegible,sans-serif"><defs>
+  <marker id="ah" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#f08a24"/></marker>
+  <marker id="ahb" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#1ea7c9"/></marker>
+  <marker id="ahp" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#7a7ed6"/></marker>
+  <marker id="ahr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#c92a2a"/></marker></defs>${g}</svg>`;};
+const FIG1=`<svg viewBox="0 0 400 190" role="img" aria-label="Line graph: total oxygen released rises steadily for 3 minutes, then stays flat after DCMU is added" font-family="Atkinson Hyperlegible,sans-serif">
+  <rect width="400" height="190" fill="#fff"/><path d="M50 20 L50 150 L385 150" stroke="#4a5568" stroke-width="1.5" fill="none"/>
+  ${[0,1,2,3,4,5,6].map(t=>`<text x="${50+t*55}" y="166" font-size="11" text-anchor="middle" fill="#4a5568">${t}</text>`).join('')}
+  <text x="217" y="184" font-size="12" text-anchor="middle" fill="#1d2a44">Time with light on (minutes)</text>
+  <text x="16" y="85" font-size="12" text-anchor="middle" fill="#1d2a44" transform="rotate(-90 16 85)">Total O₂ released</text>
+  <path d="M215 22 L215 150" stroke="#c92a2a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="221" y="34" font-size="12" font-weight="700" fill="#c92a2a">DCMU added</text>
+  <path d="M50 150 L215 60 L385 60" stroke="#1f8a4c" stroke-width="3.5" fill="none"/></svg>`;
+const FIG2=`<svg viewBox="0 0 400 190" role="img" aria-label="Bar graph: with the uncoupler, ATP production falls to about 5 percent of normal while NADPH production stays about normal" font-family="Atkinson Hyperlegible,sans-serif">
+  <rect width="400" height="190" fill="#fff"/><path d="M50 20 L50 150 L385 150" stroke="#4a5568" stroke-width="1.5" fill="none"/>
+  ${[0,50,100].map(v=>`<text x="44" y="${150-v*1.1+4}" font-size="11" text-anchor="end" fill="#4a5568">${v}</text><path d="M50 ${150-v*1.1} L385 ${150-v*1.1}" stroke="#e2e8f0"/>`).join('')}
+  <text x="16" y="85" font-size="12" text-anchor="middle" fill="#1d2a44" transform="rotate(-90 16 85)">% of normal rate</text>
+  <rect x="90" y="40" width="44" height="110" fill="#8fbf8a"/><rect x="140" y="144.5" width="44" height="5.5" fill="#e8590c"/><text x="137" y="168" font-size="13" text-anchor="middle" font-weight="700" fill="#1d2a44">ATP made</text>
+  <rect x="245" y="40" width="44" height="110" fill="#8fbf8a"/><rect x="295" y="34.5" width="44" height="115.5" fill="#e8590c"/><text x="292" y="168" font-size="13" text-anchor="middle" font-weight="700" fill="#1d2a44">NADPH made</text>
+  <rect x="250" y="8" width="12" height="12" fill="#8fbf8a"/><text x="266" y="18" font-size="11" fill="#1d2a44">normal</text><rect x="314" y="8" width="12" height="12" fill="#e8590c"/><text x="330" y="18" font-size="11" fill="#1d2a44">uncoupler</text></svg>`;
+const EXT=[
+ {short:'Case 1 · Herbicide',kick:'CASE 1 · A WEED KILLER',title:'Blocking the electron path at Photosystem II',
+  brief:`<p><b>Background.</b> The weed killer DCMU (diuron) attaches to Photosystem II right where the excited electron would be handed to the first carrier. Electrons can still be excited, but they can’t leave Photosystem II.</p>
+   <p><b>Method.</b> Scientists shone light on isolated chloroplasts and measured the total O₂ released. After 3 minutes, they added DCMU.</p>
+   <p><b>Results.</b> O₂ was released at a steady rate until DCMU was added. Within seconds, O₂ release stopped (Figure 1).</p>`,fig:FIG1,figcap:'Figure 1. Total O₂ released by lit chloroplasts. Simplified example data, modeled on classic experiments.',flow:'dcmu',
+  qs:[
+   {lv:'r',q:'DCMU does not touch water at all. Why does O₂ release still stop?',o:['DCMU absorbs the light, so water cannot absorb it','Electrons cannot leave Photosystem II, so it cannot take new electrons from water, and water is no longer split','DCMU reacts with O₂ and removes it','The Calvin cycle uses up all of the O₂'],a:1,x:'Water is split only to replace the electrons Photosystem II passes on. If Photosystem II cannot hand its excited electrons to the carrier, it has no “hole” to refill, so water is not split and no O₂ forms.',go:['L',1]},
+   {lv:'r',q:'After DCMU is added, what happens to the H⁺ gradient across the thylakoid membrane?',o:['It gets bigger, because H⁺ stop leaving the lumen','It stays the same, because DCMU does not affect H⁺','It runs down, because water splitting and the cytochrome pump stop adding H⁺ while ATP synthase keeps letting H⁺ out','It reverses right away, so the stroma has more H⁺'],a:2,x:'Both sources of lumen H⁺ (splitting water and pumping at the cytochrome complex) depend on electrons flowing. With the flow blocked, nothing refills the lumen, and H⁺ keep leaving through ATP synthase until the gradient is gone.',go:['L',10]},
+   {lv:'e',q:'A farmer sprays a weed with DCMU on a sunny day. What happens to the weed’s Calvin cycle, and why?',o:['Nothing, because the Calvin cycle does not use light','It speeds up, because more CO₂ is available','It soon stops, because the light-dependent reactions can no longer make ATP and NADPH','It switches to taking electrons straight from water'],a:2,x:'The Calvin cycle runs on ATP and NADPH. With electron flow blocked, no NADPH is made and the H⁺ gradient that powers ATP synthase disappears, so the cycle runs out of both and stops. The plant cannot make sugar and starves.',go:['C',0]},
+   {lv:'e',q:'Scientists add DCMU, plus a chemical that gives electrons directly to Photosystem I. Which result do you predict?',o:['O₂ release starts again, but no NADPH is made','NADPH is made again, but no O₂ is released','Both O₂ release and NADPH production start again','Neither O₂ release nor NADPH production starts again'],a:1,x:'The donor bypasses the block: Photosystem I can still excite electrons and pass them to NADP⁺, so NADPH is made. But water is still not split at Photosystem II, so there is no O₂. This kind of experiment showed that the two photosystems work as separate steps.',go:['L',7]}]},
+ {short:'Case 2 · Leaky membrane',kick:'CASE 2 · A LEAKY MEMBRANE',title:'Letting H⁺ escape the thylakoid',
+  brief:`<p><b>Background.</b> Chemicals called uncouplers make the thylakoid membrane leaky to H⁺. H⁺ can cross the membrane anywhere, without going through ATP synthase.</p>
+   <p><b>Method.</b> Scientists shone light on two batches of chloroplasts, one with an uncoupler and one without, and measured how fast ATP and NADPH were made.</p>
+   <p><b>Results.</b> With the uncoupler, ATP production fell to almost zero, but NADPH production stayed at about the normal rate (Figure 2).</p>`,fig:FIG2,figcap:'Figure 2. ATP and NADPH production with and without an uncoupler. Simplified example data, modeled on classic experiments.',flow:'leak',
+  qs:[
+   {lv:'r',q:'Why does ATP production fall to almost zero with the uncoupler?',o:['The uncoupler destroys ATP synthase','H⁺ leak back into the stroma without passing through ATP synthase, so no gradient builds to drive it','Electrons stop flowing, so no H⁺ are pumped','There is no ADP in the chloroplast'],a:1,x:'ATP synthase only makes ATP when H⁺ flow through it, down their gradient. If H⁺ can leak out anywhere, the gradient never builds and almost no H⁺ pass through ATP synthase.',go:['L',11]},
+   {lv:'r',q:'Why does NADPH production continue with the uncoupler?',o:['The uncoupler gives electrons to NADP⁺','Moving electrons from water to NADP⁺ does not depend on the H⁺ gradient, so it keeps going','NADPH is made by ATP synthase','NADPH was stored before the uncoupler was added'],a:1,x:'The electron path (water → Photosystem II → carriers → Photosystem I → NADP⁺) still works. The uncoupler only breaks the link between that flow and ATP synthesis, which is why it is called an uncoupler.',go:['L',9]},
+   {lv:'e',q:'In chloroplasts with the uncoupler, which molecule in the Calvin cycle would most likely pile up?',o:['3-PGA, because ATP is needed to add phosphates to it before NADPH can be used','Triose phosphate, because NADPH keeps reducing it','RuBP, because rubisco stops working','CO₂, because the stroma becomes acidic'],a:0,x:'NADPH is available, but the first reduction step needs ATP to add a phosphate to 3-PGA. With no ATP, 3-PGA cannot move on, so it builds up. RuBP also runs low, because rebuilding RuBP needs ATP too.',go:['C',3]},
+   {lv:'e',q:'Compare the two cases. Which statement is best supported?',o:['Both chemicals stop sugar production, but DCMU stops ATP and NADPH while the uncoupler stops only ATP','Both chemicals stop O₂ release','DCMU stops only ATP, while the uncoupler stops ATP and NADPH','Neither chemical affects the Calvin cycle'],a:0,x:'DCMU blocks the electron path, so nothing downstream happens: no O₂, no NADPH, no gradient, no ATP. The uncoupler leaves the electron path working (O₂ and NADPH still made) but wastes the gradient, so only ATP is lost. Either way the Calvin cycle stalls, because it needs both.',go:['C',7]}]},
+ {short:'Case 3 · What-if lab',lab:true,
+  qs:[
+   {lv:'r',q:'Turn the light off. Why do ATP and NADPH both drop to zero?',o:['No electrons are excited, so none reach NADP⁺ and no H⁺ are pumped to drive ATP synthase','The Calvin cycle uses them up faster in the dark','ATP synthase needs light to hit it directly','Water stops being available'],a:0,x:'Everything in the light-dependent reactions starts with light exciting electrons. No excited electrons means no flow to NADP⁺ and no pumping, so no gradient for ATP synthase either.',go:['L',3]},
+   {lv:'e',q:'Which single change stops ATP production but still lets the chloroplast release O₂?',o:['Turning off the light','Adding DCMU','Adding the uncoupler','Adding the electron donor to Photosystem I'],a:2,x:'Only the uncoupler leaves the electron path working, so water is still split and O₂ is still released, while it wastes the H⁺ gradient so no ATP is made. Test it in the lab.',go:['L',11]},
+   {lv:'e',q:'Turn on the uncoupler, then also add DCMU. Compared with the uncoupler alone, what else stops?',o:['Only ATP production','O₂ release and NADPH production also stop','Nothing else changes','The Calvin cycle starts again'],a:1,x:'The uncoupler alone stops only ATP. Adding DCMU blocks the electron path at Photosystem II, so water is no longer split (no O₂) and no electrons reach NADP⁺ (no NADPH).',go:['L',4]},
+   {lv:'e',q:'With light on, DCMU and the electron donor added, NADPH is made but ATP is not. Why?',o:['The donor damages ATP synthase','Donor electrons enter at Photosystem I, after the cytochrome complex, and water is not split, so no H⁺ are added to the lumen','NADPH uses up all the ATP','Light cannot reach Photosystem I'],a:1,x:'H⁺ are added to the lumen only by splitting water and by the cytochrome pump. Electrons from the donor skip both, so no gradient builds and ATP synthase has nothing to run on. The Calvin cycle still stalls without ATP.',go:['L',5]}]}
+];
+
+let labS={L:true,D:false,U:false,Dn:false};
+function labCalc(st){const f2=st.L&&!st.D?1:0,f1=st.L&&(f2||st.Dn)?1:0,grad=st.U?0:(f2?1:0),atp=grad,nadph=f1,o2=f2,sugar=atp&&nadph?1:0;return{f2,f1,grad,atp,nadph,o2,sugar};}
+function labText(st,r){const p=[];
+  if(!st.L)p.push('With no light, no electrons are excited, so nothing flows.');
+  else{if(st.D)p.push('DCMU blocks electrons at Photosystem II, so water is not split and no O₂ is released.');
+    if(st.D&&st.Dn)p.push('The donor still feeds electrons to Photosystem I, so NADPH is made.');
+    if(!st.D)p.push('Water is split and electrons flow all the way to NADPH.');
+    if(st.U&&r.f2)p.push('The leaky membrane lets H⁺ escape, so ATP synthase makes no ATP.');
+    if(!r.f2&&!st.U)p.push('No water splitting and no pumping means no H⁺ gradient, so no ATP.');}
+  p.push(r.sugar?'The Calvin cycle runs and makes sugar.':r.nadph?'The Calvin cycle stalls: NADPH is there, but without ATP, 3-PGA piles up.':'The Calvin cycle stops: it has no ATP or NADPH.');return p.join(' ');}
+function labFlow(st,r){const names=['H₂O','PSII','carrier','cytochrome','carrier','PSI','NADPH'],ws=[40,46,58,82,58,42,60],gap=13;let x=6;const n=names.map((t,k)=>{const c=x+ws[k]/2;x+=ws[k]+gap;return[t,c,ws[k]];});
+  const on=k=>k<5?r.f2:r.f1;let g=`<rect x="0" y="0" width="474" height="150" fill="#fffdf6"/><rect x="0" y="40" width="474" height="34" fill="#f8e3a6" opacity=".6"/>`;
+  if(st.L)[1,5].forEach(k=>{const c=n[k][1];g+=`<path d="M${c-20} 4 q6 6 0 12 t0 12" stroke="#e08a00" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${c-20} 4 q6 6 0 12 t0 12" stroke="#ffd23f" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="${c-12}" y="16" font-size="10.5" fill="#a87900">light</text>`;});
+  n.forEach(([t,c,w],k)=>{const col=t==='PSII'?'#a8743c':t==='PSI'?'#e0675a':t==='cytochrome'?'#c9ced6':t==='NADPH'?'#ffe066':t==='H₂O'?'#d4ecf7':'#e7b3e0';const act=k===6?r.f1:k===0?r.f2:(k<5?r.f2||(k===5&&r.f1):r.f1)||k===5&&r.f1;
+    g+=`<g opacity="${act?1:.45}"><rect x="${c-w/2}" y="45" width="${w}" height="24" rx="8" fill="${col}"/><text x="${c}" y="61" font-size="11.5" text-anchor="middle" font-weight="700" fill="${t==='PSII'||t==='PSI'?'#fff':'#1d2a44'}">${t}</text></g>`;
+    if(k<n.length-1){const [,c2,w2]=n[k+1],a=on(k);g+=`<path d="M${c+w/2+1} 57 L${c2-w2/2-6} 57" stroke="${a?'#f08a24':'#b8bec8'}" stroke-width="2.5" ${a?'marker-end="url(#ah)"':'stroke-dasharray="3 3"'}/>`;}});
+  if(st.D){const c=(n[1][1]+n[1][2]/2+n[2][1]-n[2][2]/2)/2;g+=`<g stroke="#c92a2a" stroke-width="5" stroke-linecap="round"><path d="M${c-7} 48 L${c+7} 66 M${c+7} 48 L${c-7} 66"/></g><text x="${c}" y="86" font-size="11" text-anchor="middle" font-weight="800" fill="#c92a2a">DCMU</text>`;}
+  if(st.Dn){const c=n[5][1];g+=`<path d="M${c-46} 30 Q${c-30} 30 ${c-14} 44" stroke="${st.L?'#f08a24':'#b8bec8'}" stroke-width="2.5" fill="none" ${st.L?'marker-end="url(#ah)"':''}/><text x="${c-50}" y="30" font-size="11" text-anchor="end" font-weight="700" fill="#b35400">donor</text>`;}
+  g+=`<text x="12" y="108" font-size="11.5" fill="${r.grad?'#0b5f78':'#9aa3ae'}" font-weight="700">H⁺ gradient</text><path d="M96 104 L262 104" stroke="${r.grad?'#1ea7c9':'#b8bec8'}" stroke-width="3" ${r.grad?'marker-end="url(#ahb)"':'stroke-dasharray="4 4"'}/>`;
+  g+=`<rect x="268" y="92" width="92" height="24" rx="8" fill="#7a7ed6" opacity="${r.atp?1:.45}"/><text x="314" y="108" font-size="11.5" text-anchor="middle" fill="#fff" font-weight="700">ATP synthase</text><path d="M362 104 L398 104" stroke="${r.atp?'#7a7ed6':'#b8bec8'}" stroke-width="2.5" ${r.atp?'marker-end="url(#ahp)"':''}/><text x="424" y="109" font-size="13" text-anchor="middle" font-weight="800" fill="${r.atp?'#1d2a44':'#9aa3ae'}">ATP</text>`;
+  if(st.U)g+=`<path d="M180 112 C180 130 196 136 214 136" stroke="#c92a2a" stroke-width="3" fill="none" marker-end="url(#ahr)"/><text x="220" y="140" font-size="11.5" font-weight="800" fill="#c92a2a">H⁺ leak out</text>`;
+  return `<svg viewBox="0 0 474 150" role="img" aria-label="Diagram of the electron path under the chosen conditions" font-family="Atkinson Hyperlegible,sans-serif"><defs>
+  <marker id="ah" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#f08a24"/></marker>
+  <marker id="ahb" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#1ea7c9"/></marker>
+  <marker id="ahp" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#7a7ed6"/></marker>
+  <marker id="ahr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7z" fill="#c92a2a"/></marker></defs>${g}</svg>`;}
+function labHTML(){const st=labS,r=labCalc(st),sw=[['L','☀ Light'],['D','DCMU (blocks PSII)'],['U','Uncoupler (leaky membrane)'],['Dn','Electron donor to PSI']];
+  const bars=[['O₂ released',r.o2],['H⁺ gradient',r.grad],['ATP made',r.atp],['NADPH made',r.nadph],['Sugar made (Calvin cycle)',r.sugar]];
+  return `<div class="kick">CASE 3 · WHAT-IF LAB</div><h3>Test your predictions</h3><p>Switch conditions on and off. <b>Predict first</b>, then look at the results.</p>
+   <div class="labsw">${sw.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${st[k]}">${t}<span class="onoff">${st[k]?'ON':'OFF'}</span></button>`).join('')}</div>
+   <figure>${labFlow(st,r)}<figcaption>Orange arrows show where electrons are flowing under these conditions.</figcaption></figure>
+   <div class="labbars">${bars.map(([t,v])=>`<span>${t}</span><div class="lb"><i style="width:${v?100:3}%"></i></div><b>${v?'yes':'no'}</b>`).join('')}</div>
+   <p class="labnote">${labText(st,r)}</p>`;}
+let exC=0,exI=0,exA={};
+function renderExt(){save();const C=EXT[exC],r=C.qs[exI],key=exC+'-'+exI,st=exA[key];
+  $('exCases').innerHTML=EXT.map((c,k)=>{const done=c.qs.every((_,j)=>exA[k+'-'+j]);return `<button type="button" data-c="${k}" aria-current="${k===exC}" class="${done?'fin':''}">${c.short}${done?' ✓':''}</button>`;}).join('');
+  $('exCases').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{exC=+b.dataset.c;exI=0;renderExt();}));
+  if(C.lab){$('exBrief').innerHTML=labHTML();$('exBrief').querySelectorAll('.labsw button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;labS[k]=!labS[k];renderExt();}));}
+  else $('exBrief').innerHTML=`<div class="kick">${C.kick}</div><h3>${C.title}</h3>${C.brief}<figure>${FLOW(C.flow)}<figcaption>Where the change acts on the process from the model.</figcaption></figure><figure>${C.fig}<figcaption>${C.figcap}</figcaption></figure>`;
+  const total=EXT.reduce((a,c)=>a+c.qs.length,0),score=Object.values(exA).filter(a=>a&&a.ok).length,last=exC===EXT.length-1&&exI===C.qs.length-1;
+  $('exQ').innerHTML=`<div class="exprog"><span>${C.short} · question ${exI+1} of ${C.qs.length}</span><span>Score ${score} of ${total}</span></div>
+    <h3>${esc(r.q)}</h3><div class="rvo">${r.o.map((o,k)=>{let c='';if(st){if(k===r.a)c='right';else if(k===st.pick)c='wrong';}return `<button type="button" data-k="${k}" class="${c}" ${st?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`;}).join('')}</div>
+    ${st?`<div class="rvx ${st.ok?'':'no'}"><p><b>${st.ok?'Correct!':'Not quite.'}</b> ${esc(r.x)}</p><button type="button" class="jmp1">See the related step in the model</button></div>`:''}
+    <div class="exnav"><button type="button" id="exBack" ${exC===0&&exI===0?'disabled':''}>◀ Back</button><button type="button" class="go" id="exNext">${last?'Start over':exI===C.qs.length-1?'Next case ▶':'Next ▶'}</button></div>`;
+  $('exQ').querySelectorAll('.rvo button').forEach(b=>b.addEventListener('click',()=>{if(exA[key])return;const k=+b.dataset.k;exA[key]={pick:k,ok:k===r.a};renderExt();}));
+  const jb=$('exQ').querySelector('.jmp1');if(jb)jb.addEventListener('click',()=>jump(r.go[0],r.go[1]));
+  $('exBack').addEventListener('click',()=>{if(exI>0)exI--;else if(exC>0){exC--;exI=EXT[exC].qs.length-1;}renderExt();});
+  $('exNext').addEventListener('click',()=>{if(last){exC=0;exI=0;exA={};}else if(exI<C.qs.length-1)exI++;else{exC++;exI=0;}renderExt();$('secExt').scrollTop=0;});}
+/* =====================================================================
+   REVIEW
+   ===================================================================== */
+const RQ=[
+ {q:'Where does the electron that ends up in NADPH originally come from?',o:['CO₂','H₂O (water)','Glucose','Chlorophyll'],a:1,x:'Photosystem II splits water. The water’s electrons replace the ones Photosystem II loses, and they travel all the way to NADPH.',go:['L',1]},
+ {q:'When water is split at Photosystem II, water is…',o:['reduced, because it gains electrons','oxidized, because it loses electrons','neither oxidized nor reduced','reduced, because it gains H⁺'],a:1,x:'OIL RIG: Oxidation Is Losing electrons. Water loses its electrons, so it is oxidized, and its oxygen is released as O₂.',go:['L',1]},
+ {q:'What happens to the electron when chlorophyll absorbs light?',o:['It leaves the chloroplast','It turns into an H⁺ ion','It jumps up to a higher energy level (an excited state)','It loses energy'],a:2,x:'The photon’s energy moves the electron from its ground state to an excited state. That is the big jump on the energy graph.',go:['L',3]},
+ {q:'Where does the O₂ released by photosynthesis come from?',o:['CO₂','Glucose','H₂O','ATP'],a:2,x:'The O₂ comes from splitting water at Photosystem II, not from CO₂.',go:['L',1]},
+ {q:'As the electron moves through the electron transport chain, it loses energy. What is that energy used for?',o:['Making glucose directly','Pumping H⁺ from the stroma into the lumen','Splitting CO₂','Making O₂'],a:1,x:'At the cytochrome complex, the energy the electron loses actively transports H⁺ into the lumen, building the H⁺ gradient.',go:['L',5]},
+ {q:'Why does the electron need a second boost of light at Photosystem I?',o:['It lost energy in the electron transport chain and needs more to make NADPH','To release more O₂','To pump H⁺ out of the lumen','To split another water molecule'],a:0,x:'The electron arrives at Photosystem I low in energy. Light excites it again, even higher, so it has enough energy to reduce NADP⁺.',go:['L',7]},
+ {q:'At which point does our electron have the MOST energy?',o:['In the water molecule','In the cytochrome complex','Right after Photosystem II absorbs light','Right after Photosystem I absorbs light'],a:3,x:'The second boost, at Photosystem I, takes the electron to its highest energy level. Look for the highest point on the energy graph.',go:['L',7]},
+ {q:'NADP⁺ + 2 e⁻ + H⁺ → NADPH. In this reaction, NADP⁺ is…',o:['oxidized','reduced','split','phosphorylated'],a:1,x:'OIL RIG: Reduction Is Gaining electrons. NADP⁺ gains 2 electrons (and an H⁺), so it is reduced to NADPH.',go:['L',9]},
+ {q:'Where is the H⁺ concentration highest?',o:['In the stroma','In the lumen (inside the thylakoid)','It is the same on both sides','Outside the chloroplast'],a:1,x:'H⁺ from splitting water and from the pump pile up in the small lumen, so the lumen has a high H⁺ concentration and is acidic.',go:['L',10]},
+ {q:'What powers ATP synthase?',o:['Light hitting it directly','Electrons flowing through it','H⁺ flowing down their concentration gradient from the lumen into the stroma','NADPH'],a:2,x:'H⁺ flow from high concentration (lumen) to low (stroma) through ATP synthase. The flow spins it and joins ADP and a phosphate into ATP.',go:['L',11]},
+ {q:'Which molecules carry energy from the light-dependent reactions to the Calvin cycle?',o:['O₂ and H₂O','ATP and NADPH','CO₂ and glucose','ADP and NADP⁺'],a:1,x:'ATP and NADPH carry the energy (and NADPH the high-energy electrons) to the Calvin cycle. ADP and NADP⁺ come back to be recharged.',go:['L',12]},
+ {t:'order',q:'Put our electron’s path in order. Tap each step in the order the electron visits it.',items:['Water','Photosystem II','Cytochrome complex (H⁺ pump)','Photosystem I','Enzyme on the stroma side','NADPH'],show:[3,0,5,2,4,1],x:'Water → Photosystem II → cytochrome complex → Photosystem I → enzyme → NADPH, with carriers moving the electron between them.',go:['L',12]},
+ {q:'In the Calvin cycle, what does the enzyme rubisco do?',o:['Splits water','Attaches CO₂ to RuBP','Makes ATP','Reduces NADP⁺'],a:1,x:'Rubisco fixes carbon: it attaches each CO₂ to the 5-carbon sugar RuBP.',go:['C',1]},
+ {q:'For every 3 CO₂ that enter the Calvin cycle, how many triose phosphates leave the cycle?',o:['1','2','3','6'],a:0,x:'3 CO₂ make 6 triose phosphates, but 5 are used to rebuild RuBP. Only 1 leaves.',go:['C',5]},
+ {q:'In the Calvin cycle, where do the high-energy electrons in triose phosphate come from (most directly)?',o:['ATP','NADPH','CO₂','Rubisco'],a:1,x:'NADPH hands over its high-energy electrons. NADPH is oxidized back to NADP⁺, and the carbon molecules are reduced.',go:['C',4]},
+ {q:'If a plant is put in the dark, what happens to the Calvin cycle?',o:['It speeds up','It soon stops, because ATP and NADPH run out','Nothing, because it does not use light','It starts releasing O₂'],a:1,x:'The Calvin cycle does not use light directly, but it depends on ATP and NADPH from the light-dependent reactions. Without light, they run out.',go:['C',7]}
+];
+let rvI=0,rvA=[];
+function rvScore(){return rvA.filter(a=>a&&a.ok).length;}
+function renderRev(){save();const N=RQ.length,box=$('rvq');
+  $('rvbar').style.width=(Math.min(rvI,N)/N*100)+'%';$('rvback').disabled=rvI===0;
+  if(rvI>=N){$('rvp').textContent=`Score: ${rvScore()} of ${N}`;$('rvnext').textContent='Start over';
+    const miss=RQ.map((r,k)=>[r,k]).filter(([r,k])=>!(rvA[k]&&rvA[k].ok));
+    box.innerHTML=`<div class="rvq"><h3>You got ${rvScore()} of ${N}.</h3>${miss.length?'<p>Review these in the model:</p><ol class="sum">'+miss.map(([r,k])=>`<li>${esc(r.q)} <button type="button" class="jmp" data-k="${k}">Show me</button></li>`).join('')+'</ol>':'<p>Every question correct. Nice work!</p>'}</div>`;
+    box.querySelectorAll('.jmp').forEach(b=>b.addEventListener('click',()=>{const g=RQ[+b.dataset.k].go;jump(g[0],g[1]);}));return;}
+  $('rvp').textContent=`Question ${rvI+1} of ${N} · Score ${rvScore()}`;$('rvnext').textContent=rvI===N-1?'Finish ▶':'Next ▶';
+  const r=RQ[rvI],st=rvA[rvI];
+  if(r.t==='order'){const seq=st?st.seq:[];const done=seq.length===r.items.length;
+    box.innerHTML=`<div class="rvq"><h3>${esc(r.q)}</h3><div class="seq">${seq.length?seq.map((v,k)=>`<span class="${done&&v!==k?'bad':''}">${k+1}. ${esc(r.items[v])}</span>`).join(''):'<em>Your order appears here</em>'}</div>
+      <div class="pool">${r.show.filter(v=>!seq.includes(v)).map(v=>`<button type="button" data-v="${v}">${esc(r.items[v])}</button>`).join('')}</div>${done?fb(st.ok,r,true):''}</div>`;
+    box.querySelectorAll('.pool button').forEach(b=>b.addEventListener('click',()=>{const s2=rvA[rvI]||{seq:[]};s2.seq.push(+b.dataset.v);if(s2.seq.length===r.items.length)s2.ok=s2.seq.every((v,k)=>v===k);rvA[rvI]=s2;renderRev();}));
+  }else{
+    box.innerHTML=`<div class="rvq"><h3>${esc(r.q)}</h3><div class="rvo">${r.o.map((o,k)=>{let c='';if(st){if(k===r.a)c='right';else if(k===st.pick)c='wrong';}
+      return `<button type="button" data-k="${k}" class="${c}" ${st?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`;}).join('')}</div>${st?fb(st.ok,r,false):''}</div>`;
+    box.querySelectorAll('.rvo button').forEach(b=>b.addEventListener('click',()=>{if(rvA[rvI])return;const k=+b.dataset.k;rvA[rvI]={pick:k,ok:k===r.a};renderRev();}));}
+  const jb=box.querySelector('.jmp1');if(jb)jb.addEventListener('click',()=>jump(r.go[0],r.go[1]));
+  const tb=box.querySelector('.again');if(tb)tb.addEventListener('click',()=>{rvA[rvI]=null;renderRev();});}
+function fb(ok,r,isOrder){return `<div class="rvx ${ok?'':'no'}"><p><b>${ok?'Correct!':'Not quite.'}</b> ${esc(r.x)}</p><button type="button" class="jmp1">See it in the model</button>${isOrder&&!ok?' <button type="button" class="again" style="background:var(--panel);color:var(--ink);border-color:var(--line)">Try again</button>':''}</div>`;}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function jump(sc,i){seen[sc]=true;setScene(sc);go(i);$('secStage').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
+$('rvnext').addEventListener('click',()=>{if(rvI>=RQ.length){rvI=0;rvA=[];}else rvI++;renderRev();});
+$('rvback').addEventListener('click',()=>{if(rvI>0){rvI--;renderRev();}});
+/* =====================================================================
+   PLAYER
+   ===================================================================== */
+let scene='L',idx=0,q=0,playing=true,rate=1,mode='c',T=0;
+const steps=()=>scene==='L'?SCL:CCL;
+const TRY={L:['<b>Predict before each step.</b> Where does the electron go next? Will its energy go up or down?','<b>Follow the orange path and the energy graph.</b> The two gold jumps come from light. Where does the energy go at each red drop?','<b>Watch the checklist.</b> Call out each input and output before it ticks off.','<b>Check yourself:</b> where does the O₂ come from? Why does Photosystem II need water at all? Which molecule is oxidized, and which is reduced?'],
+          C:['<b>Count the beads.</b> Each dark bead is a carbon. How many come in as CO₂, and how many leave as triose phosphate?','<b>Spot the energy.</b> ATP adds phosphates and NADPH adds electrons (the gold glow). Which molecule ends up energy-rich?','<b>Connect the stages.</b> What comes in from the thylakoid, and what goes back to be recharged?','<b>Check yourself:</b> why does the cycle need to rebuild RuBP? What would happen to the Calvin cycle in the dark?']};
+const KEY={L:[['<path d="M8 4 Q14 9 8 14 T8 24" stroke="#e08a00" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 4 Q14 9 8 14 T8 24" stroke="#ffd23f" stroke-width="3.5" fill="none" stroke-linecap="round"/>','Light'],
+  ['<ellipse cx="18" cy="18" rx="16" ry="12" fill="#a8743c"/><ellipse cx="38" cy="18" rx="12" ry="11" fill="#e0675a"/>','Photosystem II (brown) and Photosystem I (red)'],
+  ['<circle cx="26" cy="18" r="15" fill="#ffd23f" opacity=".35"/><circle cx="26" cy="18" r="9" fill="#f08a24" stroke="#fff3e0" stroke-width="2"/><text x="26" y="22" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">e⁻</text>','Electron (e⁻): a bigger yellow glow means a higher energy level. The ringed one is ours and the orange line is its path. Paler ones are other electrons: a real thylakoid has thousands of these chains passing electrons at the same time.'],
+  ['<circle cx="26" cy="18" r="7" fill="#1ea7c9"/>','H⁺ ion'],
+  ['<rect x="2" y="9" width="48" height="18" rx="4" fill="#d4e3f7" stroke="#6d8fbf" stroke-width="1.5"/><text x="26" y="22" font-size="11" text-anchor="middle" fill="#1d2a44" font-weight="700">NADP⁺</text>','Electron carrier: NADP⁺ is reduced to NADPH (yellow) when it gains 2 e⁻ and an H⁺'],
+  ['<rect x="18" y="20" width="16" height="16" rx="3" fill="#5f63c4"/><rect x="23" y="9" width="6" height="12" fill="#5f63c4"/><circle cx="26" cy="9" r="8" fill="#7a7ed6"/>','ATP synthase: H⁺ flowing through it make it spin']],
+ C:[['<line x1="8" y1="18" x2="44" y2="18" stroke="#3b3f46" stroke-width="2.5"/><circle cx="8" cy="18" r="6" fill="#3b3f46"/><circle cx="26" cy="18" r="6" fill="#3b3f46"/><circle cx="44" cy="18" r="6" fill="#3b3f46"/>','Carbon atom (one bead each)'],
+  ['<circle cx="26" cy="18" r="8" fill="#e8890c"/><text x="26" y="22" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">P</text>','Phosphate group'],
+  ['<circle cx="14" cy="18" r="5" fill="#e03131"/><circle cx="38" cy="18" r="5" fill="#e03131"/><circle cx="26" cy="18" r="6" fill="#3b3f46"/>','CO₂'],
+  ['<rect x="4" y="10" width="44" height="16" rx="8" fill="#ffc828" opacity=".45"/><circle cx="16" cy="18" r="5" fill="#3b3f46"/><circle cx="36" cy="18" r="5" fill="#3b3f46"/>','Gold glow: energy-rich (has electrons from NADPH)'],
+  ['<path d="M10 9h32l6 6v6l-6 6H10l-6-6v-6z" fill="#fff3b0" stroke="#e0b000" stroke-width="1.5"/>','ATP and NADPH (yellow); ADP and NADP⁺ go back to be recharged']]};
+const LIM={L:'This model is simplified. The real reactions take a tiny fraction of a second, so everything is slowed way down. The numbers follow the real ratios: each water molecule gives 2 electrons and 2 H⁺, each electron needs 2 photons (one at each photosystem) and pumps 2 H⁺ at the cytochrome complex, and NADP⁺ needs 2 electrons to become NADPH. The lumen starts full of H⁺ because millions of other electrons are doing the same thing.',
+ C:'This model is simplified. Real 3-PGA, triose phosphate and RuBP also contain oxygen and hydrogen atoms that are not drawn, and rebuilding RuBP takes many steps, shown here as one. The carbon, ATP and NADPH counts are the real ones for 3 CO₂.'};
+function phCol(ph){const m=[['Photosystem II','#a8743c'],['Electron transport','#7a8597'],['Photosystem I','#e0675a'],['Photophosphorylation','#6b6fc9'],['Fixation','#5677b8'],['Reduction','#c99400'],['Output','#e8590c'],['Regeneration','#2f9e5b'],['Recap','#1f8a4c']];for(const [k,c] of m)if(ph.includes(k))return c;return '#8a94a6';}
+function buildSteps(){const S=steps();let html='',cur=null;S.forEach((s,j)=>{if(s.ph!==cur){if(cur!==null)html+='</div></div>';cur=s.ph;html+=`<div class="grp" title="${s.ph}"><div>`;}
+  html+=`<button type="button" class="st" data-i="${j}" style="--pc:${phCol(s.ph)}" aria-label="Step ${j+1}: ${s.ph}, ${s.t}">${j+1}<i></i></button>`;});html+='</div></div>';$('steps').innerHTML=html;
+  $('steps').querySelectorAll('.st').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+  $('try').innerHTML=TRY[scene].map(s=>`<li>${s}</li>`).join('');
+  $('key').innerHTML=KEY[scene].map(([svg,s])=>`<svg viewBox="0 0 52 36">${svg}</svg><span>${s}</span>`).join('');
+  $('lim').textContent=LIM[scene];
+  $('enw').hidden=scene!=='L';fig.classList.toggle('solo',scene!=='L');
+  prevDone={};lastSide='';}
+function spoken(t){return t.replace(/H₂O/g,'water').replace(/CO₂/g,'C O 2').replace(/6O₂|O₂/g,'O 2').replace(/NADP⁺/g,'N A D P plus').replace(/NADPH/g,'N A D P H').replace(/ATP/g,'A T P').replace(/ADP/g,'A D P').replace(/H⁺/g,'H plus').replace(/e⁻/g,'electron').replace(/Pᵢ/g,'phosphate').replace(/C₆H₁₂O₆/g,'glucose').replace(/3-PGA/g,'3 P G A').replace(/RuBP/g,'R U B P').replace(/½/g,'half').replace(/→/g,' to ').replace(/OIL RIG:/g,'Oil rig:');}
+function speak(){try{if(!('speechSynthesis' in window))return;const s=steps()[idx];const u=new SpeechSynthesisUtterance(spoken(s.t+'. '+s.c+(s.link?' '+s.link:'')));u.rate=0.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function stepUI(){const S=steps(),s=S[idx];
+  $('phs').textContent=s.ph;$('phs').style.setProperty('--pc',phCol(s.ph));$('cnt').textContent=`Step ${idx+1} of ${S.length}`;$('ttl').textContent=s.t;$('say').textContent=s.c;$('lnk').innerHTML=(s.link?esc(s.link):'')+(s.eq?eqHTML():'');
+  $('steps').querySelectorAll('.st').forEach((b,j)=>{b.classList.toggle('on',j===idx);b.classList.toggle('done',j<idx);b.setAttribute('aria-current',j===idx?'step':'false');});
+  $('back').disabled=idx===0;$('next').disabled=idx===S.length-1;
+  if($('auto').checked)speak();else{try{speechSynthesis.cancel();}catch(e){}}lastSide='';}
+function eqHTML(){const L=scene==='L';const t=(txt,bg,on)=>`<span style="background:${bg}" class="${on?'':'dim'}">${txt}</span>`;
+  return ` <span class="eqs" aria-label="6CO2 plus 6H2O, with light, makes C6H12O6 plus 6O2">${t('6CO₂','#e5e7ea',!L)} + ${t('6H₂O','#d4ecf7',L)} <span style="background:#fff36b">light →</span> ${t('C₆H₁₂O₆','#f8d7da',!L)} + ${t('6O₂','#dcf5d6',L)}</span>`;}
+function go(j){setTimeout(save,0);const nj=cl(j,0,steps().length-1);if(nj<idx)prevDone={};idx=nj;q=0;playing=true;stepUI();}
+const HN={L:'light',C:'calvin',R:'review',E:'extension'},NH={light:'L',calvin:'C',review:'R',extension:'E'};
+function save(){try{localStorage.setItem('photosynthesis-v1',JSON.stringify({sc:scene,idx,rvA,rvI,exA,exC,exI,labS}));}catch(e){}}
+function setScene(sc){scene=sc;try{if(location.hash!=='#'+HN[sc])history.replaceState(null,'','#'+HN[sc]);}catch(e){}save();const R=sc==='R'||sc==='E';$('secStage').hidden=R;$('secRev').hidden=sc!=='R';$('secExt').hidden=sc!=='E';
+  ['L','C','R','E'].forEach(k=>$('tab'+k).setAttribute('aria-selected',sc===k));
+  if(R){playing=false;$('intro').style.display='none';if(sc==='R')renderRev();else renderExt();return;}buildSteps();go(0);
+  $('mhL').style.display=sc==='L'?'':'none';$('mhC').style.display=sc==='C'?'':'none';
+  $('mapTxt').innerHTML=sc==='L'?'<b>Thylakoid membrane</b> (stroma above, lumen below)':'<b>Stroma</b> (fluid around the thylakoids)';
+  if(!seen[sc]&&!window.__noIntro)intro();else{$('intro').style.display='none';}}
+function syncPlay(){const ready=!playing&&q>=1&&idx<steps().length-1;$('play').textContent=playing?'Pause':(ready?'Next ▶':'Play');$('play').classList.toggle('ready',ready);}
+let prev=performance.now();
+function frame(now){if(now-(frame.l||0)>500){fno++;frame.l=now;}
+  if(scene==='R'||scene==='E'){prev=now;requestAnimationFrame(frame);return;}
+  if(!W||!H||!cv.width){size();if(!W||!H){prev=now;requestAnimationFrame(frame);return;}}
+  const dt=Math.min(0.05,(now-prev)/1000);prev=now;T+=dt;
+  if(playing&&!window.__freeze){q+=dt*rate/steps()[idx].dur;if(q>=1){q=1;if($('hold').checked||idx===steps().length-1)playing=false;else{idx++;q=0;stepUI();}}}
+  const b=$('steps').querySelector('.st.on i');if(b)b.style.width=(q*100)+'%';
+  if(scene==='L'){drawLight(idx,q,T);drawEn(idx,q);}else drawCalvin(idx,q,T);
+  sideUI();syncPlay();requestAnimationFrame(frame);}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen={};
+function intro(){const el=$('intro'),L=scene==='L',sv=$('isvg');el.style.display='block';el.classList.remove('zoom');sv.style.transition='none';sv.style.transform='none';void sv.offsetWidth;sv.style.transition='';
+  $('hiL').style.display=L?'':'none';$('hiC').style.display=L?'none':'';
+  $('introMsg').textContent=L?'The light-dependent reactions happen on the thylakoid membrane. Zoom in to see them.':'The Calvin cycle happens in the stroma, the fluid around the thylakoids. Zoom in to see it.';
+  $('introGo').textContent=L?'Zoom in to the thylakoid membrane ▶':'Zoom in to the stroma ▶';playing=false;}
+function zoomIn(){const el=$('intro'),sv=$('isvg'),t=$(scene==='L'?'zL':'zC');seen[scene]=true;
+  if(reduce){el.style.display='none';playing=true;return;}
+  const r=t.getBoundingClientRect(),b=sv.getBoundingClientRect(),px=r.left+r.width/2-b.left,py=r.top+r.height/2-b.top,s0=Math.min(b.width/900,b.height/500),fw=fig.clientWidth,fh=fig.clientHeight;
+  const fr=fig.getBoundingClientRect(),er=el.getBoundingClientRect(),fx=fr.left-er.left,fy=fr.top-er.top;
+  const k=scene==='L'?cl(1.3*fw/(236*s0),3,14):cl(fw/(140*s0),3,14),ex2=fx+fw/2,ey2=fy+(scene==='L'?fh*0.47:fh*0.5);
+  el.classList.add('zoom');sv.style.transform=`translate(${ex2-k*px}px,${ey2-k*py}px) scale(${k})`;
+  setTimeout(()=>{el.style.display='none';q=0;playing=true;},1900);}
+$('introGo').addEventListener('click',zoomIn);
+$('say1').addEventListener('click',speak);
+if(!('speechSynthesis' in window)){$('say1').hidden=true;$('auto').closest('label').hidden=true;}
+$('auto').addEventListener('change',e=>{if(e.target.checked)speak();else{try{speechSynthesis.cancel();}catch(e2){}}});
+$('fs').addEventListener('click',()=>{const d=document,el=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);}else{const r=(el.requestFullscreen||el.webkitRequestFullscreen);if(r){const p=r.call(el);if(p&&p.catch)p.catch(()=>{});}}}catch(e){}$('setPop').hidden=true;});
+if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('fs').hidden=true;
+/* swipe left or right on the animation to change step */
+{let sx=0,sy=0,st=0;const f=$('fig');f.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();},{passive:true});
+  f.addEventListener('touchend',e=>{if($('intro').style.display!=='none')return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<700&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(idx+(dx<0?1:-1));},{passive:true});}$('isvg').addEventListener('click',()=>{if(!$('intro').classList.contains('zoom'))zoomIn();});
+$('setBtn').addEventListener('click',e=>{e.stopPropagation();const p=$('setPop'),o=p.hidden;p.hidden=!o;$('setBtn').setAttribute('aria-expanded',o);});
+document.addEventListener('click',e=>{const p=$('setPop');if(!p.hidden&&!p.contains(e.target)&&e.target!==$('setBtn')){p.hidden=true;$('setBtn').setAttribute('aria-expanded',false);}});
+$('keyBtn').addEventListener('click',()=>{$('keyModal').hidden=false;$('keyClose').focus();});
+$('keyClose').addEventListener('click',()=>{$('keyModal').hidden=true;$('keyBtn').focus();});
+$('keyModal').addEventListener('click',e=>{if(e.target===$('keyModal'))$('keyModal').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('keyModal').hidden=true;$('setPop').hidden=true;}});
+$('tabL').addEventListener('click',()=>setScene('L'));$('tabR').addEventListener('click',()=>setScene('R'));$('tabE').addEventListener('click',()=>setScene('E'));$('tabC').addEventListener('click',()=>setScene('C'));
+$('back').addEventListener('click',()=>go(idx-1));$('next').addEventListener('click',()=>go(idx+1));
+
+$('play').addEventListener('click',()=>{if(!playing&&q>=1&&idx<steps().length-1)go(idx+1);else if(!playing&&q>=1)go(idx);else playing=!playing;});
+$('mhL').style.display='';$('mhC').style.display='none';$('mapTxt').innerHTML='<b>Thylakoid membrane</b> (stroma above, lumen below)';
+$('zout').addEventListener('click',()=>{if(scene==='L'||scene==='C')intro();});document.querySelector('.map svg').addEventListener('click',()=>{if(scene==='L'||scene==='C')intro();});
+$('zm').addEventListener('click',()=>{$('setPop').hidden=true;if(scene==='L'||scene==='C')intro();});
+$('sp').addEventListener('input',e=>{rate=+e.target.value;});
+document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',e=>{mode=e.target.value;stepUI();}));
+document.addEventListener('keydown',e=>{if(!$('keyModal').hidden||scene==='R'||scene==='E'||(e.target.tagName==='INPUT'&&e.target.type==='range'))return;const k=e.key;
+  if(k==='ArrowRight'){e.preventDefault();go(idx+1);}else if(k==='ArrowLeft'){e.preventDefault();go(idx-1);}
+  else if(k===' '){e.preventDefault();$('play').click();}else if(k==='r'||k==='R')go(idx);});
+size();buildSteps();stepUI();playing=false;
+{let sv=null;try{sv=JSON.parse(localStorage.getItem('photosynthesis-v1')||'null');}catch(e){}
+  if(sv){rvA=sv.rvA||[];rvI=sv.rvI||0;exA=sv.exA||{};exC=sv.exC||0;exI=sv.exI||0;if(sv.labS)labS=sv.labS;if(exC>=EXT.length){exC=0;exI=0;}}
+  const want=NH[location.hash.slice(1)]||(sv&&sv.sc)||'L';
+  if(sv&&sv.sc===want&&(want==='L'||want==='C')&&sv.idx>0){seen[want]=true;setScene(want);go(sv.idx);playing=false;q=0;}
+  else if(want==='L'){intro();try{history.replaceState(null,'','#light');}catch(e){}}
+  else setScene(want);}
+window.addEventListener('hashchange',()=>{const w=NH[location.hash.slice(1)];if(w&&w!==scene)setScene(w);});
+requestAnimationFrame(frame);
+window.__set=(sc,i,qq)=>{window.__noIntro=true;$('intro').style.display='none';if(sc!==scene)setScene(sc);if(sc==='R'||sc==='E')return;idx=i;q=qq;playing=false;window.__freeze=true;stepUI();};
+}
+</script>
+</body>
+</html>
