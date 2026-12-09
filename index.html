@@ -177,6 +177,32 @@ input[type=range]{width:130px;accent-color:var(--acc);height:44px}
 .try li{margin-bottom:6px}
 .note{font-size:14px;color:var(--soft);border-left:3px solid var(--gold);padding-left:12px;margin:14px 0}
 kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--bg);white-space:nowrap}
+.cbox{max-width:760px;padding:12px 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cardfields{display:flex;gap:10px;align-items:end;margin:0 0 10px}
+.cardfields label{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--soft);gap:3px}
+.cardfields input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--bg);color:var(--ink)}
+.cardfields .nm{flex:none;width:120px}.cardfields .pd{width:84px;flex:none}.cardfields .nm input{text-transform:uppercase}.cardfields #cardClose{margin-left:auto;flex:none;min-height:44px}
+.rc{background:var(--bg);border:2px solid var(--ink);border-radius:16px;padding:14px 18px}
+.rchead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:8px}
+.rckick{font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--acc)}
+.rcname{font-weight:800;font-size:clamp(20px,3vw,26px);line-height:1.2;margin-top:4px}
+.rcname.empty{color:#d64545;font-size:17px}
+.rcmeta{font-size:13.5px;color:var(--soft);margin-top:2px}
+.rcbig{text-align:center;min-width:96px}.rcbig b{display:block;font-weight:800;font-size:40px;line-height:1}.rcbig small{font-size:12.5px;color:var(--soft)}
+.rcscores{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;margin:8px 0 2px}
+.rcwarn{background:light-dark(#fdf2e3,#2b2312);border-left:4px solid var(--gold);border-radius:8px;padding:6px 10px;font-size:14px;margin:8px 0}
+.rctopics{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+.rctopics td{padding:3px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.rctopics td.n{width:42%}.rctopics td.s{white-space:nowrap;text-align:right;width:64px;color:var(--soft)}
+.rcbar{height:10px;background:var(--panel);border-radius:6px;overflow:hidden;min-width:60px}.rcbar i{display:block;height:100%;border-radius:6px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.chip.g{background:#dff5e9;color:#137a48}.chip.y{background:#fdf0c4;color:#7a5c00}.chip.r{background:#fde3e3;color:#a32020}.chip.n{background:#eef1f5;color:#5a6680}
+.rcrev{margin-top:10px;font-size:14.5px}.rcrev p{margin:0 0 6px}
+.rcrev button{min-height:36px;margin:0 6px 6px 0;font-size:14px;padding:0 10px}
+.rcfoot{font-size:12px;color:var(--soft);margin-top:8px}
+.cardBtn.go,.exhead .cardBtn{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (max-width:600px){.rctopics td.n{width:auto}.rctopics td:nth-child(2){display:none}}
 [hidden]{display:none!important}
 /* portrait iPad and narrower: let the page scroll, map + lists sit side by side under the caption */
 @media (max-width:900px),(max-height:560px){.app{height:auto;min-height:100dvh}.stage{grid-template-columns:1fr}.fig{flex:none;height:clamp(280px,38vh,460px)}
@@ -305,7 +331,7 @@ kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
 <main class="revwrap" id="secExt" hidden>
   <div class="ext">
     <div class="exhead">
-      <div><h2>Extension: change the process</h2><p>Use the model to explain and predict what happens when something interferes with photosynthesis.</p></div>
+      <div><h2>Extension: change the process</h2><p>Use the model to explain and predict what happens when something interferes with photosynthesis.</p><button type="button" class="cardBtn" style="margin-top:8px">📋 My results card</button></div>
       <div class="excases" id="exCases"></div>
     </div>
     <div class="exgrid">
@@ -325,6 +351,12 @@ kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
 </main>
 </div>
 
+<div class="modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-labelledby="cardTtl">
+  <div class="mbox cbox">
+    <div class="cardfields"><h2 id="cardTtl" class="sr">My results card</h2><label class="nm">Your initials<input id="cardName" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="4" placeholder="e.g. JR"></label><label class="pd">Period<input id="cardPer" type="text" inputmode="numeric" maxlength="4"></label><button id="cardClose" type="button" aria-label="Close">✕</button></div>
+    <div id="cardBody"></div>
+  </div>
+</div>
 <div class="modal" id="keyModal" hidden role="dialog" aria-modal="true" aria-labelledby="keyTtl">
   <div class="mbox">
     <div class="mhead"><h2 id="keyTtl">Key &amp; tips</h2><button id="keyClose" type="button" aria-label="Close">✕</button></div>
@@ -908,7 +940,7 @@ function renderExt(){save();const C=EXT[exC],r=C.qs[exI],key=exC+'-'+exI,st=exA[
   $('exQ').innerHTML=`<div class="exprog"><span>${C.short} · question ${exI+1} of ${C.qs.length}</span><span>Score ${score} of ${total}</span></div>
     <h3>${esc(r.q)}</h3><div class="rvo">${r.o.map((o,k)=>{let c='';if(st){if(k===r.a)c='right';else if(k===st.pick)c='wrong';}return `<button type="button" data-k="${k}" class="${c}" ${st?'disabled':''}><b>${'ABCD'[k]}</b>${esc(o)}</button>`;}).join('')}</div>
     ${st?`<div class="rvx ${st.ok?'':'no'}"><p><b>${st.ok?'Correct!':'Not quite.'}</b> ${esc(r.x)}</p><button type="button" class="jmp1">See the related step in the model</button></div>`:''}
-    <div class="exnav"><button type="button" id="exBack" ${exC===0&&exI===0?'disabled':''}>◀ Back</button><button type="button" class="go" id="exNext">${last?'Start over':exI===C.qs.length-1?'Next case ▶':'Next ▶'}</button></div>`;
+    <div class="exnav"><button type="button" id="exBack" ${exC===0&&exI===0?'disabled':''}>◀ Back</button><span style="display:flex;gap:8px">${last?'<button type="button" class="cardBtn go">📋 My results card</button>':''}<button type="button" class="${last?'':'go'}" id="exNext">${last?'Start over':exI===C.qs.length-1?'Next case ▶':'Next ▶'}</button></span></div>`;
   $('exQ').querySelectorAll('.rvo button').forEach(b=>b.addEventListener('click',()=>{if(exA[key])return;const k=+b.dataset.k;exA[key]={pick:k,ok:k===r.a};renderExt();}));
   const jb=$('exQ').querySelector('.jmp1');if(jb)jb.addEventListener('click',()=>jump(r.go[0],r.go[1]));
   $('exBack').addEventListener('click',()=>{if(exI>0)exI--;else if(exC>0){exC--;exI=EXT[exC].qs.length-1;}renderExt();});
@@ -940,7 +972,7 @@ function renderRev(){save();const N=RQ.length,box=$('rvq');
   $('rvbar').style.width=(Math.min(rvI,N)/N*100)+'%';$('rvback').disabled=rvI===0;
   if(rvI>=N){$('rvp').textContent=`Score: ${rvScore()} of ${N}`;$('rvnext').textContent='Start over';
     const miss=RQ.map((r,k)=>[r,k]).filter(([r,k])=>!(rvA[k]&&rvA[k].ok));
-    box.innerHTML=`<div class="rvq"><h3>You got ${rvScore()} of ${N}.</h3>${miss.length?'<p>Review these in the model:</p><ol class="sum">'+miss.map(([r,k])=>`<li>${esc(r.q)} <button type="button" class="jmp" data-k="${k}">Show me</button></li>`).join('')+'</ol>':'<p>Every question correct. Nice work!</p>'}</div>`;
+    box.innerHTML=`<div class="rvq"><h3>You got ${rvScore()} of ${N}.</h3>${miss.length?'<p>Review these in the model:</p><ol class="sum">'+miss.map(([r,k])=>`<li>${esc(r.q)} <button type="button" class="jmp" data-k="${k}">Show me</button></li>`).join('')+'</ol>':'<p>Every question correct. Nice work!</p>'}<p style="margin-top:12px">Finished the Extension too? <button type="button" class="cardBtn go">📋 My results card</button></p></div>`;
     box.querySelectorAll('.jmp').forEach(b=>b.addEventListener('click',()=>{const g=RQ[+b.dataset.k].go;jump(g[0],g[1]);}));return;}
   $('rvp').textContent=`Question ${rvI+1} of ${N} · Score ${rvScore()}`;$('rvnext').textContent=rvI===N-1?'Finish ▶':'Next ▶';
   const r=RQ[rvI],st=rvA[rvI];
@@ -999,6 +1031,68 @@ function eqHTML(){const L=scene==='L';const t=(txt,bg,on)=>`<span style="backgro
   return ` <span class="eqs" aria-label="6CO2 plus 6H2O, with light, makes C6H12O6 plus 6O2">${t('6CO₂','#e5e7ea',!L)} + ${t('6H₂O','#d4ecf7',L)} <span style="background:#fff36b">light →</span> ${t('C₆H₁₂O₆','#f8d7da',!L)} + ${t('6O₂','#dcf5d6',L)}</span>`;}
 function go(j){setTimeout(save,0);const nj=cl(j,0,steps().length-1);if(nj<idx)prevDone={};idx=nj;q=0;playing=true;stepUI();}
 const HN={L:'light',C:'calvin',R:'review',E:'extension'},NH={light:'L',calvin:'C',review:'R',extension:'E'};
+
+/* RESULTS CARD: overall score plus strengths and weaknesses by topic */
+const cardGo=(sc,i)=>()=>{ $('cardModal').hidden=true; jump(sc,i); };
+const TOPICS=[
+  {k:'water', n:'Splitting water & where O₂ comes from', go:cardGo('L',1), gl:'Water is split'},
+  {k:'light', n:'Light energy & the excited electron', go:cardGo('L',3), gl:'The electron is excited'},
+  {k:'etc',   n:'Electron transport & the H⁺ gradient', go:cardGo('L',5), gl:'Lost energy pumps H⁺'},
+  {k:'nadph', n:'Making NADPH (oxidation & reduction)', go:cardGo('L',9), gl:'NADP⁺ picks up the electrons'},
+  {k:'atp',   n:'ATP synthase & making ATP', go:cardGo('L',11), gl:'ATP synthase makes ATP'},
+  {k:'calvin',n:'Calvin cycle: fixing CO₂ into sugar', go:cardGo('C',1), gl:'CO₂ is attached to RuBP'},
+  {k:'link',  n:'How the two stages depend on each other', go:cardGo('C',7), gl:'One full set of turns'}];
+// one topic per question, in the order the questions appear
+const RV_TOPIC=['water','water','light','water','etc','light','light','nadph','etc','atp','link','etc','calvin','calvin','calvin','link'];
+const EXT_TOPIC=[['water','etc','link','light'],['atp','nadph','calvin','link'],['light','atp','etc','atp']];
+const answered=a=>!!a&&a.ok!==undefined;
+function cardData(){
+  const T={}; TOPICS.forEach(t=>T[t.k]={...t,ok:0,done:0,total:0});
+  const add=(k,a)=>{ const t=T[k]; t.total++; if(answered(a)){ t.done++; if(a.ok) t.ok++; } };
+  RQ.forEach((_,i)=>add(RV_TOPIC[i]||'link', rvA[i]));
+  EXT.forEach((c,ci)=>c.qs.forEach((_,j)=>add((EXT_TOPIC[ci]||[])[j]||'link', exA[ci+'-'+j])));
+  const rvAns=RQ.map((_,i)=>rvA[i]).filter(answered), exAns=Object.values(exA).filter(answered);
+  const exTot=EXT.reduce((a,c)=>a+c.qs.length,0);
+  return {T, rv:[rvAns.filter(a=>a.ok).length,rvAns.length,RQ.length], ex:[exAns.filter(a=>a.ok).length,exAns.length,exTot]};
+}
+function level(t){ if(t.done<2) return ['n','Not enough answers']; const p=t.ok/t.done; return p>=0.8?['g','Strength']:p>=0.6?['y','Developing']:['r','Review this']; }
+const BARC={g:'#1f9d61',y:'#e0b400',r:'#d64545',n:'#b7c0cc'};
+let cardName='', cardPer='';
+try{ const cv=JSON.parse(localStorage.getItem('photosynthesis-card')||'{}'); cardName=cv.n||''; cardPer=cv.p||''; }catch(e){}
+function renderCardHead(){
+  const el=$('rcName'); if(!el) return;
+  el.textContent=cardName.trim().toUpperCase()||'Type your initials above before you take a screenshot'; el.classList.toggle('empty',!cardName.trim());
+  $('rcPer').textContent=cardPer.trim()?'Period '+cardPer.trim()+' · ':'';
+}
+function renderCard(){
+  const d=cardData(), all=d.rv[2]+d.ex[2], ok=d.rv[0]+d.ex[0], done=d.rv[1]+d.ex[1], pct=Math.round(ok/all*100);
+  const when=new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
+  const rows=TOPICS.map(t0=>{ const t=d.T[t0.k], [c,l]=level(t), p=t.done?t.ok/t.done:0;
+    return `<tr><td class="n">${t.n}</td><td><div class="rcbar"><i style="width:${t.done?Math.max(4,p*100):0}%;background:${BARC[c]}"></i></div></td><td class="s">${t.ok} of ${t.done}</td><td><span class="chip ${c}">${l}</span></td></tr>`; }).join('');
+  const rated=TOPICS.map(t0=>d.T[t0.k]).filter(t=>t.done>=2).map(t=>({t,p:t.ok/t.done,c:level(t)[0]}));
+  let focus=rated.filter(w=>w.c==='r'); if(!focus.length) focus=rated.filter(w=>w.c==='y'); focus.sort((a,b)=>a.p-b.p||b.t.done-a.t.done); const more=Math.max(0,focus.length-3); focus=focus.slice(0,3);
+  const unfinished=TOPICS.map(t0=>d.T[t0.k]).filter(t=>t.done<2);
+  $('cardBody').innerHTML=`<div class="rc" id="rcSheet">
+    <div class="rchead"><div><div class="rckick">PHOTOSYNTHESIS · RESULTS CARD</div><div class="rcname" id="rcName"></div><div class="rcmeta"><span id="rcPer"></span>${esc(when)}</div></div>
+      <div class="rcbig"><b>${pct}%</b><small>${ok} of ${all} correct</small></div></div>
+    <div class="rcscores"><span>Review: <b>${d.rv[0]} of ${d.rv[2]}</b></span><span>Extension: <b>${d.ex[0]} of ${d.ex[2]}</b></span><span>Answered: <b>${done} of ${all}</b></span></div>
+    ${done<all?`<div class="rcwarn"><b>Not finished:</b> ${all-done} question${all-done===1?'':'s'} still unanswered${d.rv[1]<d.rv[2]?' (Review tab: '+(d.rv[2]-d.rv[1])+')':''}${d.ex[1]<d.ex[2]?' (Extension: '+(d.ex[2]-d.ex[1])+')':''}. Unanswered questions count as not correct.</div>`:''}
+    <table class="rctopics" aria-label="Score by topic">${rows}</table>
+    <div class="rcrev">${focus.length?`<p><b>Before the assessment, start with:</b></p>${focus.map(w=>`<button type="button" data-k="${w.t.k}">${w.t.n} → ${w.t.gl}</button>`).join('')}${more?`<p style="color:var(--soft);font-size:13.5px">Start with these. Then work through the other ${more} topic${more===1?'':'s'} marked in the table.</p>`:''}`:rated.length?'<p><b>No weak spots so far.</b> To stay sharp, run the Review tab again.</p>':''}
+      ${unfinished.length&&done<all?`<p style="color:var(--soft);font-size:13.5px">Answer more questions to rate: ${unfinished.map(t=>t.n).join(', ')}.</p>`:''}</div>
+    <div class="rcfoot">Strength = 80% or more · Developing = 60–79% · Review this = below 60% · each topic counts questions from both the Review and Extension tabs</div>
+  </div>`;
+  $('cardBody').querySelectorAll('.rcrev button[data-k]').forEach(b=>b.addEventListener('click',()=>TOPICS.find(t=>t.k===b.dataset.k).go()));
+  renderCardHead();
+}
+function openCard(){ $('cardName').value=cardName; $('cardPer').value=cardPer; renderCard(); $('cardModal').hidden=false; (cardName?$('cardClose'):$('cardName')).focus(); }
+const saveCardId=()=>{ try{ localStorage.setItem('photosynthesis-card', JSON.stringify({n:cardName,p:cardPer})); }catch(e){} };
+$('cardName').addEventListener('input',e=>{ cardName=e.target.value; renderCardHead(); saveCardId(); });
+$('cardPer').addEventListener('input',e=>{ cardPer=e.target.value; renderCardHead(); saveCardId(); });
+document.addEventListener('click',e=>{ if(e.target.closest('.cardBtn')) openCard(); });
+$('cardClose').addEventListener('click',()=>{ $('cardModal').hidden=true; });
+$('cardModal').addEventListener('click',e=>{ if(e.target===$('cardModal')) $('cardModal').hidden=true; });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('cardModal').hidden=true; });
 function save(){try{localStorage.setItem('photosynthesis-v1',JSON.stringify({sc:scene,idx,rvA,rvI,exA,exC,exI,labS}));}catch(e){}}
 function setScene(sc){scene=sc;try{if(location.hash!=='#'+HN[sc])history.replaceState(null,'','#'+HN[sc]);}catch(e){}save();const R=sc==='R'||sc==='E';$('secStage').hidden=R;$('secRev').hidden=sc!=='R';$('secExt').hidden=sc!=='E';
   ['L','C','R','E'].forEach(k=>$('tab'+k).setAttribute('aria-selected',sc===k));
