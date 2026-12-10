@@ -259,30 +259,37 @@ kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
   </div>
       <div id="intro">
         <svg id="isvg" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Labeled chloroplast anatomy">
+          <defs>
+            <radialGradient id="cgStroma" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fdf9e6"/><stop offset=".7" stop-color="#f4efcf"/><stop offset="1" stop-color="#e7ecc4"/></radialGradient>
+            <linearGradient id="cgEnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9bf"/><stop offset="1" stop-color="#a9d398"/></linearGradient>
+            <radialGradient id="cgShadow" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#2d4a22" stop-opacity=".22"/><stop offset="1" stop-color="#2d4a22" stop-opacity="0"/></radialGradient>
+            <linearGradient id="cgThy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd07c"/><stop offset=".45" stop-color="#58a94b"/><stop offset="1" stop-color="#2f7a2c"/></linearGradient>
+            <linearGradient id="cgCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6e3a4"/><stop offset="1" stop-color="#7cc469"/></linearGradient>
+            <linearGradient id="cgLum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f5fa"/><stop offset="1" stop-color="#cdebf3"/></linearGradient>
+            <radialGradient id="cgH" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#b9f0fa"/><stop offset="1" stop-color="#1ea7c9"/></radialGradient>
+            <clipPath id="cc"><circle cx="740" cy="230" r="118"/></clipPath>
+          </defs>
           <rect x="0" y="0" width="900" height="500" fill="#fbfdf7"/>
-          <defs><clipPath id="cc"><circle cx="740" cy="230" r="118"/></clipPath></defs>
           <text x="24" y="34" font-size="22" font-weight="800" fill="#1d3a1a" font-family="Archivo,sans-serif">The chloroplast</text>
           <g id="chl">
-            <ellipse cx="320" cy="250" rx="285" ry="165" fill="#cfe8c4" stroke="#4f8a4a" stroke-width="6"/>
-            <ellipse cx="320" cy="250" rx="270" ry="150" fill="#f8f1d4" stroke="#7bb06f" stroke-width="3"/>
-            <path d="M140 250H520M195 225 165 280M300 222 285 280M395 222 410 280M480 225 505 278" stroke="#86c174" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="326" cy="268" rx="292" ry="168" fill="url(#cgShadow)"/>
+            <ellipse cx="320" cy="250" rx="285" ry="160" fill="url(#cgEnv)" stroke="#3f7d3a" stroke-width="3.5"/>
+            <ellipse cx="320" cy="250" rx="273" ry="148" fill="url(#cgStroma)" stroke="#5d9a4f" stroke-width="3"/>
+            <ellipse cx="300" cy="150" rx="170" ry="34" fill="#ffffff" opacity=".22"/>
+            <g id="lam"></g>
           </g>
           <g id="gra"></g>
-          <path d="M457 199 L672 134 M457 216 L672 326" stroke="#4b8f9e" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
-          <rect x="383" y="198" width="74" height="18" rx="8" fill="none" stroke="#4b8f9e" stroke-width="2.5"/>
-          <g clip-path="url(#cc)">
-            <rect x="620" y="110" width="240" height="240" fill="#fbf4dd"/>
-            <rect x="600" y="148" width="290" height="70" rx="35" fill="#dcf1f6" stroke="#efbf3f" stroke-width="16"/>
-            <rect x="600" y="252" width="290" height="70" rx="35" fill="#dcf1f6" stroke="#efbf3f" stroke-width="16"/>
-            <g fill="#1ea7c9"><circle cx="680" cy="180" r="4"/><circle cx="720" cy="190" r="4"/><circle cx="770" cy="178" r="4"/><circle cx="810" cy="192" r="4"/><circle cx="700" cy="290" r="4"/><circle cx="750" cy="282" r="4"/><circle cx="800" cy="294" r="4"/></g>
-          </g>
+          <path d="M464 206 L672 134 M464 216 L622 226" stroke="#4b8f9e" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+          <rect x="386" y="203" width="78" height="25" rx="9" fill="none" stroke="#4b8f9e" stroke-width="2.5"/>
+          <g clip-path="url(#cc)" id="mag"></g>
           <circle cx="740" cy="230" r="118" fill="none" stroke="#4b8f9e" stroke-width="4"/>
-          <g id="hiL"><rect x="690" y="132" width="100" height="32" rx="10" fill="none" stroke="#e6a700" stroke-width="5" class="pulse"/></g>
-          <g id="hiC"><ellipse cx="215" cy="338" rx="62" ry="30" fill="none" stroke="#e6a700" stroke-width="5" class="pulse"/></g>
-          <rect id="zL" x="725" y="142" width="30" height="12" fill="none"/>
-          <rect id="zC" x="200" y="330" width="30" height="16" fill="none"/>
+          <g id="hiL"><rect x="690" y="134" width="100" height="30" rx="10" fill="none" stroke="#e6a700" stroke-width="5" class="pulse"/></g>
+          <g id="hiC"><ellipse cx="215" cy="342" rx="62" ry="30" fill="none" stroke="#e6a700" stroke-width="5" class="pulse"/></g>
+          <rect id="zL" x="725" y="143" width="30" height="12" fill="none"/>
+          <rect id="zC" x="200" y="334" width="30" height="16" fill="none"/>
           <g font-family="Atkinson Hyperlegible,sans-serif" font-size="15" fill="#1d3a1a">
-            <g stroke="#55705a" stroke-width="1.5" fill="none"><path d="M110 84 L120 108"/><path d="M300 76 L328 180"/><path d="M478 76 L428 200"/><path d="M110 430 L190 335"/><path d="M480 448 L465 260"/><path d="M846 90 L786 150"/><path d="M846 400 L800 296"/></g>
+            <g stroke="#55705a" stroke-width="1.5" fill="none"><path d="M110 86 L121 140"/><path d="M300 78 L328 194"/><path d="M478 78 L440 201"/><path d="M110 430 L192 347"/><path d="M480 448 L472 268"/><path d="M846 90 L788 141"/><path d="M846 400 L796 296"/></g>
+            <g fill="#55705a"><circle cx="121" cy="140" r="3.5"/><circle cx="328" cy="194" r="3.5"/><circle cx="440" cy="201" r="3.5"/><circle cx="192" cy="347" r="3.5"/><circle cx="472" cy="268" r="3.5"/><circle cx="788" cy="141" r="3.5"/><circle cx="796" cy="296" r="3.5"/></g>
             <text x="24" y="62" font-weight="700">Double membrane</text><text x="24" y="80" font-size="13" fill="#4a5a4c">outer + inner membrane</text>
             <text x="250" y="54" font-weight="700">Granum</text><text x="250" y="72" font-size="13" fill="#4a5a4c">a stack of thylakoids</text>
             <text x="440" y="54" font-weight="700">Thylakoid</text><text x="440" y="72" font-size="13" fill="#4a5a4c">a flat membrane sac</text>
@@ -298,22 +305,25 @@ kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
   <aside class="side" aria-label="Location, inputs, outputs and tracker">
     <div class="map"><h3>You are here</h3>
       <svg viewBox="0 0 300 180" role="img" aria-label="Map of the chloroplast showing where the animation is">
-        <ellipse cx="105" cy="92" rx="96" ry="62" fill="#cfe8c4" stroke="#4f8a4a" stroke-width="3"/>
-        <ellipse cx="105" cy="92" rx="90" ry="56" fill="#f8f1d4" stroke="#7bb06f" stroke-width="1.5"/>
-        <g id="mgra"></g>
-        <path d="M150 72 L230 44 M150 80 L230 132" stroke="#4b8f9e" stroke-width="1.5" stroke-dasharray="4 3"/>
-        <rect x="136" y="71" width="26" height="7" rx="3.5" fill="none" stroke="#4b8f9e" stroke-width="1.5"/>
-        <defs><clipPath id="mc"><circle cx="248" cy="88" r="46"/></clipPath></defs>
-        <g clip-path="url(#mc)"><rect x="200" y="40" width="100" height="100" fill="#fbf4dd"/>
-          <rect x="196" y="60" width="110" height="26" rx="13" fill="#dcf1f6" stroke="#efbf3f" stroke-width="7"/>
-          <rect x="196" y="96" width="110" height="26" rx="13" fill="#dcf1f6" stroke="#efbf3f" stroke-width="7"/></g>
+        <defs>
+          <radialGradient id="mgStroma" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fdf9e6"/><stop offset=".7" stop-color="#f4efcf"/><stop offset="1" stop-color="#e7ecc4"/></radialGradient>
+          <linearGradient id="mgEnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9bf"/><stop offset="1" stop-color="#a9d398"/></linearGradient>
+          <linearGradient id="mgThy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd07c"/><stop offset=".45" stop-color="#58a94b"/><stop offset="1" stop-color="#2f7a2c"/></linearGradient>
+          <clipPath id="mc"><circle cx="248" cy="88" r="46"/></clipPath>
+        </defs>
+        <ellipse cx="105" cy="92" rx="96" ry="62" fill="url(#mgEnv)" stroke="#3f7d3a" stroke-width="2"/>
+        <ellipse cx="105" cy="92" rx="90" ry="56" fill="url(#mgStroma)" stroke="#5d9a4f" stroke-width="1.5"/>
+        <g id="mlam"></g><g id="mgra"></g>
+        <path d="M159 78 L230 44 M159 87 L230 132" stroke="#4b8f9e" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="133" y="76" width="26" height="12" rx="4" fill="none" stroke="#4b8f9e" stroke-width="1.5"/>
+        <g clip-path="url(#mc)" id="mmag"></g>
         <circle cx="248" cy="88" r="46" fill="none" stroke="#4b8f9e" stroke-width="2"/>
-        <g id="mhL"><rect x="222" y="51" width="52" height="16" rx="6" fill="none" stroke="#e6a700" stroke-width="3.5" class="pulse"/><rect x="133" y="68" width="32" height="13" rx="5" fill="none" stroke="#e6a700" stroke-width="3" class="pulse"/></g>
-        <g id="mhC"><ellipse cx="62" cy="122" rx="30" ry="15" fill="rgba(230,167,0,.25)" stroke="#e6a700" stroke-width="3.5" class="pulse"/><ellipse cx="250" cy="134" rx="0" ry="0"/></g>
+        <g id="mhL"><rect x="222" y="53" width="52" height="15" rx="6" fill="none" stroke="#e6a700" stroke-width="3.5" class="pulse"/><rect x="130" y="73" width="32" height="18" rx="5" fill="none" stroke="#e6a700" stroke-width="3" class="pulse"/></g>
+        <g id="mhC"><ellipse cx="62" cy="124" rx="30" ry="14" fill="rgba(230,167,0,.25)" stroke="#e6a700" stroke-width="3.5" class="pulse"/></g>
         <g font-family="Atkinson Hyperlegible,sans-serif" font-size="12" fill="#1d3a1a">
           <text x="105" y="172" text-anchor="middle" font-weight="700">chloroplast</text>
           <text x="8" y="16">stroma</text><path d="M30 20 L42 50" stroke="#55705a" stroke-width="1"/>
-          <text x="296" y="16" text-anchor="end">thylakoid membrane</text><path d="M248 20 L248 54" stroke="#55705a" stroke-width="1"/>
+          <text x="296" y="16" text-anchor="end">thylakoid membrane</text><path d="M248 20 L248 56" stroke="#55705a" stroke-width="1"/>
           <text x="248" y="160" text-anchor="middle">lumen</text><path d="M248 150 L248 112" stroke="#55705a" stroke-width="1"/>
         </g>
       </svg>
@@ -371,17 +381,39 @@ kbd{font:700 13px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
 <script>
 {
 const $=id=>document.getElementById(id);
-/* ---------- chloroplast picture for the intro zoom ---------- */
+/* ---------- chloroplast pictures (intro + "You are here" map) ---------- */
 {
-  let s='<ellipse cx="400" cy="150" rx="340" ry="128" fill="#cfe8c4" stroke="#4f8a4a" stroke-width="6"/><ellipse cx="400" cy="150" rx="326" ry="115" fill="#e5f3dc" stroke="#7bb06f" stroke-width="3"/>';
-  s+='<path d="M198 150H602M322 128 278 172M478 128 522 172M210 130 160 112M590 130 640 112" stroke="#86c174" stroke-width="5" fill="none" stroke-linecap="round"/>';
-  [[160,[118,133,148,163]],[280,[112,127,142,157,172]],[400,[105,120,135,150,165,180]],[520,[112,127,142,157,172]],[640,[118,133,148,163]]]
-    .forEach(([x,ys])=>ys.forEach(y=>{s+=`<rect x="${x-38}" y="${y}" width="76" height="12" rx="6" fill="#5aa84e" stroke="#2f6e2a" stroke-width="1.5"/>`;}));
-  $('chloro').innerHTML=s;
-  let g1='';[[150,4],[240,6],[330,7],[420,6],[510,4]].forEach(([x,n])=>{for(let j=0;j<n;j++){const y=250+(j-(n-1)/2)*17-7;g1+=`<rect x="${x-35}" y="${y}" width="70" height="13" rx="6.5" fill="#5aa84e" stroke="#2f6e2a" stroke-width="1.5"/>`;}});
-  document.getElementById('gra').innerHTML=g1;
-  let g2='';[[48,3],[80,4],[112,5],[149,4]].forEach(([x,n])=>{for(let j=0;j<n;j++){const y=92+(j-(n-1)/2)*7.5-3;g2+=`<rect x="${x-13}" y="${y}" width="26" height="6" rx="3" fill="#5aa84e" stroke="#2f6e2a" stroke-width=".8"/>`;}});
-  document.getElementById('mgra').innerHTML=g2;
+  /* a thylakoid seen side-on: a shaded disc; the top disc of each granum shows its face */
+  const disc=(x,y,w,h,top,id,sw)=>{let o=`<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="url(#${id}Thy)" stroke="#2a6a27" stroke-width="${sw}"/>`;
+    o+=`<path d="M${x-w/2+h/2} ${y+h*0.28}H${x+w/2-h/2}" stroke="#ffffff" stroke-opacity=".45" stroke-width="${h*0.18}" stroke-linecap="round"/>`;return o;};
+  const top=(n,cy,h,gap)=>cy-((n-1)*gap)/2-h/2;
+  const grana=(stacks,cy,w,h,gap,id,sw)=>{let o='';stacks.forEach(([x,n])=>{const t=top(n,cy,h,gap);for(let j=0;j<n;j++)o+=disc(x,t+j*gap,w,h,j===0,id,sw);});return o;};
+  /* lamella from disc ja of stack A to disc jb of stack B (or to a free end point) */
+  const lam=(S,cy,w,h,gap,links,fl=26)=>links.map(([a,ja,b,jb])=>{const A=S[a],yA=top(A[1],cy,h,gap)+ja*gap+h/2;
+      if(b<0||b===a){const sg=b<0?-1:1;return [[A[0]+sg*(w/2-2),yA],[A[0]+sg*(w/2+fl),yA+jb]];}
+      const B=S[b],yB=top(B[1],cy,h,gap)+jb*gap+h/2;return [[A[0]+w/2-3,yA],[B[0]-w/2+3,yB]];});
+  /* lamellae: flattened tubes joining neighbouring grana */
+  const tube=(pts,w,inner)=>`<path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#2f7a2c" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#8fd07c" stroke-width="${inner}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const GS=[[140,4],[235,6],[330,7],[425,6],[520,4]];
+  $('lam').innerHTML=lam(GS,253,64,13,15,[[0,1,-1,-8],[0,0,1,2],[0,3,1,4],[1,1,2,1],[1,5,2,4],[2,2,3,1],[2,6,3,5],[3,4,4,2],[3,0,4,0],[4,1,4,10],[4,3,4,-10]]).map(p=>tube(p,7,3)).join('');
+  $('gra').innerHTML=grana(GS,253,64,13,15,'cg',1.3);
+  /* magnified view: two thylakoids in cross-section, each wall drawn as a membrane like the animation's */
+  const mem=(x,y,w,h,r,hd,gap)=>{let o=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#cgLum)"/>`;
+    o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="#f8e3a6" stroke-width="${hd*3.2}"/>`;
+    [-1,1].forEach(sg=>{const d=sg*hd*1.15;o+=`<rect x="${x-d}" y="${y-d}" width="${w+2*d}" height="${h+2*d}" rx="${r+d}" fill="none" stroke="#e8b52e" stroke-width="${hd*1.25}" stroke-linecap="round" stroke-dasharray="0 ${gap}"/>`;});
+    return o;};
+  let m=`<rect x="600" y="100" width="280" height="260" fill="url(#cgStroma)"/>`;
+  m+=mem(598,149,300,64,32,5,7.2)+mem(598,253,300,64,32,5,7.2);
+  [[680,182],[722,193],[768,178],[812,190],[702,287],[752,279],[800,292],[846,283]].forEach(([x,y])=>{m+=`<circle cx="${x}" cy="${y}" r="5" fill="url(#cgH)"/>`;});
+  $('mag').innerHTML=m;
+  /* map: same picture, smaller */
+  const MS=[[44,3],[78,4],[112,5],[146,4]];
+  $('mlam').innerHTML=lam(MS,92,22,6,6.5,[[0,1,-1,-2],[0,0,1,1],[1,3,2,3],[1,0,2,1],[2,4,3,3],[2,1,3,0],[3,2,3,3]],12).map(p=>tube(p,3.2,1.3)).join('');
+  $('mgra').innerHTML=grana(MS,92,22,6,6.5,'mg',.7);
+  let mm=`<rect x="200" y="40" width="100" height="100" fill="url(#mgStroma)"/>`;
+  mm+=mem(194,60,116,26,13,2.2,3.6)+mem(194,98,116,26,13,2.2,3.6);
+  [[228,72],[252,75],[272,70],[236,111],[262,108]].forEach(([x,y])=>{mm+=`<circle cx="${x}" cy="${y}" r="2.6" fill="#1ea7c9"/>`;});
+  $('mmag').innerHTML=mm;
 }
 /* ---------- helpers ---------- */
 const cv=$('cv'),cx=cv.getContext('2d'),ec=$('ec'),ex=ec.getContext('2d'),fig=$('fig');
@@ -1135,12 +1167,21 @@ function intro(){clearTimeout(zoomT);const el=$('intro'),L=scene==='L',sv=$('isv
   $('hiL').style.display=L?'':'none';$('hiC').style.display=L?'none':'';
   $('introMsg').textContent=L?'The light-dependent reactions happen on the thylakoid membrane. Zoom in to see them.':'The Calvin cycle happens in the stroma, the fluid around the thylakoids. Zoom in to see it.';
   $('introGo').textContent=L?'Zoom in to the thylakoid membrane ▶':'Zoom in to the stroma ▶';playing=false;}
-function zoomIn(){const el=$('intro'),sv=$('isvg'),t=$(scene==='L'?'zL':'zC');seen[scene]=true;
-  if(reduce){el.style.display='none';playing=true;return;}
+/* the transform that takes the chloroplast picture to this section's spot (measured with the picture unzoomed) */
+function zoomXf(){const el=$('intro'),sv=$('isvg'),t=$(scene==='L'?'zL':'zC');
   const r=t.getBoundingClientRect(),b=sv.getBoundingClientRect(),px=r.left+r.width/2-b.left,py=r.top+r.height/2-b.top,s0=Math.min(b.width/900,b.height/500),fw=fig.clientWidth,fh=fig.clientHeight;
   const fr=fig.getBoundingClientRect(),er=el.getBoundingClientRect(),fx=fr.left-er.left,fy=fr.top-er.top;
   const k=scene==='L'?cl(1.3*fw/(236*s0),3,14):cl(fw/(140*s0),3,14),ex2=fx+fw/2,ey2=fy+(scene==='L'?fh*0.47:fh*0.5);
-  el.classList.add('zoom');sv.style.transform=`translate(${ex2-k*px}px,${ey2-k*py}px) scale(${k})`;
+  return `translate(${ex2-k*px}px,${ey2-k*py}px) scale(${k})`;}
+/* zoom back out: the picture starts where the zoom in ended and pulls back to the whole chloroplast */
+function zoomOut(){if(scene!=='L'&&scene!=='C')return;intro();if(reduce)return;const el=$('intro'),sv=$('isvg');
+  const xf=zoomXf();sv.style.transition='none';sv.style.transform=xf;el.style.transition='none';el.style.opacity='0';void sv.offsetWidth;
+  requestAnimationFrame(()=>{el.style.transition='opacity .35s ease';el.style.opacity='1';sv.style.transition='';sv.style.transform='none';
+    setTimeout(()=>{el.style.transition='';el.style.opacity='';},400);});}
+function zoomIn(){const el=$('intro'),sv=$('isvg');seen[scene]=true;
+  if(reduce){el.style.display='none';playing=true;return;}
+  el.style.transition='';el.style.opacity='';
+  const xf=zoomXf();el.classList.add('zoom');sv.style.transform=xf;
   const sc0=scene;clearTimeout(zoomT);zoomT=setTimeout(()=>{if(scene!==sc0)return;el.style.display='none';q=0;playing=true;},1900);}
 $('introGo').addEventListener('click',zoomIn);
 $('say1').addEventListener('click',speak);
@@ -1162,8 +1203,8 @@ $('back').addEventListener('click',()=>go(idx-1));$('next').addEventListener('cl
 
 $('play').addEventListener('click',()=>{if(!playing&&q>=1&&idx<steps().length-1)go(idx+1);else if(!playing&&q>=1)go(idx);else playing=!playing;});
 $('mhL').style.display='';$('mhC').style.display='none';$('mapTxt').innerHTML='<b>Thylakoid membrane</b> (stroma above, lumen below)';
-$('zout').addEventListener('click',()=>{if(scene==='L'||scene==='C')intro();});document.querySelector('.map svg').addEventListener('click',()=>{if(scene==='L'||scene==='C')intro();});
-$('zm').addEventListener('click',()=>{$('setPop').hidden=true;if(scene==='L'||scene==='C')intro();});
+$('zout').addEventListener('click',zoomOut);document.querySelector('.map svg').addEventListener('click',zoomOut);
+$('zm').addEventListener('click',()=>{$('setPop').hidden=true;zoomOut();});
 $('sp').addEventListener('input',e=>{rate=+e.target.value;});
 document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',e=>{mode=e.target.value;stepUI();}));
 document.addEventListener('keydown',e=>{if(!$('keyModal').hidden||scene==='R'||scene==='E'||(e.target.tagName==='INPUT'&&e.target.type==='range'))return;const k=e.key;
