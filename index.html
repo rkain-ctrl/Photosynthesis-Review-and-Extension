@@ -48,9 +48,9 @@ input[type=range]{width:130px;accent-color:var(--acc);height:44px}
 #intro svg{position:absolute;left:0;top:0;width:100%;height:calc(100% - 58px);transform-origin:0 0;transition:transform 1.7s cubic-bezier(.55,0,.25,1)}
 #intro.zoom{opacity:0;pointer-events:none}
 #intro.zoom .introbar{opacity:0}
-.introbar{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 12px;background:#eef6e7;border-top:1px solid #cfe0c4;color:#1d3a1a;transition:opacity .3s}
-.introbar span{font-size:15px;line-height:1.25}
-#introGo{background:var(--acc);border-color:var(--acc);color:#fff;white-space:nowrap;min-height:48px;font-size:17px;padding:0 22px;animation:cta 1.6s ease-in-out infinite}
+.introbar{position:absolute;left:0;right:0;bottom:0;min-height:58px;display:flex;align-items:center;justify-content:center;gap:16px;padding:5px 12px;background:#eef6e7;border-top:1px solid #cfe0c4;color:#1d3a1a;transition:opacity .3s}
+.introbar span{font-size:15px;line-height:1.25;flex:0 1 auto;min-width:0}
+#introGo{flex:none;background:var(--acc);border-color:var(--acc);color:#fff;white-space:nowrap;min-height:48px;font-size:17px;padding:0 22px;animation:cta 1.6s ease-in-out infinite}
 @keyframes cta{50%{box-shadow:0 0 0 8px rgba(31,138,76,.25)}}
 #isvg{cursor:zoom-in}
 .pulse{animation:pl 1.4s ease-in-out infinite}
@@ -398,8 +398,14 @@ let seed=1;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
 const cache={};let fno=0,cacheF=-1;
 function css(n){if(cacheF!==fno){for(const k in cache)delete cache[k];cacheF=fno;}if(!(n in cache)){probe.style.color=`var(${n})`;cache[n]=getComputedStyle(probe).color;}return cache[n];}
+const isDark=()=>{const m=css('--bg').match(/\d+/g);return m&&(+m[0]+ +m[1]+ +m[2])<200;};
 const rgba=(c,a)=>c.replace('rgb(','rgba(').replace(')',`,${a})`);
 function label(c,s,x,y,al,col,bg,sz,wt,it){if(!s)return;c.font=`${it?'italic ':''}${wt||700} ${sz||14}px "Atkinson Hyperlegible",sans-serif`;c.textAlign=al||'left';c.lineJoin='round';if(bg){c.lineWidth=5;c.strokeStyle=bg;c.strokeText(s,x,y);}c.fillStyle=col;c.fillText(s,x,y);}
+const rgbOf=c=>c[0]==='#'?[1,3,5].map(k=>parseInt(c.slice(k,k+2),16)):(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
+const mixCol=(a,b,f)=>{const A=rgbOf(a),B=rgbOf(b);return `rgb(${A.map((v,k)=>Math.round(v+(B[k]-v)*f)).join(',')})`;};
+/* a label drawn after the spotlight, with its colours dimmed by the same amount the spotlight would have dimmed it */
+function topLabel(c,s,x,y,col,halo,sz,spots,dimA){let f=0;if(spots&&spots.length){let hole=0;spots.forEach(([sx,sy,r])=>{hole=Math.max(hole,cl((r-Math.hypot(x-sx,y-sy))/(r*0.45)));});f=(dimA||0.55)*(1-hole);}
+  const b=css('--bg');label(c,s,x,y,'center',f?mixCol(col,b,f):col,f?mixCol(halo,b,f):halo,sz);}
 /* electron: an orange e⁻ like the slides, with a yellow halo whose size shows its energy */
 function electron(c,x,y,E,trk,alpha,small){
   c.globalAlpha=alpha==null?1:alpha;const s=small?0.78:1,R=(8+E*2.6)*s;
@@ -428,11 +434,11 @@ function tagOct(c,s,x,y,a,sc){if(a<=0)return;c.save();c.globalAlpha=a;c.translat
   oct(3);c.fillStyle='#ffe066';c.fill();c.strokeStyle='#d9a400';c.lineWidth=1.5;c.stroke();oct(-1);c.fillStyle='#fff3b0';c.fill();c.strokeStyle='#e0b000';c.stroke();c.fillStyle='#1d2a44';c.textAlign='center';c.fillText(s,0,5);c.restore();}
 function pi(c,x,y,a){if(a<=0)return;c.globalAlpha=a;c.fillStyle='#f2c230';c.strokeStyle='#c4900a';c.lineWidth=1.5;c.beginPath();c.arc(x,y,10,0,7);c.fill();c.stroke();c.fillStyle='#5a3d00';c.font='700 11px "Atkinson Hyperlegible",sans-serif';c.textAlign='center';c.fillText('Pᵢ',x,y+4);c.globalAlpha=1;}
 /* PPT-style light arrow: thick wavy yellow arrow with an orange outline */
-function lightArrow(c,sx,sy,tx,ty,f,len,lab){const dx=tx-sx,dy=ty-sy,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,head=f*L,tail=Math.max(0,head-(len||L));if(head<=0)return;
+function lightArrow(c,sx,sy,tx,ty,f,len,lab,labLeft){const dx=tx-sx,dy=ty-sy,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,head=f*L,tail=Math.max(0,head-(len||L));if(head<=0)return;
   const pt=s=>{const w=Math.sin(s*0.16)*6;return[sx+ux*s-uy*w,sy+uy*s+ux*w];};
   [[8,'#e08a00'],[4.5,'#ffd23f']].forEach(([lw,col])=>{c.strokeStyle=col;c.lineWidth=lw;c.lineCap='round';c.lineJoin='round';c.beginPath();for(let s=tail;s<=head-8;s+=3){const p=pt(s);s===tail?c.moveTo(p[0],p[1]):c.lineTo(p[0],p[1]);}c.stroke();});
   const p=pt(head-10),hx=sx+ux*head,hy=sy+uy*head;c.fillStyle='#ffd23f';c.strokeStyle='#e08a00';c.lineWidth=2;c.beginPath();c.moveTo(hx,hy);c.lineTo(p[0]-uy*9,p[1]+ux*9);c.lineTo(p[0]+uy*9,p[1]-ux*9);c.closePath();c.fill();c.stroke();
-  if(lab)label(c,'Light',sx+10,sy-2,'left',css('--ink'),css('--stroma'),14,700);}
+  if(lab)label(c,'Light',labLeft?sx-6:sx+10,sy-2,labLeft?'right':'left',css('--ink'),css('--stroma'),14,700);}
 /* soft spotlight: dim everything except the circles given */
 function spotlight(spots,a){if(!spots.length||!cv.width||!cv.height)return;if(oc.width!==cv.width||oc.height!==cv.height){oc.width=cv.width;oc.height=cv.height;}ox.setTransform(1,0,0,1,0,0);ox.globalCompositeOperation='source-over';ox.clearRect(0,0,oc.width,oc.height);ox.setTransform(dpr,0,0,dpr,0,0);ox.fillStyle=rgba(css('--bg'),a==null?0.55:a);ox.fillRect(0,0,W,H);
   ox.globalCompositeOperation='destination-out';spots.forEach(([x,y,r])=>{const g=ox.createRadialGradient(x,y,r*0.55,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.beginPath();ox.arc(x,y,r,0,7);ox.fill();});
@@ -523,8 +529,8 @@ function lightState(i,q,g,P){
   return s;
 }
 const SCL=[
- {ph:'Overview',t:'The big picture',dur:5,c:'The light-dependent reactions happen on the thylakoid membrane. They use light and water to make ATP and NADPH, and they release O₂. Follow our electron (ringed) from water to NADPH. The paler electrons show that many electrons flow along this path at the same time.',eq:true,link:'Remember: in the overall equation, these reactions use the water and release the oxygen.',wc:'Still in a water molecule'},
- {ph:'Phase 1 · Photosystem II',t:'Water is split (oxidized)',dur:5.5,c:'Photosystem II splits water. Our electron goes into Photosystem II, and the water’s second electron follows later, one at a time. The 2 H⁺ go into the lumen, and the oxygen pairs with oxygen from another water to leave as O₂.',link:'OIL RIG: water is oxidized. It loses electrons.',wc:'From water into Photosystem II'},
+ {ph:'Overview',t:'The big picture',dur:5,c:'These reactions happen on the thylakoid membrane. They use light and water to make ATP and NADPH, and release O₂. Follow our ringed electron to NADPH. The paler ones show many flowing at once.',eq:true,link:'In the overall equation:',wc:'Still in a water molecule'},
+ {ph:'Phase 1 · Photosystem II',t:'Water is split (oxidized)',dur:5.5,c:'Photosystem II splits water. Our electron goes into Photosystem II, and the water’s second electron follows later. The 2 H⁺ go into the lumen. The oxygen pairs with oxygen from another water and leaves as O₂.',link:'OIL RIG: water is oxidized. It loses electrons.',wc:'From water into Photosystem II'},
  {ph:'Phase 1 · Photosystem II',t:'Light is captured',dur:5,c:'Chlorophyll in Photosystem II absorbs a photon. The energy is passed from chlorophyll to chlorophyll (the zigzag in the close-up) until it reaches our electron.',link:'Remember: chlorophyll absorbs mostly blue and red light and reflects green.',wc:'In Photosystem II, in its ground state'},
  {ph:'Phase 1 · Photosystem II',t:'The electron is excited',dur:4,c:'The light energy excites our electron. It stays in place but jumps to a higher energy level. Light energy is now electron energy.',link:'Remember: absorbing a photon moves an electron from its ground state to an excited state.',wc:'In Photosystem II, now in an excited state'},
  {ph:'Phase 2 · Electron transport chain',t:'A carrier takes the electron',dur:5,c:'A carrier picks up our excited electron and moves through the membrane to the cytochrome complex. The electron loses a little energy.',link:'',wc:'Riding a carrier inside the membrane'},
@@ -535,7 +541,7 @@ const SCL=[
  {ph:'Phase 3 · Photosystem I',t:'NADP⁺ picks up the electrons',dur:8,c:'NADP⁺ docks on the enzyme and takes our electron. It waits for the next electron to come down the chain, then picks up an H⁺ and becomes NADPH. NADPH carries the high-energy electrons to the Calvin cycle.',link:'OIL RIG: NADP⁺ is reduced. It gains electrons.',wc:'In NADPH, heading for the Calvin cycle'},
  {ph:'“Phase” 4 · Photophosphorylation',t:'A massive H⁺ gradient',dur:5,c:'H⁺ from water and from the pump pile up in the lumen. Many H⁺ inside and few outside make a concentration gradient that stores energy, like water behind a dam.',link:'Remember: lots of H⁺ makes the lumen acidic, and its small inside volume lets H⁺ build up quickly.',wc:'Gone to the Calvin cycle in NADPH'},
  {ph:'“Phase” 4 · Photophosphorylation',t:'ATP synthase makes ATP',dur:7.5,c:'H⁺ flow back into the stroma through ATP synthase, down their gradient. The flow spins ATP synthase, which joins ADP and a phosphate into ATP.',link:'Remember: the thylakoid membrane holds the electron transport chain and ATP synthase.',wc:'Gone to the Calvin cycle in NADPH'},
- {ph:'Recap',t:'Track the electron',dur:6,c:'Follow the orange path: water → Photosystem II → cytochrome complex → Photosystem I → NADPH, with carriers in between. 2 electrons (one water) make 1 NADPH and release ½ O₂.',eq:true,link:'Remember: these reactions use the water and release the oxygen.',wc:'In NADPH, delivered to the Calvin cycle'}
+ {ph:'Recap',t:'Track the electron',dur:6,c:'Follow the orange path: water → Photosystem II → cytochrome complex → Photosystem I → NADPH, with carriers in between. 2 electrons (one water) make 1 NADPH and release ½ O₂.',eq:true,link:'In the overall equation:',wc:'In NADPH, delivered to the Calvin cycle'}
 ];
 const LBL={c:{ps2:['Photosystem II'],ps1:['Photosystem I'],b6:['Cytochrome','complex'],pq:'carrier',pc:'carrier',fd:'carrier',fnr:'enzyme',atp:'ATP synthase'}};
 function drawLight(i,q,t){
@@ -551,9 +557,9 @@ function drawLight(i,q,t){
     box('LOW H⁺ concentration','stroma: few H⁺',Math.max(30,g.y0*0.45),'rgba(255,255,255,.92)','#1d2a44');
     box('HIGH H⁺ concentration','lumen: lots of H⁺ (acidic)',g.y1+(H-g.y1)*0.5,'rgba(16,110,140,.92)','#fff');
     const f=seg(q,.45,.8);cx.globalAlpha=f;cx.strokeStyle='#1ea7c9';cx.fillStyle='#1ea7c9';cx.lineWidth=6;cx.lineCap='round';
-    const ax2=X.atp*W,yS=g.y1+(H-g.y1)*0.5,x0=bx2+130;cx.beginPath();cx.moveTo(x0,yS);cx.quadraticCurveTo(ax2-10,yS,ax2-6,g.y1+16);cx.stroke();
-    cx.beginPath();cx.moveTo(ax2-6,g.y1+4);cx.lineTo(ax2-18,g.y1+22);cx.lineTo(ax2+6,g.y1+22);cx.fill();
-    label(cx,'H⁺ want to flow back out',(x0+ax2)/2,yS+26,'center','#0b5f78',null,14);cx.globalAlpha=1;};
+    const ax2=X.atp*W,aw2=P.aw,tipX=ax2-aw2/2-2,tipY=g.y1+3,yS=g.y1+(H-g.y1)*0.5,x0=bx2+130;cx.beginPath();cx.moveTo(x0,yS);cx.quadraticCurveTo(tipX-60,tipY,tipX-14,tipY);cx.stroke();
+    cx.beginPath();cx.moveTo(tipX,tipY);cx.lineTo(tipX-17,tipY-10);cx.lineTo(tipX-17,tipY+10);cx.fill();
+    label(cx,'H⁺ want to flow back out',(x0+ax2)/2,yS+26,'center',isDark()?'#7fd8ee':'#0b5f78',null,14);cx.globalAlpha=1;};
   membrane(g.y0,g.y1,head,tail);
   // H⁺ at rest: few in the stroma, many in the lumen
   STROMA.forEach(([u,v],k)=>hion(cx,u*W+Math.sin(t*0.5+k)*3,26+v*(g.y0-g.m*2.4-26)+Math.cos(t*0.6+k)*3,0.9));
@@ -564,7 +570,7 @@ function drawLight(i,q,t){
     if(i===1&&q>.3){const f=seg(q,.3,.6),g2=seg(q,.55,.8),ox2=wx+20+f*14,oy=wy+16+f*12,fa=cl(1-(q-.92)*12);
       cx.globalAlpha=fa;cx.fillStyle='#e03131';cx.beginPath();cx.arc(ox2-7,oy,7,0,7);cx.fill();
       cx.globalAlpha=fa*g2;cx.beginPath();cx.arc(mix(ox2+60,ox2+6,g2),oy,7,0,7);cx.fill();cx.globalAlpha=fa;
-      label(cx,g2<1?'O':'O₂',ox2,oy+24,'center',ink,null,14);if(g2>0&&g2<1)label(cx,'O from another water',ox2+66,oy+5,'left',soft,null,12);cx.globalAlpha=1;}}
+      label(cx,g2<1?'O':'O₂',ox2,oy+24,'center',ink,null,14);if(g2>0&&g2<1)label(cx,'O from another water',mix(ox2+60,ox2+6,g2),oy-14,'left',soft,stroma===lum?null:lum,12);cx.globalAlpha=1;}}
   // proteins
   const fl=k=>S.flash&&S.flash.x===k?Math.sin(S.flash.f*Math.PI):0;
   [[P.ps2,fl(P.ps2.x),'#a8743c','#6f4718',1.3],[P.ps1,fl(P.ps1.x),'#e0675a','#a83a30',2.1]].forEach(([p,glow,fc,tc,sd])=>{
@@ -588,45 +594,48 @@ function drawLight(i,q,t){
   // static labels (drawn before the spotlight so they dim with their protein)
   const lab=(arr,x,y,col,sz)=>arr.forEach((s,k)=>label(cx,s,x,y+(k-(arr.length-1)/2)*(sz+3)+sz*0.35,'center',col,null,sz));
   lab(M.ps2,P.ps2.x,P.ps2.y-P.m*0.42,'#fff',P.ps2.rx>66?15:13);lab(M.ps1,P.ps1.x,P.ps1.y-P.m*0.42,'#fff',P.ps1.rx>62?15:13);
-  lab(M.b6,P.b6.x,P.b6.y+P.m*0.45,'#3b4452',13);label(cx,M.fnr,P.fnr.x,P.fnr.y+5,'center','#1f7a43',null,13);
-  label(cx,M.atp,ax,g.y1+24,'center',css('--ink'),null,14);
+  lab(M.b6,P.b6.x,P.b6.y+P.m*0.45,'#3b4452',13);label(cx,M.fnr,P.fnr.x,g.mid+5,'center',isDark()?'#8fe3ad':'#1f7a43',tail,13);
+  label(cx,M.atp,ax,g.y1+30,'center',css('--ink'),null,14);
   if(mode==='f'){label(cx,M.pq,S.pq[0],S.pq[1]+5,'center','#5c2b55',null,12);label(cx,M.pc,S.pc[0],S.pc[1]+5,'center','#3b4452',null,12);label(cx,M.fd,S.fd[0],S.fd[1]+5,'center','#3b4452',null,12);}
   label(cx,'Stroma',12,24,'left',ink,null,16,700,true);label(cx,'Thylakoid space (lumen)',12,H-14,'left',ink,null,16,700,true);
   // NADP⁺ tags
   const N=S.nadp;if(i<=9&&N.a>0){const bob=i<9?Math.sin(t*1.5)*3:0;tagRect(cx,'NADP⁺',N.p[0],N.p[1]+bob,1-N.mo,'#d4e3f7','#6d8fbf');tagOct(cx,'NADPH',N.p[0],N.p[1],N.mo,0.85+0.15*N.mo);}
-  if(S.nadp2)tagRect(cx,'NADP⁺',P.nadpHome[0],P.nadpHome[1],S.nadp2*0.95,'#d4e3f7','#6d8fbf');
+  if(S.nadp2)tagRect(cx,'NADP⁺',P.nadpHome[0],P.nadpHome[1],S.nadp2*0.95*(i===9?cl((q-.97)/.03):1),'#d4e3f7','#6d8fbf');
   // spotlight on this step's part
   spotlight(S.spots);
   // orange electron path (track the electron)
   const tr=getTrace(),cur=i>=10?9.99:i+q;
   if(i>=1){cx.save();cx.strokeStyle=i>=10&&i<12?'rgba(240,138,36,.45)':'rgba(240,138,36,.85)';cx.lineWidth=3.5;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();let st=false;
-    for(const z of tr){if(z.i+z.q>cur)break;st?cx.lineTo(z.x,z.y):cx.moveTo(z.x,z.y);st=true;}cx.stroke();cx.restore();}
-  if(i===12){RECAP.forEach((r,k)=>{const z=tr.find(p2=>p2.i===r[0]&&p2.q>=r[1])||tr[tr.length-1],f=seg(q,k*0.06,k*0.06+0.12);if(f<=0)return;cx.globalAlpha=f;
-      cx.fillStyle='#1d2a44';cx.beginPath();cx.arc(z.x,z.y,11,0,7);cx.fill();cx.fillStyle='#fff';cx.font='700 12px "Atkinson Hyperlegible",sans-serif';cx.textAlign='center';cx.fillText(k+1,z.x,z.y+4);cx.globalAlpha=1;});
-    tagOct(cx,'NADPH',P.fnr.x,34,seg(q,.6,.8));tagOct(cx,'ATP',P.ax,34,seg(q,.65,.85));if(q>.7)label(cx,'to the Calvin cycle ↑',P.fnr.x-48,39,'right',ink,stroma,13);}
+    for(const z of tr){if(z.i+z.q>cur)break;st?cx.lineTo(z.x,z.y):cx.moveTo(z.x,z.y);st=true;}cx.stroke();cx.restore();
+    const ly=P.b6.y+P.m*0.45;M.b6.forEach((t2,k)=>topLabel(cx,t2,P.b6.x,ly+(k-(M.b6.length-1)/2)*16+13*0.35,'#3b4452','#e6e9ee',13,S.spots));}
   // light arrows
-  if(i===0||i===12){[P.ps2,P.ps1].forEach(p=>lightArrow(cx,p.x-p.rx*1.2,52,p.x-p.rx*0.3,p.y-p.ry*0.85,1,null,true));}
+  if(i===0||i===12){[P.ps2,P.ps1].forEach(p=>lightArrow(cx,p.x-p.rx*1.2,52,p.x-p.rx*0.3,p.y-p.ry*0.85,1,null,true,p===P.ps1));}
   S.photons.forEach(ph=>{if(ph.f<=0||ph.f>=1.001)return;const p=ph.x===P.ps2.x?P.ps2:P.ps1;lightArrow(cx,p.x-p.rx*1.25-ph.k*22,46,p.x-p.rx*0.3+ph.k*14,p.y-p.ry*0.85,ph.f,120,ph.k===0);});
   // other electrons streaming along the same path: this happens over and over
   {let lbl=0;const tr0=getTrace(),N0=tr0.length,me=i===9?S.nadp.e1:S.e;let lo=0,hi=N0;while(lo<hi){const md=(lo+hi)>>1;if(tr0[md].i+tr0[md].q<=i+q)lo=md+1;else hi=md;}const curI0=i>=10?N0-1:lo;
     for(let k=0;k<5;k++){const curI=curI0,ix=((curI-(k+1)*Math.floor(N0/6))%N0+N0)%N0,z=tr0[ix];if(!z)continue;
     if(me&&Math.hypot(z.x-me.x,z.y-me.y)<34)continue;if(i===9&&Math.hypot(z.x-S.nadp.e2.x,z.y-S.nadp.e2.y)<34)continue;
-    const fade=Math.min(1,ix/20,(N0-ix)/20);electron(cx,z.x,z.y,z.E,false,0.72*fade,true);if((i===0||i===12)&&!lbl&&fade>0.9){lbl=1;label(cx,'other electrons',z.x,z.y-17,'center',css('--soft'),css('--bg'),12);}}}
+    const fade=Math.min(1,ix/20,(N0-ix)/20);electron(cx,z.x,z.y,z.E,false,0.72*fade,true);if((i===0||i===12)&&!lbl&&fade>0.9){cx.font='700 12px "Atkinson Hyperlegible",sans-serif';const hw=cx.measureText('other electrons').width/2+4;
+      const hit=(x,y)=>[P.ps2,P.ps1,P.b6,P.fnr].some(pp=>((x-pp.x)/(pp.rx+6))**2+((y-pp.y)/(pp.ry+6))**2<1)||(Math.abs(x-P.b6.x)<46&&Math.abs(y-(P.b6.y+P.m*0.45))<24);
+      for(const ly of [z.y-17,z.y+25]){if(ly<20||ly>H-24)continue;if([[-hw,-11],[hw,-11],[-hw,3],[hw,3],[0,-11],[0,3]].some(([dx,dy])=>hit(z.x+dx,ly+dy)))continue;lbl=1;label(cx,'other electrons',z.x,ly,'center',css('--soft'),css('--bg'),12);break;}}}}
 
+  if(i===12){RECAP.forEach((r,k)=>{const z=tr.find(p2=>p2.i===r[0]&&p2.q>=r[1])||tr[tr.length-1],f=seg(q,k*0.06,k*0.06+0.12);if(f<=0)return;cx.globalAlpha=f;
+      cx.fillStyle='#1d2a44';cx.beginPath();cx.arc(z.x,z.y,11,0,7);cx.fill();cx.fillStyle='#fff';cx.font='700 12px "Atkinson Hyperlegible",sans-serif';cx.textAlign='center';cx.fillText(k+1,z.x,z.y+4);cx.globalAlpha=1;});
+    tagOct(cx,'NADPH',P.fnr.x,34,seg(q,.6,.8));tagOct(cx,'ATP',P.ax,34,seg(q,.65,.85));if(q>.7)label(cx,'to the Calvin cycle ↑',P.fnr.x-48,39,'right',ink,stroma,13);}
   // moving H⁺
   S.h.forEach(([p,a,lb])=>{if(a>0){cx.globalAlpha=a*0.9;cx.strokeStyle='#ffffff';cx.lineWidth=3;cx.beginPath();cx.arc(p[0],p[1],10,0,7);cx.stroke();cx.strokeStyle='#1ea7c9';cx.lineWidth=1.5;cx.beginPath();cx.arc(p[0],p[1],12.5,0,7);cx.stroke();cx.globalAlpha=1;}hion(cx,p[0],p[1],a,lb);});
   gradTags();
   // electrons: ours ringed, its partner from the same water just behind
   if(S.e&&i>0){const e=S.e;electron(cx,e.x,e.y,e.E,true);label(cx,mode==='c'?'our e⁻':'e⁻',e.x+16,e.y+5,'left',ink,bg,13);}
   if(i===9){const n2=S.nadp;if(n2.mo<1){if(!n2.e2.hide)electron(cx,n2.e2.x,n2.e2.y,n2.e2.E,false,(1-n2.mo)*lin(q,.38,.42),true);electron(cx,n2.e1.x,n2.e1.y,n2.e1.E,true,1-n2.mo,true);if(n2.h)hion(cx,n2.h[0][0],n2.h[0][1],n2.h[1],true);}
-    if(q<.38)label(cx,mode==='c'?'our e⁻':'e⁻',n2.e1.x-14,n2.e1.y+4,'right',ink,bg,13);if(q>.4&&q<.6)label(cx,'next e⁻',n2.e2.x,n2.e2.y+24,'center',ink,bg,12);
+    if(q<.38)label(cx,mode==='c'?'our e⁻':'e⁻',n2.e1.x,n2.e1.y+28,'center',ink,bg,13);if(q>.4&&q<.6)label(cx,'next e⁻',n2.e2.x,n2.e2.y+24,'center',ink,bg,12);
     const parts=[['NADP⁺',0],[' + e⁻',.38],[' + e⁻',.6],[' + H⁺',.72],['  →  NADPH',.83]],ea=q<.9?1:1-(q-.9)*10;
-    cx.font='700 17px "Atkinson Hyperlegible",sans-serif';const tw=parts.reduce((a,p2)=>a+cx.measureText(p2[0]).width,0);let ex0=cl(P.nadpDock[0]-tw-60,8,W-tw-8);const ey=P.nadpDock[1]-58;
+    cx.font='700 17px "Atkinson Hyperlegible",sans-serif';const tw=parts.reduce((a,p2)=>a+cx.measureText(p2[0]).width,0);let ex0=cl(Math.min(P.nadpDock[0]-60,P.nadpHome[0]-52)-tw,8,W-tw-8);const ey=P.nadpDock[1]-58;
     cx.globalAlpha=ea*0.95;cx.fillStyle=bg;cx.beginPath();cx.roundRect(ex0-10,ey-21,tw+20,32,10);cx.fill();
     parts.forEach(([txt,thr])=>{const on=q>=thr;cx.globalAlpha=ea*(on?1:0.28);cx.fillStyle=txt.includes('NADPH')?'#b38600':txt.includes('e⁻')?'#d9700f':txt.includes('H⁺')?'#1a8fae':ink;cx.textAlign='left';cx.fillText(txt,ex0,ey);ex0+=cx.measureText(txt).width;});cx.globalAlpha=1;}
   // active labels redrawn crisp
   if(mode==='c'){if(i===4)label(cx,'carrier',S.pq[0],S.pq[1]-P.pqr-8,'center',ink,tail,13);if(i===6)label(cx,'carrier',S.pc[0],S.pc[1]+P.m*0.36+16,'center',ink,lum,13);if(i===8)label(cx,'carrier',S.fd[0],S.fd[1]-P.fdr-8,'center',ink,stroma,13);}
-  if(i===11)label(cx,'H⁺ flow →',ax-aw/2-10,g.mid+5,'right',ink,tail,13);
+  if(i===11)label(cx,'H⁺ flow ↗',ax-aw/2-6,g.y1+14,'right',ink,lum,13);
   if(S.inset)drawInset(S.inset,P,g,i,q,t);
 }
 function drawWater(x,y,f){cx.fillStyle='#e03131';cx.beginPath();cx.arc(x,y,8,0,7);cx.fill();cx.fillStyle='#ffffff';cx.strokeStyle='#8a94a6';cx.lineWidth=1;
@@ -636,7 +645,7 @@ function membrane(y0,y1,head,tail){cx.fillStyle=tail;cx.fillRect(0,y0,W,y1-y0);c
   cx.fillStyle=head;for(let x=r;x<W;x+=sx){cx.beginPath();cx.arc(x,y0+r,r,0,7);cx.fill();cx.beginPath();cx.arc(x,y1-r,r,0,7);cx.fill();}}
 /* close-up of a photosystem, as in the slides: chlorophyll molecules, lightning zigzag, our electron */
 function drawInset(I,P,g,i,q,t){
-  const p=I.ps==='ii'?P.ps2:P.ps1,w=Math.min(300,Math.max(220,W*0.26)),h=Math.min(150,g.y0-g.m*0.4-10),x0=cl(p.x+p.rx*0.5-w*0.15,8,W-w-8),y0=8,s=Math.min(w/300,h/150),cxi=x0+w*0.52,cyi=y0+h*0.56;
+  const p=I.ps==='ii'?P.ps2:P.ps1,w=Math.min(300,Math.max(220,W*0.26)),h=Math.min(150,g.y0-g.m*0.4-10),x0=cl(p.x+p.rx*0.5-w*0.15,8,W-w-8),y0=8,s=Math.min(w/300,h/150),cxi=x0+w*0.47,cyi=y0+h*0.56;
   const a=seg(q,0,.12);cx.globalAlpha=a;
   cx.strokeStyle='#4b8f9e';cx.lineWidth=4;cx.lineCap='round';cx.beginPath();const sx2=p.x,sy2=p.y-p.ry*0.95,ex2=x0+w*0.25,ey2=y0+h;cx.moveTo(sx2,sy2);cx.quadraticCurveTo(sx2-10,ey2+10,ex2,ey2+2);cx.stroke();
   cx.fillStyle=css('--bg');cx.strokeStyle='#4b8f9e';cx.lineWidth=2;cx.beginPath();cx.roundRect(x0,y0,w,h,12);cx.fill();cx.stroke();
@@ -652,15 +661,16 @@ function drawInset(I,P,g,i,q,t){
   if(I.kind==='hop')hopF=I.f;else if(I.kind==='excite'){hopF=1;exF=seg(q,.15,.7);}else if(I.kind==='both'){hopF=lin(q,.2,.55);exF=seg(q,.55,.85);}else if(I.kind==='water'){waterF=seg(q,.35,.9);}
   if(hopF>0){const L=zz.length-1,len=hopF*L;[[7,'#e08a00'],[4,'#ffd23f']].forEach(([lw,col])=>{cx.strokeStyle=col;cx.lineWidth=lw;cx.lineJoin='round';cx.beginPath();cx.moveTo(zz[0][0],zz[0][1]);
       for(let k=1;k<=Math.ceil(len);k++){const f=Math.min(1,len-(k-1));const pnt=L2(zz[k-1],zz[k],f);cx.lineTo(pnt[0],pnt[1]);}cx.stroke();});
-    if(hopF<0.2)label(cx,'Light',zz[0][0]+4,zz[0][1]-4,'left',css('--ink'),null,12);}
+}
   // our electron in its chlorophyll
   const [ex3,ey3]=[rx2+8*s,ry2];
   if(I.kind==='water'){const [wx,wy]=S2(-120,24),pf=L2([wx+14,wy],[ex3,ey3],waterF);
     cx.globalAlpha=a*(1-seg(q,.3,.5));drawWater(wx,wy,0);if(q<.42)label(cx,'H₂O',wx,wy+24,'center',css('--ink'),null,12);cx.globalAlpha=a;
     if(q>.4){const [ox3,oy3]=S2(-108,56);cx.fillStyle='#e03131';cx.beginPath();cx.arc(ox3-12,oy3,5,0,7);cx.arc(ox3-3,oy3,5,0,7);cx.fill();label(cx,'O₂  +  H⁺',ox3+6,oy3+4,'left',css('--ink'),null,12);}
-    electron(cx,pf[0],pf[1],1,true,a,true);}
-  else{const E=I.kind==='hop'?(I.ps==='ii'?1:3.4):mix(I.ps==='ii'?1:3.4,I.ps==='ii'?7.2:9.8,exF);electron(cx,ex3,ey3,E,true,a,true);
-    label(cx,exF>.6?'excited state':'ground state',rx2+52*s,ry2+4,'left',exF>.6?'#d9700f':'#4f7a22',null,12);}
+    electron(cx,pf[0],pf[1],1,true,a,true);cx.globalAlpha=a;}
+  else{const E=I.kind==='hop'?(I.ps==='ii'?1:3.4):mix(I.ps==='ii'?1:3.4,I.ps==='ii'?7.2:9.8,exF);electron(cx,ex3,ey3,E,true,a,true);cx.globalAlpha=a;
+    const stT=exF>.6?'excited state':'ground state';cx.font='700 12px "Atkinson Hyperlegible",sans-serif';const stW=cx.measureText(stT).width;
+    label(cx,stT,Math.min(rx2+52*s+4,x0+w-10-stW),ry2+4,'left',exF>.6?'#d9700f':'#4f7a22',css('--bg'),12);}
   cx.globalAlpha=1;
 }
 /* the electron's whole trip, sampled once; used for the orange path, the energy graph and the recap */
@@ -705,14 +715,14 @@ function mol(c,ptsA,P,glow,a,k){if(a<=0||!ptsA.length)return;c.globalAlpha=a;con
   ptsA.forEach(p=>{c.fillStyle=cc;c.beginPath();c.arc(p[0],p[1],6*k,0,7);c.fill();});c.globalAlpha=1;}
 function co2(c,x,y,k,oa){const cc=css('--cc');c.globalAlpha=oa;c.fillStyle='#e03131';c.beginPath();c.arc(x-11*k,y,5*k,0,7);c.arc(x+11*k,y,5*k,0,7);c.fill();c.globalAlpha=1;c.fillStyle=cc;c.beginPath();c.arc(x,y,6*k,0,7);c.fill();}
 const CCL=[
- {ph:'Overview',t:'The big picture',dur:5,c:'The Calvin cycle happens in the stroma. It uses ATP and NADPH from the light-dependent reactions to build CO₂ into a 3-carbon sugar, triose phosphate. We follow 3 turns (3 CO₂).',eq:true,link:'Remember: the Calvin cycle uses the CO₂ and makes the sugar.',cc:'15 carbons waiting in 3 RuBP (5 C each)',ec:'Waiting in ATP and NADPH'},
+ {ph:'Overview',t:'The big picture',dur:5,c:'The Calvin cycle happens in the stroma. It uses ATP and NADPH from the light-dependent reactions to build CO₂ into a 3-carbon sugar, triose phosphate. We follow 3 turns (3 CO₂).',eq:true,link:'In the overall equation:',cc:'15 carbons waiting in 3 RuBP (5 C each)',ec:'Waiting in ATP and NADPH'},
  {ph:'Fixation',t:'CO₂ is attached to RuBP',dur:6,c:'CO₂ diffuses in. The enzyme rubisco attaches each CO₂ to a 5-carbon sugar, RuBP. This is carbon fixation, and it makes an unstable 6-carbon molecule.',link:'Remember: CO₂ is a reactant in the overall equation. This is where it is used.',cc:'15 C in RuBP + 3 C from CO₂ = 18 C',ec:'No energy added yet'},
  {ph:'Fixation',t:'Each 6-carbon molecule splits',dur:5,c:'Each 6-carbon molecule splits into two 3-carbon molecules called 3-PGA. Count the beads: 15 + 3 = 18 carbons.',link:'',cc:'18 C in 6 × 3-PGA',ec:'No energy added yet'},
  {ph:'Reduction',t:'ATP adds a phosphate',dur:9,c:'6 ATP arrive from the light-dependent reactions. Each one gives a phosphate to a 3-PGA. The leftover ADP + Pᵢ go back to the thylakoid to be recharged into ATP.',link:'',cc:'18 C, now with extra phosphates',ec:'Energy from ATP goes into the 3-carbon molecules'},
- {ph:'Reduction',t:'NADPH hands over its electrons',dur:10,c:'6 NADPH arrive from the light-dependent reactions. Each gives its 2 high-energy electrons (and an H⁺) to a molecule, and a phosphate pops off, making triose phosphate. The empty NADP⁺ goes back to be recharged.',link:'OIL RIG: the carbon molecules are reduced (gain electrons), and NADPH is oxidized.',cc:'18 C in 6 triose phosphates',ec:'High-energy electrons from NADPH are now in triose phosphate'},
+ {ph:'Reduction',t:'NADPH hands over its electrons',dur:10,c:'6 NADPH arrive from the light-dependent reactions. Each gives 2 high-energy electrons (and an H⁺) to a molecule, and a phosphate pops off, making triose phosphate. NADP⁺ goes back to be recharged.',link:'OIL RIG: the carbon molecules are reduced (gain electrons), and NADPH is oxidized.',cc:'18 C in 6 triose phosphates',ec:'High-energy electrons from NADPH are now in triose phosphate'},
  {ph:'Output',t:'One triose phosphate leaves',dur:4.5,c:'1 of the 6 triose phosphates leaves the cycle. Cells use it to build glucose, sucrose and starch. 2 triose phosphates make 1 glucose.',link:'Remember: the C₆H₁₂O₆ in the overall equation is built from triose phosphates.',cc:'3 C leave · 15 C stay in the cycle',ec:'Stored in the bonds of the sugar that leaves'},
  {ph:'Regeneration',t:'RuBP is rebuilt',dur:9,c:'The other 5 triose phosphates (15 carbons) are rearranged into 3 RuBP, using 3 more ATP from the light-dependent reactions. The ADP goes back, and the cycle is ready for more CO₂.',link:'',cc:'15 C rearranged: 5 × 3 C → 3 × 5 C',ec:'Energy from ATP goes into RuBP'},
- {ph:'Recap',t:'One full set of turns',dur:6,c:'3 CO₂ in → 1 triose phosphate out, using 9 ATP and 6 NADPH. ADP, phosphate and NADP⁺ go back to the thylakoid to be recharged.',eq:true,link:'Remember: CO₂ is reduced and water is oxidized, so solar energy ends up stored in sugar.',cc:'3 C in from CO₂ → 3 C out in triose phosphate',ec:'Solar energy is now stored in sugar'}
+ {ph:'Recap',t:'One full set of turns',dur:6,c:'3 CO₂ in → 1 triose phosphate out, using 9 ATP and 6 NADPH. ADP, phosphate and NADP⁺ go back to the thylakoid to be recharged.',eq:true,link:'CO₂ is reduced and water is oxidized, so solar energy is stored in sugar:',cc:'3 C in from CO₂ → 3 C out in triose phosphate',ec:'Solar energy is now stored in sugar'}
 ];
 
 /* the light-dependent reactions, drawn as a big panel: what they send in, and what comes back to be recharged */
@@ -750,10 +760,10 @@ function drawCalvin(i,q,t){
   [300,60,180].forEach(d=>{const a=d*Math.PI/180,p=G.at(d),dx=-G.rx*Math.sin(a),dy=G.ry*Math.cos(a),dl=Math.hypot(dx,dy),tx=dx/dl,ty=dy/dl,s=10*k;cx.fillStyle='rgba(47,158,91,.75)';cx.beginPath();
     cx.moveTo(p[0]+tx*s*1.4,p[1]+ty*s*1.4);cx.lineTo(p[0]-tx*s+Math.cos(a)*s,p[1]-ty*s+Math.sin(a)*s);cx.lineTo(p[0]-tx*s-Math.cos(a)*s,p[1]-ty*s-Math.sin(a)*s);cx.fill();});
   const [Fx,Fy]=G.F;const rg=i===1?Math.sin(lin(q,.3,.9)*Math.PI):0;blob(cx,Fx,Fy,60*k,40*k,2.2,`rgba(86,119,184,${0.22+0.3*rg})`,'rgba(86,119,184,.5)');
-  label(cx,'rubisco',Fx-66*k,Fy+50*k,'center','#3d5a99',null,12);
+  
   const stn=[[G.F,'1 · Fixation',270],[G.Rd,'2 · Reduction',30],[G.Rg,'3 · Regeneration',150]];
   stn.forEach(([p,s,d])=>{if(d===30){label(cx,'2 · Reduction',Math.min(p[0]+44*k,W-118),p[1]+5,'left',css('--ink'),css('--stroma'),16);return;}const x=d===270?p[0]-130*k:p[0],y=d===270?p[1]-30*k:p[1]+5*30*k*0.62+40*k;label(cx,s,x,y,'center',css('--ink'),null,16);});
-  if(W>=600)[[G.poolR,f?'RuBP (5 C)':'RuBP (5 carbons)',-1],[G.poolP,'3-PGA (3 C)',1],[G.poolG,i===5?'':(f?'G3P (triose phosphate)':'triose phosphate'),1]].forEach(([p,s,side])=>label(cx,s,p[0]+side*76*k,p[1]+(p===G.poolG?6:-44*k),side>0?'left':'right',soft,null,13));
+  if(W>=600)[[G.poolR,f?'RuBP (5 C)':'RuBP (5 carbons)',-1],[G.poolP,'3-PGA (3 C)',1],[G.poolG,i===5||i===3||(i===4&&q<.8)?'':(f?'G3P (triose phosphate)':'triose phosphate'),1]].forEach(([p,s,side])=>label(cx,s,side<0?Math.max(p[0]-76*k,8+G.bw+8+(cx.font='13px "Atkinson Hyperlegible",sans-serif',cx.measureText(s).width)*1.08):p[0]+side*76*k,p[1]+(p===G.poolG?6:-44*k),side>0?'left':'right',soft,null,13));
   label(cx,'CO₂ from the air',Fx+(W<640?0:120*k),24,'center',soft,null,13);
   if(W>560)label(cx,'→ glucose, sucrose, starch',W-12,H-14,'right',soft,null,13);
   label(cx,'Stroma',12,24,'left',ink,null,16,700,true);
@@ -786,7 +796,7 @@ function drawCalvin(i,q,t){
   else if(i===4){stRd.forEach((c,j)=>{const mv=seg(q,.8,1),p=L2(c,sG[j],mv),ch=chain(3,p,k),ef=seg(q,.4,.58),dock=[c[0]-74*k,c[1]],s0=.03+j*.04;
       const fin=seg(q,s0,s0+.3),b0=.62+j*.03,fb=seg(q,b0,b0+.18),np=q<b0?arc(thyIn(j),dock,fin,60):arc(dock,thyOut(j),fb,-50);
       const pf2=seg(q,.56,.72);mol(cx,ch,pf2<=0?[0,2]:[0],ef,1,k);
-      if(pf2>0&&pf2<1){phos(cx,ch[2][0]+pf2*20*k,ch[2][1]-12*k-pf2*30*k,k,1-pf2);if(pf2>.2)label(cx,'Pᵢ',ch[2][0]+pf2*20*k+12,ch[2][1]-pf2*30*k-14,'left',soft,null,11);}
+      if(pf2>0&&pf2<1){phos(cx,ch[2][0]+pf2*20*k,ch[2][1]-12*k-pf2*30*k,k,1-pf2);if(pf2>.2&&j===0)label(cx,'Pᵢ',ch[2][0]+pf2*20*k+12,ch[2][1]-pf2*30*k-14,'left',soft,null,11);}
       const al=q<s0||fb>=1?0:1;if(q<.6)tagOct(cx,'NADPH',np[0],np[1],al,0.78*k);else tagRect(cx,'NADP⁺',np[0],np[1],al,'#d4e3f7','#6d8fbf',0.78*k);
       if(ef>0&&ef<1){for(let e=0;e<2;e++){const ep=arc([np[0]+18*k+e*10*k,np[1]-10*k],[ch[1][0]+(e?7:-7)*k,ch[1][1]],ef,18);electron(cx,ep[0],ep[1],8,j===0&&e===0,1,true);}}
       if(j===0&&ef>0&&ef<1)label(cx,mode==='c'?'our e⁻':'e⁻',ch[1][0],ch[1][1]-30*k-(1-ef)*20,'center',ink,bg,13);});}
@@ -807,6 +817,7 @@ function drawCalvin(i,q,t){
         if(pg>0&&pg<1){const pp=L2([ap[0]+14*k,ap[1]],[ch[4][0],ch[4][1]-12*k],pg);phos(cx,pp[0],pp[1],k,1);}
         const al=fa<=0?0:(q>.97?0:1);if(pg<.5)tagOct(cx,'ATP',ap[0],ap[1],al,0.72*k);else tagRect(cx,'ADP',ap[0],ap[1],al,'#b9cf9a','#7c9a55',0.72*k);}}}
   const cnt=[15,18,18,18,18,15,15,15][i];label(cx,`carbons in the cycle: ${i===1?(q<.8?'15 + 3':'18'):i===5?(q<.5?'18':'15'):cnt}`,12,H-14,'left',ink,null,15);
+  topLabel(cx,'rubisco',Fx-66*k,Fy+50*k,'#3d5a99',css('--stroma'),12,sp,0.5); // last, so molecules pass under a readable label
 }
 
 /* =====================================================================
@@ -1029,6 +1040,13 @@ function stepUI(){const S=steps(),s=S[idx];
   if($('auto').checked)speak();else{try{speechSynthesis.cancel();}catch(e){}}lastSide='';}
 function eqHTML(){const L=scene==='L';const t=(txt,bg,on)=>`<span style="background:${bg}" class="${on?'':'dim'}">${txt}</span>`;
   return ` <span class="eqs" aria-label="6CO2 plus 6H2O, with light, makes C6H12O6 plus 6O2">${t('6CO₂','#e5e7ea',!L)} + ${t('6H₂O','#d4ecf7',L)} <span style="background:#fff36b">light →</span> ${t('C₆H₁₂O₆','#f8d7da',!L)} + ${t('6O₂','#dcf5d6',L)}</span>`;}
+function capText(s,j,S){$('phs').textContent=s.ph;$('cnt').textContent=`Step ${j+1} of ${S.length}`;$('ttl').textContent=s.t;$('say').textContent=s.c;$('lnk').innerHTML=(s.link?esc(s.link):'')+(s.eq?eqHTML():'');}
+/* caption box: one fixed height per section and screen size, set by that section's longest caption, so nothing is cut off and the controls never jump */
+function fitCap(){const c=document.querySelector('.cap');if(!c||!c.offsetWidth||(scene!=='L'&&scene!=='C'))return;const S=steps();c.style.height='auto';let mx=0;
+  S.forEach((s,j)=>{capText(s,j,S);mx=Math.max(mx,c.offsetHeight);});
+  c.style.height=Math.ceil(mx)+'px';capText(S[idx],idx,S);}
+let fitW=0;new ResizeObserver(()=>{const c=document.querySelector('.cap');if(c&&c.offsetWidth!==fitW){fitW=c.offsetWidth;fitCap();}}).observe(document.querySelector('.cap'));
+try{document.fonts.ready.then(fitCap);}catch(e){}
 function go(j){setTimeout(save,0);const nj=cl(j,0,steps().length-1);if(nj<idx)prevDone={};idx=nj;q=0;playing=true;stepUI();}
 const HN={L:'light',C:'calvin',R:'review',E:'extension'},NH={light:'L',calvin:'C',review:'R',extension:'E'};
 
@@ -1099,7 +1117,7 @@ function setScene(sc){scene=sc;try{if(location.hash!=='#'+HN[sc])history.replace
   if(R){playing=false;$('intro').style.display='none';if(sc==='R')renderRev();else renderExt();return;}buildSteps();go(0);
   $('mhL').style.display=sc==='L'?'':'none';$('mhC').style.display=sc==='C'?'':'none';
   $('mapTxt').innerHTML=sc==='L'?'<b>Thylakoid membrane</b> (stroma above, lumen below)':'<b>Stroma</b> (fluid around the thylakoids)';
-  if(!seen[sc]&&!window.__noIntro)intro();else{$('intro').style.display='none';}}
+  if(!seen[sc]&&!window.__noIntro)intro();else{$('intro').style.display='none';}fitCap();}
 function syncPlay(){const ready=!playing&&q>=1&&idx<steps().length-1;$('play').textContent=playing?'Pause':(ready?'Next ▶':'Play');$('play').classList.toggle('ready',ready);}
 let prev=performance.now();
 function frame(now){if(now-(frame.l||0)>500){fno++;frame.l=now;}
@@ -1112,7 +1130,8 @@ function frame(now){if(now-(frame.l||0)>500){fno++;frame.l=now;}
   sideUI();syncPlay();requestAnimationFrame(frame);}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seen={};
-function intro(){const el=$('intro'),L=scene==='L',sv=$('isvg');el.style.display='block';el.classList.remove('zoom');sv.style.transition='none';sv.style.transform='none';void sv.offsetWidth;sv.style.transition='';
+let zoomT=0;
+function intro(){clearTimeout(zoomT);const el=$('intro'),L=scene==='L',sv=$('isvg');el.style.display='block';el.classList.remove('zoom');sv.style.transition='none';sv.style.transform='none';void sv.offsetWidth;sv.style.transition='';
   $('hiL').style.display=L?'':'none';$('hiC').style.display=L?'none':'';
   $('introMsg').textContent=L?'The light-dependent reactions happen on the thylakoid membrane. Zoom in to see them.':'The Calvin cycle happens in the stroma, the fluid around the thylakoids. Zoom in to see it.';
   $('introGo').textContent=L?'Zoom in to the thylakoid membrane ▶':'Zoom in to the stroma ▶';playing=false;}
@@ -1122,7 +1141,7 @@ function zoomIn(){const el=$('intro'),sv=$('isvg'),t=$(scene==='L'?'zL':'zC');se
   const fr=fig.getBoundingClientRect(),er=el.getBoundingClientRect(),fx=fr.left-er.left,fy=fr.top-er.top;
   const k=scene==='L'?cl(1.3*fw/(236*s0),3,14):cl(fw/(140*s0),3,14),ex2=fx+fw/2,ey2=fy+(scene==='L'?fh*0.47:fh*0.5);
   el.classList.add('zoom');sv.style.transform=`translate(${ex2-k*px}px,${ey2-k*py}px) scale(${k})`;
-  setTimeout(()=>{el.style.display='none';q=0;playing=true;},1900);}
+  const sc0=scene;clearTimeout(zoomT);zoomT=setTimeout(()=>{if(scene!==sc0)return;el.style.display='none';q=0;playing=true;},1900);}
 $('introGo').addEventListener('click',zoomIn);
 $('say1').addEventListener('click',speak);
 if(!('speechSynthesis' in window)){$('say1').hidden=true;$('auto').closest('label').hidden=true;}
